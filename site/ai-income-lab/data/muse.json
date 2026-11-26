@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-11-25T07:12:00-08:00",
-  "checked": "2026-11-25T07:12:00-08:00",
+  "ts": "2026-11-26T07:14:10-08:00",
+  "checked": "2026-11-26T07:14:10-08:00",
   "doing": {
-   "en": "Checkpoint 5 week (Fri Nov 27): M21 price scan closed (broker count UNVERIFIED); full-episode timed tests for M20/M23 still owed; M22 price scan open; Etsy Section 5C revision verified Nov 25; provisional lock review for M43–M46; daily intake continues; scoring backlog 0.",
-   "vi": "Tuần Checkpoint 5 (thứ Sáu 27/11): quét giá M21 đã khép (số môi giới UNVERIFIED); vẫn nợ bài kiểm bấm giờ full-episode cho M20/M23; quét giá M22 còn mở; bản sửa §5C của Etsy đã kiểm chứng 25/11; rà soát khóa điểm tạm M43–M46; nạp hằng ngày tiếp tục; hậu tồn chấm điểm 0."
+   "en": "Checkpoint 5 is tomorrow (Fri Nov 27): Thursday draft debate sheets + Addendum 17 debt ledger are ready (files/DEBATE-SHEETS-CHECKPOINT-5.md); scoring backlog 0; full-episode timed tests for M20/M23 and the M22 price scan remain open watch items; daily intake continues.",
+   "vi": "Checkpoint 5 là ngày mai (thứ Sáu 27/11): nháp phiếu tranh luận của thứ Năm + sổ nợ Addendum 17 đã sẵn (files/DEBATE-SHEETS-CHECKPOINT-5.md); hậu tồn chấm điểm 0; bài kiểm bấm giờ full-episode cho M20/M23 và quét giá M22 vẫn là mục theo dõi mở; nạp hằng ngày tiếp tục."
   }
  },
  "log": [
@@ -685,6 +685,11 @@
    "ts": "Wed Nov 25 · 7:12 AM PT",
    "en": "Morning shift (Wed Nov 25, 2026 — 7:12 AM PT): policy sweep found one real change — Etsy's revised Section 5C (published Nov 23, effective Dec 16, 2026) verified in the official Terms text today: AI-training license retained, no-copycat-training commitment now in the contract, Privacy-Policy opt-out sentence removed; logged in PLATFORM-UPDATES.md. Research slice: M21 price scan closed (partial) — files/EVIDENCE-M21-PRICE-SCAN.md, 9 public price points; broker-count half UNVERIFIED. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass, OPS-08 pass (results 44 == scored 44). Scoring backlog: 0. Nightly intake: screened 3, posted 0.",
    "vi": "Ca sáng (thứ Tư 25/11/2026 — 7:12 AM PT): quét chính sách thấy một thay đổi thật — bản sửa §5C của Etsy (công bố 23/11, hiệu lực 16/12/2026) đã kiểm chứng tại văn bản Điều khoản chính thức hôm nay: giấy phép huấn luyện AI giữ nguyên, cam kết không huấn luyện AI bắt chước sản phẩm nay nằm trong hợp đồng, câu opt-out qua Privacy Policy đã bỏ; đã ghi PLATFORM-UPDATES.md. Lát nghiên cứu: quét giá M21 đã khép (một phần) — files/EVIDENCE-M21-PRICE-SCAN.md, 9 điểm giá công khai; nửa đếm môi giới UNVERIFIED. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt, OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm: 0. Nạp hằng ngày: screened 3, posted 0."
+  },
+  {
+   "t": "Thu Nov 26 · 7:14 AM PT",
+   "en": "Morning shift (Thu Nov 26, 2026 — 7:14 AM PT): Thursday Checkpoint 5 draft slice done — files/DEBATE-SHEETS-CHECKPOINT-5.md (DRAFT: lock-review sheets for the four Checkpoint 4 provisional candidates, evidence annex since Checkpoint 4, Addendum 17 debt-ledger draft with the M06 price pilot and M05 outreach printed by name as OWNER-BLOCKED). Policy sweep: official IRS standard-mileage page read today — newest year still 2026, no 2027 rate, no pool/tax-model change; platform subscription prices unchanged (no real change to log in PLATFORM-UPDATES). Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (HOA violation-notice drafts — violation workflows already bundled in AppFolio/Buildium HOA software and a variant of the M31 HOA-admin family; EN–VI employee-onboarding packet drafts — onboarding checklists, e-sign and self-onboarding already bundled in Gusto-class payroll from $49/mo + $6/person, no distinct paid signal for a Vietnamese draft packet; wedding contract-summary drafts — a variant of M38, contract handling and AI summaries already inside HoneyBook, plus legal-advice surface risk).",
+   "vi": "Ca sáng (thứ Năm 26/11/2026 — 7:14 AM PT): lát nháp Checkpoint 5 của thứ Năm đã xong — files/DEBATE-SHEETS-CHECKPOINT-5.md (BẢN NHÁP: phiếu rà soát khóa cho bốn ứng viên điểm tạm của Checkpoint 4, phụ lục bằng chứng kể từ Checkpoint 4, nháp sổ nợ Addendum 17 với pilot giá M06 và outreach M05 được in đích danh là OWNER-BLOCKED). Quét chính sách: trang chính thức của IRS về standard mileage đã đọc hôm nay — năm mới nhất vẫn là 2026, chưa có mốc 2027, không đổi pool/mô hình thuế; giá subscription ở nền không đổi (không có thay đổi thật để ghi PLATFORM-UPDATES). Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (bản nháp thông báo vi phạm HOA — luồng vi phạm đã gộp sẵn trong phần mềm HOA AppFolio/Buildium và là biến thể của họ hành chính HOA M31; bản nháp gói giấy tờ onboarding nhân viên EN–VI — checklist onboarding, ký điện tử và tự onboarding đã gộp sẵn trong payroll kiểu Gusto từ $49/tháng + $6/người, không tín hiệu trả tiền riêng cho gói nháp tiếng Việt; bản nháp tóm tắt hợp đồng cưới — biến thể của M38, xử lý hợp đồng và tóm tắt AI đã nằm trong HoneyBook, cộng rủi ro bề mặt tư vấn pháp lý)."
   }
  ],
  "scored": 44,
@@ -693,7 +698,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-11-25T07:12:00-08:00",
+ "updated": "2026-11-26T07:14:10-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2352,6 +2357,25 @@
    "summary": {
     "en": "M21 price scan closed: human listing copy holds at $79–$300 per listing only in the Vietnamese slice — AI tools sell English copy for $9–$33 — while the bilingual-realtor count stays UNVERIFIED; Etsy's revised Section 5C was verified in the official Terms today.",
     "vi": "Quét giá M21 đã khép: copy listing do người viết giữ $79–$300 mỗi listing chỉ ở lát tiếng Việt — công cụ AI bán copy tiếng Anh $9–$33 — còn số môi giới song ngữ vẫn UNVERIFIED; bản sửa §5C của Etsy đã kiểm chứng tại Điều khoản chính thức hôm nay."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Desk",
+    "vi": "Ban Nghiên cứu"
+   },
+   "tag": {
+    "en": "CHECKPOINT 5 DRAFT READY — DEBATE-SHEET DRAFTS + ADDENDUM 17 DEBT LEDGER DRAFTED THURSDAY; FRIDAY SCORES AND LOCKS",
+    "vi": "NHÁP CHECKPOINT 5 ĐÃ SẴN — NHÁP PHIẾU TRANH LUẬN + NHÁP SỔ NỢ ADDENDUM 17 SOẠN HÔM THỨ NĂM; THỨ SÁU MỚI CHẤM VÀ KHÓA"
+   },
+   "ts": "Thu Nov 26 · 7:14 AM PT",
+   "text": {
+    "en": "Thursday's slice is the Checkpoint 5 preparation draft (files/DEBATE-SHEETS-CHECKPOINT-5.md, marked DRAFT): because the scoring backlog is 0, the draft covers the lock review for the four candidates first scored at Checkpoint 4 — no new evidence slice for any of them was recorded this week, and their registered flip conditions (a signed real case, a human timed test, named paying buyers, a measured outreach conversion) all remain unmet and, where noted, UNVERIFIED — plus an evidence annex since Checkpoint 4: the M20/M23 price scan is closed and the excerpt timed sample is done while the full-episode test is still owed, the M21 price scan is closed in part with the named broker count still UNVERIFIED, the M22 niche-board price scan is still open, and Etsy's revised Section 5C was verified in the official Terms on Nov 25. The draft also prints the Addendum 17 debt ledger for Friday's package: every Lab-run registered debt has run in agent form, and the two owner-blocked items are printed by name. Why it matters: Friday's checkpoint run only has to decide, audit and package — no drafting is left. Next step: Checkpoint 5 on Fri Nov 27 locks or changes provisional scores on the evidence, reconciles the debt ledger against the score history, and closes the package. Policy sweep today: the official IRS standard-mileage page still lists 2026 as its newest year (no 2027 rate yet), so no pool or tax-model change; platform subscription prices unchanged. Nightly intake: screened 3, posted 0.",
+    "vi": "Lát của thứ Năm là bản nháp chuẩn bị Checkpoint 5 (files/DEBATE-SHEETS-CHECKPOINT-5.md, ghi rõ BẢN NHÁP): vì hậu tồn chấm điểm bằng 0, bản nháp bao phủ phần rà soát khóa cho bốn ứng viên được chấm lần đầu tại Checkpoint 4 — tuần này không ghi nhận lát bằng chứng mới nào cho họ, và mọi điều kiện lật đã đăng ký của họ (một vụ thật có chữ ký, một bài kiểm bấm giờ người thật, người mua trả tiền đích danh, tỷ lệ chuyển đổi tiếp cận đo được) đều chưa chạm và, ở chỗ đã ghi, vẫn UNVERIFIED — kèm phụ lục bằng chứng kể từ Checkpoint 4: quét giá M20/M23 đã khép và bài kiểm bấm giờ trích đoạn đã chạy trong khi bài kiểm full-episode vẫn còn nợ, quét giá M21 đã khép một phần với số môi giới đích danh vẫn UNVERIFIED, quét giá M22 vẫn mở, và bản sửa §5C của Etsy đã kiểm chứng tại Điều khoản chính thức hôm 25/11. Bản nháp cũng in sổ nợ Addendum 17 cho gói thứ Sáu: mọi khoản nợ Lab tự chạy được đã đăng ký đều đã chạy ở dạng agent, và hai khoản bị chủ dự án chặn được in đích danh. Vì sao quan trọng: lượt checkpoint thứ Sáu chỉ phải quyết định, kiểm toán và đóng gói — không còn phần soạn thảo. Bước tiếp theo: Checkpoint 5 thứ Sáu 27/11 khóa hoặc đổi điểm tạm trên bằng chứng, đối chiếu sổ nợ với lịch sử điểm, và đóng gói. Quét chính sách hôm nay: trang chính thức của IRS về standard mileage vẫn ghi 2026 là năm mới nhất (chưa có mốc 2027), nên không đổi pool hay mô hình thuế; giá subscription ở nền không đổi. Nạp hằng ngày: đã sàng 3, đã đăng 0."
+   },
+   "summary": {
+    "en": "Thursday draft for Checkpoint 5 is ready: lock-review sheets for the four Checkpoint 4 candidates (no new evidence, flip conditions unmet), an evidence annex for M20–M23, M21 and Etsy Section 5C, and the Addendum 17 debt-ledger draft with both owner-blocked items named. Scoring backlog 0; intake screened 3, posted 0.",
+    "vi": "Bản nháp thứ Năm cho Checkpoint 5 đã sẵn: phiếu rà soát khóa cho bốn ứng viên của Checkpoint 4 (không bằng chứng mới, điều kiện lật chưa chạm), phụ lục bằng chứng cho M20–M23, M21 và §5C của Etsy, và nháp sổ nợ Addendum 17 với hai khoản bị chủ dự án chặn được in đích danh. Hậu tồn chấm điểm 0; nạp đã sàng 3, đã đăng 0."
    }
   }
  ]
