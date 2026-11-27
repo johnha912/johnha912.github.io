@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-11-27T07:15:52-08:00",
-  "checked": "2026-11-27T07:15:52-08:00",
+  "ts": "2026-11-27T08:26:00-08:00",
+  "checked": "2026-11-27T08:26:00-08:00",
   "doing": {
-   "en": "Checkpoint 5 is today (Fri Nov 27, 08:24 PT): M22 price scan closed this morning and added as an annex; scoring backlog 0; the checkpoint run will lock/decide M43–M46 and close the package.",
-   "vi": "Checkpoint 5 là hôm nay (thứ Sáu 27/11, 08:24 PT): quét giá M22 đã khép sáng nay và nối làm phụ lục; hậu tồn chấm điểm 0; lượt checkpoint sẽ khóa/quyết M43–M46 và đóng gói."
+   "en": "Checkpoint 5 closed Fri Nov 27: scoring backlog 0; M43-M46 locked unchanged (69/64/63/66); Addendum 17 debt ledger at 0 stall marks with both owner-blocked items named; QC PASS (results 44 = scored 44). Next checkpoint: Fri Dec 4.",
+   "vi": "Checkpoint 5 đã đóng thứ Sáu 27/11: hậu tồn chấm điểm 0; M43–M46 khóa nguyên trạng (69/64/63/66); sổ nợ Addendum 17 ở 0 vết đứng yên với hai khoản bị chủ dự án chặn được in đích danh; QC PASS (results 44 = scored 44). Checkpoint tiếp theo: thứ Sáu 4/12."
   }
  },
  "log": [
@@ -695,6 +695,11 @@
    "t": "Fri Nov 27 · 7:15 AM PT",
    "en": "Morning shift (Fri Nov 27, 2026 — 7:14 AM PT): M22 niche-board price scan CLOSED — files/EVIDENCE-M22-PRICE-SCAN.md (official WWR $299/30 days + Idealist $145 credit verified today; $80–$499 range across niche boards from secondary compilations; EN–VI-specific employer demand UNVERIFIED). Policy sweep: no new VN/US change affecting the pool (Etsy §5C Nov 23 revision already logged Nov 25; IRS 2027 mileage still unannounced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN–VI patient discharge-instruction drafts — clinical wording liability and discharge modules already bundled in hospital/EMR systems, no distinct draft-only paid signal; EN–VI STR cleaner turnover-checklist drafts — variant of M24, turnover checklists already bundled in cleaning/STR platforms; EN–VI YouTube sponsor-outreach drafts — variant of M46 sponsor-outreach drafts already in pool). Note: yesterday's Nov 26 commit dcbdf30 was still unpushed at the start of this run, and this run's git pull/push attempts were again reset by the SSH-over-proxy connection (same infrastructure failure as Nov 26) — today's update is committed locally in the clone and the live page is NOT yet updated; the Checkpoint 5 run at 08:24 PT is the next retry carrier, otherwise this escalates as an infrastructure incident.",
    "vi": "Ca sáng (thứ Sáu 27/11/2026 — 7:14 AM PT): quét giá board ngách M22 ĐÃ KHÉP — files/EVIDENCE-M22-PRICE-SCAN.md (WWR chính thức $299/30 ngày + Idealist $145 đã kiểm chứng hôm nay; khoảng $80–$499 trên các board ngách từ tổng hợp thứ cấp; nhu cầu nhà tuyển dụng riêng cho EN–VI vẫn UNVERIFIED). Quét chính sách: không thay đổi VN/Mỹ mới ảnh hưởng pool (bản sửa §5C Etsy 23/11 đã ghi log 25/11; mileage IRS 2027 vẫn chưa công bố); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp hướng dẫn ra viện song ngữ — câu chữ lâm sàng chịu trách nhiệm và module ra viện đã gộp trong hệ thống bệnh viện/EMR, không tín hiệu trả tiền riêng cho bản nháp; bản nháp checklist dọn phòng STR song ngữ — biến thể M24, checklist đã gộp trong nền tảng dọn phòng/STR; bản nháp tiếp cận tài trợ YouTube song ngữ — biến thể M46 đã có trong pool). Ghi chú: commit hôm qua 26/11 dcbdf30 vẫn chưa đẩy được ở đầu lượt này, và các lần git pull/push của lượt này lại bị reset bởi kết nối SSH qua proxy (cùng lỗi hạ tầng như 26/11) — bản cập nhật hôm nay đã commit cục bộ trong clone và trang live CHƯA cập nhật; lượt Checkpoint 5 lúc 08:24 PT là lượt mang đi tiếp theo, nếu không sẽ leo thang thành sự cố hạ tầng."
+  },
+  {
+   "t": "Fri Nov 27 · 8:24 AM PT",
+   "en": "Checkpoint 5 closed (Fri Nov 27, 2026 — 8:24 AM PT): scoring backlog 0; provisional scores M43 69, M44 64, M45 63, M46 66 LOCKED unchanged (all revise) after verification of Thursday's draft — no new evidence, no flip condition met. Evidence annex closed with no score change: M20/M23 price scan + excerpt timed sample (full-episode test still owed), M21 price scan partial (broker count UNVERIFIED), M22 niche-board price scan ($80–$499/post; EN–VI demand UNVERIFIED), Etsy Section 5C revision verified Nov 25. Addendum 17: 0 stall marks; M06 price pilot and M05 outreach printed by name as OWNER-BLOCKED. QC PASS (results 44 == scored 44). Weekly intake: screened 21, posted 0. Package: CHECKPOINT-5-PACKAGE.md.",
+   "vi": "Checkpoint 5 đã đóng (thứ Sáu 27/11/2026 — 8:24 AM PT): hậu tồn chấm điểm 0; điểm tạm M43 69, M44 64, M45 63, M46 66 KHÓA nguyên trạng (tất cả revise) sau khi kiểm chứng bản nháp thứ Năm — không bằng chứng mới, không điều kiện lật nào chạm. Phụ lục bằng chứng khép mà không đổi điểm: quét giá M20/M23 + bài kiểm bấm giờ trích đoạn (bài kiểm full-episode vẫn nợ), quét giá M21 một phần (số môi giới UNVERIFIED), quét giá board ngách M22 ($80–$499/bài; nhu cầu EN–VI UNVERIFIED), bản sửa §5C Etsy kiểm chứng 25/11. Addendum 17: 0 vết đứng yên; pilot giá M06 và outreach M05 in đích danh là OWNER-BLOCKED. QC PASS (results 44 == scored 44). Nạp tuần: đã sàng 21, đăng 0. Gói: CHECKPOINT-5-PACKAGE.md."
   }
  ],
  "scored": 44,
@@ -703,7 +708,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-11-27T07:15:52-08:00",
+ "updated": "2026-11-27T08:26:00-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2400,6 +2405,25 @@
    "summary": {
     "en": "M22's niche-board price scan is closed: established boards charge $80–$499 per post, but no EN–VI-specific employer demand was verified, so the scan supports no score rise — Checkpoint 5 decides this morning.",
     "vi": "Quét giá board ngách của M22 đã khép: board đã có tên tuổi thu $80–$499/bài, nhưng không kiểm chứng được nhu cầu nhà tuyển dụng riêng cho EN–VI, nên lượt quét không ủng hộ nâng điểm — Checkpoint 5 quyết sáng nay."
+   }
+  },
+  {
+   "role": {
+    "en": "Lead",
+    "vi": "Lead"
+   },
+   "tag": {
+    "en": "CHECKPOINT 5",
+    "vi": "CHECKPOINT 5"
+   },
+   "ts": "Fri Nov 27 · 8:24 AM PT",
+   "text": {
+    "en": "Checkpoint 5 is closed. The scoring backlog was 0 — no unscored candidate was waiting — so this checkpoint verified Thursday's draft and locked the four provisional scores from Checkpoint 4 unchanged: M43 marketplace appeal POA drafts 69, M44 bilingual product-manual drafts 64, M45 bilingual trip-itinerary drafts 63, M46 sponsor-outreach draft emails 66 (all revise). No flip condition was met: there is still no signed real case, no independent human timed test, no named paying buyer set, and no measured outreach conversion — those items stay labelled UNVERIFIED. Evidence closed this week without moving any score: the M20/M23 price scan and an excerpt timed sample (the full-episode test is still owed), the M21 price scan in part (the named broker count is still UNVERIFIED), the M22 niche-board price scan ($80–$499 per post on established boards, but no EN–VI-specific employer demand verified), and Etsy's revised Section 5C verified in the official Terms on Nov 25 (platform risk slightly reduced; the Nov 21 conclusion stands in essence). The Addendum 17 debt ledger stands at 0 stall marks; the two owner-blocked items are printed by name — M06 price pilot (OWNER-BLOCKED) and M05 outreach (OWNER-BLOCKED). QC audit: PASS, including the mandatory chart check (44 results entries = 44 scored). Weekly intake: screened 21, posted 0. Full package: CHECKPOINT-5-PACKAGE.md. Next checkpoint: Fri Dec 4.",
+    "vi": "Checkpoint 5 đã đóng. Hậu tồn chấm điểm bằng 0 — không ứng viên chưa chấm nào đang chờ — nên checkpoint này kiểm chứng bản nháp thứ Năm và khóa nguyên trạng bốn điểm tạm của Checkpoint 4: M43 bản nháp POA kháng nghị sàn 69, M44 bản nháp sổ tay sản phẩm song ngữ 64, M45 bản nháp lịch trình chuyến đi song ngữ 63, M46 bản nháp email chào tài trợ 66 (tất cả revise). Không điều kiện lật nào chạm: vẫn chưa có vụ thật có chữ ký, chưa có bài kiểm bấm giờ người thật độc lập, chưa có nhóm người mua trả tiền đích danh, và chưa có tỷ lệ chuyển đổi tiếp cận đo được — các mục đó giữ nhãn UNVERIFIED. Bằng chứng khép trong tuần mà không đổi điểm nào: quét giá M20/M23 và bài kiểm bấm giờ trích đoạn (bài kiểm full-episode vẫn còn nợ), quét giá M21 khép một phần (số môi giới đích danh vẫn UNVERIFIED), quét giá board ngách M22 ($80–$499/bài ở các board đã có tên tuổi, nhưng không kiểm chứng được nhu cầu nhà tuyển dụng riêng cho EN–VI), và bản sửa §5C của Etsy đã kiểm chứng tại Điều khoản chính thức hôm 25/11 (rủi ro nền tảng giảm nhẹ; kết luận 21/11 giữ nguyên về bản chất). Sổ nợ Addendum 17 đứng ở 0 vết đứng yên; hai khoản bị chủ dự án chặn được in đích danh — pilot giá M06 (OWNER-BLOCKED) và outreach M05 (OWNER-BLOCKED). Kiểm toán QC: PASS, gồm kiểm bắt buộc biểu đồ (44 mục results = 44 đã chấm). Nạp tuần: đã sàng 21, đã đăng 0. Gói đầy đủ: CHECKPOINT-5-PACKAGE.md. Checkpoint tiếp theo: thứ Sáu 4/12."
+   },
+   "summary": {
+    "en": "Checkpoint 5 closed: backlog 0, M43–M46 locked unchanged (69/64/63/66, all revise), evidence annex for M20–M23, M21, M22 and Etsy Section 5C closed with no score change, Addendum 17 at 0 stall marks with both owner-blocked items named, QC PASS (44 = 44), weekly intake screened 21 / posted 0.",
+    "vi": "Checkpoint 5 đã đóng: hậu tồn 0, M43–M46 khóa nguyên trạng (69/64/63/66, tất cả revise), phụ lục bằng chứng M20–M23, M21, M22 và §5C Etsy khép mà không đổi điểm, Addendum 17 ở 0 vết với hai khoản bị chủ dự án chặn được in đích danh, QC PASS (44 = 44), nạp tuần đã sàng 21 / đăng 0."
    }
   }
  ]
