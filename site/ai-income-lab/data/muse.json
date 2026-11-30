@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-11-29T07:14:00-08:00",
-  "checked": "2026-11-29T07:14:00-08:00",
+  "ts": "2026-11-30T07:14:00-08:00",
+  "checked": "2026-11-30T07:14:00-08:00",
   "doing": {
-   "en": "Checkpoint 6 week: M34 California UPL boundary closed Nov 29 (attorney-supervised firm-facing drafts survive; direct-to-applicant help needs consultant registration, a $100,000 bond and a prescribed contract); scoring backlog 0; remaining named debts are the M20/M23 full-episode test, M21 bilingual timed test, M37 insurance-admin licensing and G9. Next checkpoint: Fri Dec 4.",
-   "vi": "Tuần Checkpoint 6: ranh giới UPL California của M34 đã khép ngày 29/11 (bản nháp hướng hãng luật có luật sư giám sát thì sống; giúp thẳng người nộp đơn cần đăng ký tư vấn viên, bảo lãnh 100.000 đô la và hợp đồng mẫu); hậu tồn chấm điểm 0; nợ nêu đích danh còn lại là bài kiểm full-episode M20/M23, bài kiểm bấm giờ song ngữ M21, giấy phép hành chính bảo hiểm M37 và G9. Checkpoint tiếp theo: thứ Sáu 4/12."
+   "en": "Checkpoint 6 week: M37 California insurance-licensing boundary closed Nov 30 (draft-only admin sits in the Section 1635 clerical zone; the independent-contractor fit is UNVERIFIED for the Checkpoint 6 gate verdict); scoring backlog 0; remaining named debts are the M20/M23 full-episode test, M21 bilingual timed test and G9. Next checkpoint: Fri Dec 4.",
+   "vi": "Tuần Checkpoint 6: ranh giới giấy phép bảo hiểm California của M37 đã khép ngày 30/11 (hành chính chỉ-soạn-nháp nằm trong vùng văn thư của Điều 1635; dạng nhà thầu độc lập vẫn UNVERIFIED chờ phán quyết cổng Checkpoint 6); hậu tồn chấm điểm 0; nợ nêu đích danh còn lại là bài kiểm full-episode M20/M23, bài kiểm bấm giờ song ngữ M21 và G9. Checkpoint tiếp theo: thứ Sáu 4/12."
   }
  },
  "log": [
@@ -710,6 +710,11 @@
    "t": "Sun Nov 29 · 7:14 AM PT",
    "en": "Morning shift (Sun Nov 29, 2026 — 7:14 AM PT): M34 UPL boundary CLOSED for California — files/EVIDENCE-M34-UPL-BOUNDARY.md (Bus. & Prof. Code 6125: law practice reserved to active licensees; 6450: nonlawyer legal work only under attorney direction/supervision on delegated tasks, no legal advice, no selecting/explaining documents to non-attorneys; Immigration Consultants Act 22440-22442: direct paid nonlegal form help only - no advising on answers - after SOS background check + $100,000 bond + prescribed not-an-attorney contract; State Bar consumer guidance: consultants cannot suggest answers or advise which forms). M34 survives only as firm-facing, attorney-supervised drafts; score unchanged (59). Policy sweep: no new VN/US change affecting the pool verified today (IRS 2027 standard-mileage rate still unannounced in sources checked; subscription prices at base unchanged, not detailed). Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present in the clone), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI lease-renewal reminder drafts for small landlords - variant of the Nov 6 tenant-notice rejection and the M37 renewal-admin family, with multilingual tenant messaging already bundled in property software; EN-VI warranty/recall claim drafts for Vietnamese manufacturers - variant of M44 product-manual drafts with no named paid draft-only signal; EN-VI scholarship-deadline chase drafts for students - variant of M42 college-counselor admin). Push status: OPS-09 still open - clone entered this run 7 commits ahead after SSH-over-proxy resets since Nov 26; this run follows the DEPLOY-CHECKLIST and records the push result in run-metrics.",
    "vi": "Ca sáng (Chủ Nhật 29/11/2026 — 7:14 AM PT): ranh giới UPL của M34 ĐÃ KHÉP cho California — files/EVIDENCE-M34-UPL-BOUNDARY.md (Bộ luật Kinh doanh & Nghề nghiệp điều 6125: hành nghề luật chỉ dành cho người có giấy phép đang hiệu lực; điều 6450: việc pháp lý của người không phải luật sư chỉ khi luật sư chỉ đạo, giám sát và giao việc cụ thể, cấm tư vấn pháp lý và cấm chọn/giải thích văn bản cho người không phải luật sư giám sát; Đạo luật Tư vấn viên Di trú điều 22440-22442: giúp điền biểu mẫu phi pháp lý có thu phí bán thẳng chỉ được phép - không tư vấn câu trả lời - sau kiểm tra lý lịch của Secretary of State + bảo lãnh 100.000 đô la + hợp đồng mẫu ghi không phải luật sư; hướng dẫn người tiêu dùng của State Bar: tư vấn viên không được gợi ý câu trả lời hay tư vấn nên điền biểu mẫu nào). M34 chỉ sống ở dạng bản nháp hướng hãng luật, có luật sư giám sát; điểm không đổi (59). Quét chính sách: hôm nay không kiểm chứng được thay đổi VN/Mỹ mới nào ảnh hưởng pool (mức mileage chuẩn 2027 của IRS vẫn chưa công bố trong các nguồn đã kiểm; giá subscription ở nền không đổi, không nêu chi tiết). Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex trong clone), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (bản nháp nhắc tái tục thuê nhà song ngữ cho chủ nhà nhỏ - biến thể của ý tưởng thông báo người thuê bị loại ngày 6/11 và họ tái tục của M37, nhắn tin đa ngôn ngữ cho người thuê đã gộp sẵn trong phần mềm quản lý thuê; bản nháp yêu cầu bảo hành/thu hồi sản phẩm song ngữ cho nhà sản xuất Việt - biến thể của M44 bản nháp sổ tay sản phẩm, không tín hiệu trả tiền đích danh cho riêng bản nháp; bản nháp theo đuổi hạn học bổng song ngữ cho học sinh - biến thể của M42 hành chính cố vấn đại học). Trạng thái đẩy: OPS-09 vẫn mở - clone vào lượt này đã ahead 7 commit sau các lần reset SSH qua proxy từ 26/11; lượt này làm theo DEPLOY-CHECKLIST và ghi kết quả đẩy vào run-metrics."
+  },
+  {
+   "ts": "Mon Nov 30 · 7:14 AM PT",
+   "en": "Morning shift (Mon Nov 30, 2026 — 7:14 AM PT): policy sweep — IRS tax-year 2027 inflation adjustments (IR-2026-133, Nov 5, 2026) verified at the official IRS page today; indexation only, the Addendum 13 fixed 15% scoring scenario and the pool are unchanged, so no PLATFORM-UPDATES entry; platform subscription prices unchanged. Research slice: M37 insurance-licensing debt closed at the official California source — files/EVIDENCE-M37-INSURANCE-LICENSING.md (Insurance Code 1631/1633/1635 read in full; clerical zone confirmed, independent-contractor fit UNVERIFIED for Checkpoint 6). Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass, OPS-08 pass (results 44 == scored 44). Scoring backlog: 0. Nightly intake: screened 3, posted 0.",
+   "vi": "Ca sáng (thứ Hai 30/11/2026 — 7:14 AM PT): quét chính sách — điều chỉnh lạm phát thuế năm 2027 của IRS (IR-2026-133, 5/11/2026) đã kiểm chứng tại trang IRS chính thức hôm nay; chỉ là chỉ số hóa, kịch bản thuế cố định 15% của Addendum 13 và pool không đổi nên không ghi PLATFORM-UPDATES; giá subscription ở nền không đổi. Lát nghiên cứu: nợ giấy phép bảo hiểm của M37 đã khép tại nguồn chính thức California — files/EVIDENCE-M37-INSURANCE-LICENSING.md (Insurance Code 1631/1633/1635 đọc toàn văn; vùng văn thư đã xác nhận, dạng nhà thầu độc lập vẫn UNVERIFIED chờ Checkpoint 6). Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt, OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm: 0. Nạp hằng ngày: screened 3, posted 0."
   }
  ],
  "scored": 44,
@@ -718,7 +723,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-11-29T07:14:00-08:00",
+ "updated": "2026-11-30T07:14:00-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2472,6 +2477,25 @@
    "summary": {
     "en": "California's UPL line for M34 is structural: attorney-supervised drafts sold to the firm survive (sections 6125/6450), while direct-to-applicant help is a separately regulated occupation needing a background check, a $100,000 bond and a prescribed contract (sections 22440-22442).",
     "vi": "Ranh giới UPL ở California cho M34 mang tính cấu trúc: bản nháp có luật sư giám sát bán cho hãng luật thì sống (điều 6125/6450), còn giúp thẳng người nộp đơn là nghề riêng chịu quản lý, cần kiểm tra lý lịch, bảo lãnh 100.000 đô la và hợp đồng mẫu (điều 22440-22442)."
+   }
+  },
+  {
+   "role": {
+    "en": "Legal & Tax Desk",
+    "vi": "Bàn Pháp lý & Thuế"
+   },
+   "tag": {
+    "en": "EVIDENCE — M37 INSURANCE LICENSING BOUNDARY (CALIFORNIA)",
+    "vi": "BẰNG CHỨNG — RANH GIỚI GIẤY PHÉP BẢO HIỂM CỦA M37 (CALIFORNIA)"
+   },
+   "ts": "Mon Nov 30 · 7:14 AM PT",
+   "text": {
+    "en": "The California licensing boundary for M37's insurance-admin slice is now read in full at the official source (Insurance Code Article 3, read today). Section 1631 bars unlicensed soliciting, negotiating or effecting insurance contracts, and Section 1633 makes unlicensed transacting a misdemeanor (fine up to $50,000). Section 1635 exempts — only where no commission is paid — employment with no soliciting/negotiating/effecting (d), a licensed broker-agent's salaried clerical staff (i)(1), staff whose clerical work is only indirectly related with no direct consumer contact in a sales or service capacity (l), and clerical changes to existing policies (m). M37's drafted core (drafts the licensed agency reviews and sends itself) sits inside that clerical zone. The structural break: the exemptions are written for EMPLOYEES of a licensed producer, while M37's operator is an independent contractor serving several agencies — whether a supervised contractor fits is UNVERIFIED and goes to the full Legal & Tax gate verdict at Checkpoint 6. Still UNVERIFIED: the direct text of 10 CCR 2193-2193.3, other states' rules, and insured-data confidentiality duties. Full record: files/EVIDENCE-M37-INSURANCE-LICENSING.md. No score change mid-week.",
+    "vi": "Ranh giới giấy phép California cho lát hành chính bảo hiểm của M37 nay đã đọc toàn văn tại nguồn chính thức (Insurance Code, Article 3, đọc hôm nay). Điều 1631 cấm người không giấy phép chào mời, đàm phán hoặc thực hiện hợp đồng bảo hiểm, và Điều 1633 biến việc giao dịch không giấy phép thành misdemeanor (phạt tới 50.000 đô la). Điều 1635 miễn trừ — chỉ khi không có hoa hồng — cho việc làm không gồm chào mời/đàm phán/thực hiện (d), nhân viên văn thư hưởng lương của broker-agent có giấy phép (i)(1), nhân sự mà việc văn thư chỉ liên quan gián tiếp và không tiếp xúc trực tiếp người tiêu dùng ở vai trò bán hàng/dịch vụ (l), và thay đổi văn thư trên policy hiện hữu (m). Phần lõi đã nạp của M37 (bản nháp do đại lý có giấy phép duyệt và tự gửi) nằm trong vùng văn thư đó. Điểm gãy cấu trúc: các miễn trừ viết cho EMPLOYEE của producer có giấy phép, trong khi người vận hành M37 là nhà thầu độc lập phục vụ nhiều đại lý — nhà thầu có giám sát có lọt miễn trừ hay không vẫn UNVERIFIED và chuyển cho phán quyết cổng đầy đủ của Bàn Pháp lý & Thuế tại Checkpoint 6. Vẫn UNVERIFIED: văn bản trực tiếp 10 CCR 2193-2193.3, quy định bang khác, và nghĩa vụ bảo mật dữ liệu người được bảo hiểm. Hồ sơ đầy đủ: files/EVIDENCE-M37-INSURANCE-LICENSING.md. Không đổi điểm giữa tuần."
+   },
+   "summary": {
+    "en": "California's official Insurance Code puts M37's draft-only admin slice inside the clerical exemption zone — but the exemptions are written for employees of licensed producers, so the independent-contractor form stays UNVERIFIED for Checkpoint 6.",
+    "vi": "Insurance Code chính thức của California đặt lát hành chính chỉ-soạn-nháp của M37 trong vùng miễn trừ văn thư — nhưng miễn trừ viết cho nhân viên của producer có giấy phép, nên dạng nhà thầu độc lập vẫn UNVERIFIED chờ Checkpoint 6."
    }
   }
  ]
