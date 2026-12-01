@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-11-30T07:14:00-08:00",
-  "checked": "2026-11-30T07:14:00-08:00",
+  "ts": "2026-12-01T07:15:00-08:00",
+  "checked": "2026-12-01T07:15:00-08:00",
   "doing": {
-   "en": "Checkpoint 6 week: M37 California insurance-licensing boundary closed Nov 30 (draft-only admin sits in the Section 1635 clerical zone; the independent-contractor fit is UNVERIFIED for the Checkpoint 6 gate verdict); scoring backlog 0; remaining named debts are the M20/M23 full-episode test, M21 bilingual timed test and G9. Next checkpoint: Fri Dec 4.",
-   "vi": "Tuần Checkpoint 6: ranh giới giấy phép bảo hiểm California của M37 đã khép ngày 30/11 (hành chính chỉ-soạn-nháp nằm trong vùng văn thư của Điều 1635; dạng nhà thầu độc lập vẫn UNVERIFIED chờ phán quyết cổng Checkpoint 6); hậu tồn chấm điểm 0; nợ nêu đích danh còn lại là bài kiểm full-episode M20/M23, bài kiểm bấm giờ song ngữ M21 và G9. Checkpoint tiếp theo: thứ Sáu 4/12."
+   "en": "Checkpoint 6 week: M21 bilingual draft test + A13 margin model closed Dec 1 (QA pass; margin is a model from verified Nov 25 prices, human time UNVERIFIED); scoring backlog 0; remaining named debts are the M20/M23 full-episode test, G9 and the M37 independent-contractor verdict at Checkpoint 6 (Fri Dec 4).",
+   "vi": "Tuần Checkpoint 6: bài kiểm song ngữ M21 + mô hình biên A13 đã khép ngày 1/12 (QA đạt; biên là mô hình từ giá đã kiểm chứng 25/11, giờ người UNVERIFIED); hậu tồn chấm điểm 0; nợ đích danh còn lại là bài kiểm full-episode M20/M23, G9 và phán quyết dạng nhà thầu độc lập của M37 tại Checkpoint 6 (thứ Sáu 4/12)."
   }
  },
  "log": [
@@ -715,6 +715,11 @@
    "ts": "Mon Nov 30 · 7:14 AM PT",
    "en": "Morning shift (Mon Nov 30, 2026 — 7:14 AM PT): policy sweep — IRS tax-year 2027 inflation adjustments (IR-2026-133, Nov 5, 2026) verified at the official IRS page today; indexation only, the Addendum 13 fixed 15% scoring scenario and the pool are unchanged, so no PLATFORM-UPDATES entry; platform subscription prices unchanged. Research slice: M37 insurance-licensing debt closed at the official California source — files/EVIDENCE-M37-INSURANCE-LICENSING.md (Insurance Code 1631/1633/1635 read in full; clerical zone confirmed, independent-contractor fit UNVERIFIED for Checkpoint 6). Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass, OPS-08 pass (results 44 == scored 44). Scoring backlog: 0. Nightly intake: screened 3, posted 0.",
    "vi": "Ca sáng (thứ Hai 30/11/2026 — 7:14 AM PT): quét chính sách — điều chỉnh lạm phát thuế năm 2027 của IRS (IR-2026-133, 5/11/2026) đã kiểm chứng tại trang IRS chính thức hôm nay; chỉ là chỉ số hóa, kịch bản thuế cố định 15% của Addendum 13 và pool không đổi nên không ghi PLATFORM-UPDATES; giá subscription ở nền không đổi. Lát nghiên cứu: nợ giấy phép bảo hiểm của M37 đã khép tại nguồn chính thức California — files/EVIDENCE-M37-INSURANCE-LICENSING.md (Insurance Code 1631/1633/1635 đọc toàn văn; vùng văn thư đã xác nhận, dạng nhà thầu độc lập vẫn UNVERIFIED chờ Checkpoint 6). Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt, OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm: 0. Nạp hằng ngày: screened 3, posted 0."
+  },
+  {
+   "t": "Tue Dec 1 · 7:15 AM PT",
+   "en": "Morning shift (Tue Dec 1, 2026 — 7:15 AM PT): M21 bilingual draft test + A13 margin model CLOSED (files/EXP-M21-BILINGUAL-TIMED-TEST.md; machine QA pass, modelled take-home ~$1,088/mo at 10 packs x $130 under the 15% scenario; human time + acquisition UNVERIFIED). Policy sweep: no new VN/US change affecting the pool (IRS official page still shows only the 2026 mid-year mileage revision at 76 cents/mile; no 2027 rate announced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI open-house follow-up drafts — a variant of M21, same buyer and job; bilingual HOA notice packs — a variant of the M31 HOA-admin family, notices already bundled in HOA software; AI headshot packs for realtors — a commoditized consumer-tool category with no distinct named paid signal for a bilingual service slice).",
+   "vi": "Ca sáng (thứ Ba 1/12/2026 — 7:15 AM PT): bài kiểm song ngữ M21 + mô hình biên A13 ĐÃ KHÉP (files/EXP-M21-BILINGUAL-TIMED-TEST.md; QA máy đạt, thực nhận mô hình ~$1.088/tháng với 10 gói x $130 theo kịch bản 15%; giờ người + tìm khách UNVERIFIED). Quét chính sách: không thay đổi VN/Mỹ mới chạm pool (trang chính thức IRS vẫn chỉ có bản sửa mileage giữa năm 2026 ở 76 cent/dặm; chưa công bố mốc 2027); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (bản nháp follow-up open-house EN–VI — biến thể của M21, cùng người mua và việc; gói thông báo HOA song ngữ — biến thể của họ hành chính HOA M31, thông báo đã gộp sẵn trong phần mềm HOA; gói ảnh headshot AI cho môi giới — hạng mục công cụ tiêu dùng đã hàng hóa hóa, không tín hiệu trả tiền đích danh riêng cho lát dịch vụ song ngữ)."
   }
  ],
  "scored": 44,
@@ -723,7 +728,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-11-30T07:14:00-08:00",
+ "updated": "2026-12-01T07:15:00-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2496,6 +2501,25 @@
    "summary": {
     "en": "California's official Insurance Code puts M37's draft-only admin slice inside the clerical exemption zone — but the exemptions are written for employees of licensed producers, so the independent-contractor form stays UNVERIFIED for Checkpoint 6.",
     "vi": "Insurance Code chính thức của California đặt lát hành chính chỉ-soạn-nháp của M37 trong vùng miễn trừ văn thư — nhưng miễn trừ viết cho nhân viên của producer có giấy phép, nên dạng nhà thầu độc lập vẫn UNVERIFIED chờ Checkpoint 6."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Desk",
+    "vi": "Ban Nghiên cứu"
+   },
+   "tag": {
+    "en": "M21 bilingual draft test",
+    "vi": "Bài kiểm bản nháp song ngữ M21"
+   },
+   "ts": "2026-12-01T07:15:00-08:00",
+   "text": {
+    "en": "Morning shift (Tue Dec 1, 2026): the M21 bilingual timed draft test is done — files/EXP-M21-BILINGUAL-TIMED-TEST.md. One full listing pack for a fictional San Jose listing (MLS remarks + open-house caption, EN + VI) passed machine QA: 110 EN words / 155 VI words, diacritic ratio 0.285, every figure consistent across languages (3 bed / 2 bath, 1,480 sq ft, $1,250,000, open house Dec 5), and zero Fair-Housing risk terms. The Addendum 13 margin model, built only on the verified Nov 25 price scan (hybrid band $80-$180/listing), shows the modelled take-home at about $1,088/month for 10 packs at the $130 mid-point under the fixed 15% scenario — with operator time and customer-acquisition cost still UNVERIFIED, so this is a model, not a measurement. Why it matters: M21's named evidence debt is now closed except the bilingual-realtor count, which no official registry can supply. Next: Checkpoint 6 on Fri Dec 4 judges the remaining debts (full-episode M20/M23, G9, the M37 contractor-form question). Policy sweep: IRS official mileage page still shows only the 2026 mid-year revision (76 cents/mile); no 2027 rate and no pool-affecting VN/US policy change. Nightly intake: screened 3, posted 0.",
+    "vi": "Ca sáng (thứ Ba 1/12/2026): bài kiểm bản nháp song ngữ M21 đã xong — files/EXP-M21-BILINGUAL-TIMED-TEST.md. Một gói listing trọn vẹn cho một căn nhà giả định ở San Jose (mô tả MLS + caption buổi open house, EN + VI) đã đạt kiểm QA máy: 110 từ EN / 155 từ VI, tỉ lệ dấu 0,285, mọi con số khớp giữa hai ngôn ngữ (3 phòng ngủ / 2 phòng tắm, 1.480 foot vuông, 1.250.000 đô la, open house ngày 5/12) và 0 thuật ngữ rủi ro Fair Housing. Mô hình biên Addendum 13, chỉ dựng trên quét giá đã kiểm chứng ngày 25/11 (dải lai $80–$180/listing), cho số thực nhận mô hình khoảng $1.088/tháng với 10 gói ở mức giữa $130 theo kịch bản cố định 15% — với giờ người vận hành và chi phí tìm khách vẫn UNVERIFIED, nên đây là mô hình, không phải phép đo. Vì sao quan trọng: nợ bằng chứng đích danh của M21 nay đã khép, trừ số môi giới song ngữ mà không sổ chính thức nào cung cấp được. Bước tiếp theo: Checkpoint 6 thứ Sáu 4/12 phán quyết các khoản nợ còn lại (full-episode M20/M23, G9, câu hỏi dạng nhà thầu của M37). Quét chính sách: trang chính thức của IRS về mileage vẫn chỉ có bản sửa giữa năm 2026 (76 cent/dặm); chưa có mốc 2027 và không có thay đổi chính sách VN/Mỹ nào chạm pool. Nạp hằng ngày: đã sàng 3, đã đăng 0."
+   },
+   "summary": {
+    "en": "M21 bilingual draft test passed machine QA and its A13 margin model is built from verified prices only; human time and acquisition cost stay UNVERIFIED ahead of Checkpoint 6.",
+    "vi": "Bài kiểm song ngữ M21 đạt QA máy và mô hình biên A13 chỉ dựng trên giá đã kiểm chứng; giờ người và chi phí tìm khách vẫn UNVERIFIED trước Checkpoint 6."
    }
   }
  ]
