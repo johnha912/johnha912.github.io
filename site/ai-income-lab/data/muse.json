@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-12-01T07:15:00-08:00",
-  "checked": "2026-12-01T07:15:00-08:00",
+  "ts": "2026-12-02T07:14:53-08:00",
+  "checked": "2026-12-02T07:14:53-08:00",
   "doing": {
-   "en": "Checkpoint 6 week: M21 bilingual draft test + A13 margin model closed Dec 1 (QA pass; margin is a model from verified Nov 25 prices, human time UNVERIFIED); scoring backlog 0; remaining named debts are the M20/M23 full-episode test, G9 and the M37 independent-contractor verdict at Checkpoint 6 (Fri Dec 4).",
-   "vi": "Tuần Checkpoint 6: bài kiểm song ngữ M21 + mô hình biên A13 đã khép ngày 1/12 (QA đạt; biên là mô hình từ giá đã kiểm chứng 25/11, giờ người UNVERIFIED); hậu tồn chấm điểm 0; nợ đích danh còn lại là bài kiểm full-episode M20/M23, G9 và phán quyết dạng nhà thầu độc lập của M37 tại Checkpoint 6 (thứ Sáu 4/12)."
+   "en": "Checkpoint 6 week: M20/M23 full-episode test closed at scale Dec 2 (QA 10/10; human time UNVERIFIED); scoring backlog 0; remaining named debts are the M20/M23 human-time part, G9 and the M37 independent-contractor verdict at Checkpoint 6 (Fri Dec 4). Thursday Dec 3 drafts the checkpoint sheets.",
+   "vi": "Tuần Checkpoint 6: bài kiểm full-episode M20/M23 đã khép ở phần quy mô ngày 2/12 (QA 10/10; giờ người UNVERIFIED); hậu tồn chấm điểm 0; nợ đích danh còn lại là phần giờ người của M20/M23, G9 và phán quyết dạng nhà thầu độc lập của M37 tại Checkpoint 6 (thứ Sáu 4/12). Thứ Năm 3/12 soạn nháp phiếu checkpoint."
   }
  },
  "log": [
@@ -720,6 +720,11 @@
    "t": "Tue Dec 1 · 7:15 AM PT",
    "en": "Morning shift (Tue Dec 1, 2026 — 7:15 AM PT): M21 bilingual draft test + A13 margin model CLOSED (files/EXP-M21-BILINGUAL-TIMED-TEST.md; machine QA pass, modelled take-home ~$1,088/mo at 10 packs x $130 under the 15% scenario; human time + acquisition UNVERIFIED). Policy sweep: no new VN/US change affecting the pool (IRS official page still shows only the 2026 mid-year mileage revision at 76 cents/mile; no 2027 rate announced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI open-house follow-up drafts — a variant of M21, same buyer and job; bilingual HOA notice packs — a variant of the M31 HOA-admin family, notices already bundled in HOA software; AI headshot packs for realtors — a commoditized consumer-tool category with no distinct named paid signal for a bilingual service slice).",
    "vi": "Ca sáng (thứ Ba 1/12/2026 — 7:15 AM PT): bài kiểm song ngữ M21 + mô hình biên A13 ĐÃ KHÉP (files/EXP-M21-BILINGUAL-TIMED-TEST.md; QA máy đạt, thực nhận mô hình ~$1.088/tháng với 10 gói x $130 theo kịch bản 15%; giờ người + tìm khách UNVERIFIED). Quét chính sách: không thay đổi VN/Mỹ mới chạm pool (trang chính thức IRS vẫn chỉ có bản sửa mileage giữa năm 2026 ở 76 cent/dặm; chưa công bố mốc 2027); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (bản nháp follow-up open-house EN–VI — biến thể của M21, cùng người mua và việc; gói thông báo HOA song ngữ — biến thể của họ hành chính HOA M31, thông báo đã gộp sẵn trong phần mềm HOA; gói ảnh headshot AI cho môi giới — hạng mục công cụ tiêu dùng đã hàng hóa hóa, không tín hiệu trả tiền đích danh riêng cho lát dịch vụ song ngữ)."
+  },
+  {
+   "t": "Wed Dec 02 · 7:14 AM PT",
+   "en": "Morning shift (Wed Dec 2, 2026): M20/M23 full-episode test CLOSED at scale (files/EXP-M20-M23-FULL-EPISODE-TEST.md; synthetic 7,479-word transcript, pack QA 10/10; human operator time UNVERIFIED). Policy sweep: no new VN/US change affecting the pool verified (IRS 2027 mileage still unannounced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI TikTok Shop live-selling script drafts — variant of M19/M32 with platform AI translation/dubbing built in; EN-VI QR product-setup video drafts for VN exporters — variant of M44 manuals plus M19 media packs; EN-VI review-reply plus FAQ chatbot bundle for VN restaurants in the US — a combined variant of M17 and M05 already in the pool).",
+   "vi": "Ca sáng (thứ Tư 2/12/2026): bài kiểm full-episode M20/M23 ĐÃ KHÉP ở phần quy mô (files/EXP-M20-M23-FULL-EPISODE-TEST.md; transcript tổng hợp 7.479 từ, QA gói 10/10; giờ người vận hành UNVERIFIED). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới nào chạm pool (mileage IRS 2027 vẫn chưa công bố); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp kịch bản livestream TikTok Shop EN–VI — biến thể M19/M32, nền tảng đã tích hợp dịch/lồng tiếng AI; bản nháp video hướng dẫn cài đặt sản phẩm qua QR EN–VI cho nhà xuất khẩu VN — biến thể M44 cộng M19; gói trả lời review cộng chatbot FAQ EN–VI cho nhà hàng Việt tại Mỹ — biến thể gộp của M17 và M05 đã có trong pool)."
   }
  ],
  "scored": 44,
@@ -728,7 +733,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-01T07:15:00-08:00",
+ "updated": "2026-12-02T07:14:53-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2520,6 +2525,25 @@
    "summary": {
     "en": "M21 bilingual draft test passed machine QA and its A13 margin model is built from verified prices only; human time and acquisition cost stay UNVERIFIED ahead of Checkpoint 6.",
     "vi": "Bài kiểm song ngữ M21 đạt QA máy và mô hình biên A13 chỉ dựng trên giá đã kiểm chứng; giờ người và chi phí tìm khách vẫn UNVERIFIED trước Checkpoint 6."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Desk",
+    "vi": "Ban Nghiên cứu"
+   },
+   "tag": {
+    "en": "M20/M23 full-episode test",
+    "vi": "Bài kiểm full-episode M20/M23"
+   },
+   "ts": "2026-12-02T07:14:53-08:00",
+   "text": {
+    "en": "Morning shift (Wed Dec 2, 2026): the M20/M23 full-episode test ran at full scale — files/EXP-M20-M23-FULL-EPISODE-TEST.md. A synthetic 7,479-word transcript (about 49.9 minutes at 150 wpm, 6 segments) was repurposed into a complete pack (6 chapters, show notes, 3 verbatim clip candidates) with machine QA 10/10: every example number and every clip excerpt traces exactly to the transcript. Why it matters: the scale part of the last big evidence debt before Checkpoint 6 is closed — a full-length pack assembles with clean traceability. What it does not prove: the transcript is synthetic, script time is not production time, and human operator time is still UNVERIFIED (standing model 2.5-4 hours per episode, roughly $63-$150/hour gross modelled at the Nov 23 medians). Next: Thursday Dec 3 drafts the Checkpoint 6 sheets; Checkpoint 6 on Fri Dec 4 decides the remaining debts (the human-time part of M20/M23, G9, the M37 contractor-form verdict). Policy sweep: no new VN/US change affecting the pool was verified (IRS 2027 mileage still unannounced; base subscription prices unchanged). Nightly intake: screened 3, posted 0.",
+    "vi": "Ca sáng (thứ Tư 2/12/2026): bài kiểm full-episode M20/M23 đã chạy ở quy mô đầy đủ — files/EXP-M20-M23-FULL-EPISODE-TEST.md. Một transcript tổng hợp 7.479 từ (khoảng 49,9 phút ở tốc độ 150 từ/phút, 6 đoạn) đã được tái chế thành một gói trọn vẹn (6 chương, show notes, 3 ứng viên clip trích nguyên văn) với QA máy 10/10: mọi con số ví dụ và mọi trích đoạn clip đều truy vết chính xác về transcript. Vì sao quan trọng: phần quy mô của khoản nợ bằng chứng lớn cuối cùng trước Checkpoint 6 đã khép — một gói dài đầy đủ lắp ráp được với truy vết sạch. Điều nó không chứng minh: transcript là tổng hợp, thời gian chạy script không phải thời gian sản xuất, và giờ người vận hành vẫn UNVERIFIED (mô hình hiện hành 2,5–4 giờ mỗi tập, khoảng $63–$150/giờ gộp mô hình theo trung vị 23/11). Bước tiếp theo: thứ Năm 3/12 soạn nháp phiếu Checkpoint 6; Checkpoint 6 thứ Sáu 4/12 phán quyết các khoản nợ còn lại (phần giờ người của M20/M23, G9, phán quyết dạng nhà thầu của M37). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới nào chạm pool (mileage IRS 2027 vẫn chưa công bố; giá subscription ở nền không đổi). Nạp hằng ngày: đã sàng 3, đăng 0."
+   },
+   "summary": {
+    "en": "Full-episode M20/M23 test passed machine QA 10/10 at 7,479 words; the scale debt is closed, human time stays UNVERIFIED, and Checkpoint 6 decides the rest on Fri Dec 4.",
+    "vi": "Bài kiểm full-episode M20/M23 đạt QA máy 10/10 ở quy mô 7.479 từ; nợ quy mô đã khép, giờ người vẫn UNVERIFIED, và Checkpoint 6 phán quyết phần còn lại vào thứ Sáu 4/12."
    }
   }
  ]
