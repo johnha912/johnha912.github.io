@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-12-02T07:14:53-08:00",
-  "checked": "2026-12-02T07:14:53-08:00",
+  "ts": "2026-12-03T07:13:52-08:00",
+  "checked": "2026-12-03T07:13:52-08:00",
   "doing": {
-   "en": "Checkpoint 6 week: M20/M23 full-episode test closed at scale Dec 2 (QA 10/10; human time UNVERIFIED); scoring backlog 0; remaining named debts are the M20/M23 human-time part, G9 and the M37 independent-contractor verdict at Checkpoint 6 (Fri Dec 4). Thursday Dec 3 drafts the checkpoint sheets.",
-   "vi": "Tuần Checkpoint 6: bài kiểm full-episode M20/M23 đã khép ở phần quy mô ngày 2/12 (QA 10/10; giờ người UNVERIFIED); hậu tồn chấm điểm 0; nợ đích danh còn lại là phần giờ người của M20/M23, G9 và phán quyết dạng nhà thầu độc lập của M37 tại Checkpoint 6 (thứ Sáu 4/12). Thứ Năm 3/12 soạn nháp phiếu checkpoint."
+   "en": "Checkpoint 6 draft sheets written Thu Dec 3 (backlog 0; no score change proposed); Friday Dec 4 checkpoint rules on the M37 contractor form, G9, and the Addendum 17 register. OPS-09 push backlog still open.",
+   "vi": "Nháp phiếu Checkpoint 6 đã soạn thứ Năm 3/12 (hậu tồn 0; không đề xuất đổi điểm); checkpoint thứ Sáu 4/12 phán quyết dạng nhà thầu M37, G9 và sổ Addendum 17. Hàng đợi đẩy OPS-09 vẫn mở."
   }
  },
  "log": [
@@ -725,6 +725,11 @@
    "t": "Wed Dec 02 · 7:14 AM PT",
    "en": "Morning shift (Wed Dec 2, 2026): M20/M23 full-episode test CLOSED at scale (files/EXP-M20-M23-FULL-EPISODE-TEST.md; synthetic 7,479-word transcript, pack QA 10/10; human operator time UNVERIFIED). Policy sweep: no new VN/US change affecting the pool verified (IRS 2027 mileage still unannounced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present), OPS-08 pass (results 44 == scored 44). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI TikTok Shop live-selling script drafts — variant of M19/M32 with platform AI translation/dubbing built in; EN-VI QR product-setup video drafts for VN exporters — variant of M44 manuals plus M19 media packs; EN-VI review-reply plus FAQ chatbot bundle for VN restaurants in the US — a combined variant of M17 and M05 already in the pool).",
    "vi": "Ca sáng (thứ Tư 2/12/2026): bài kiểm full-episode M20/M23 ĐÃ KHÉP ở phần quy mô (files/EXP-M20-M23-FULL-EPISODE-TEST.md; transcript tổng hợp 7.479 từ, QA gói 10/10; giờ người vận hành UNVERIFIED). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới nào chạm pool (mileage IRS 2027 vẫn chưa công bố); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (đủ msg-ava / previewOf / noindex), OPS-08 đạt (results 44 == scored 44). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp kịch bản livestream TikTok Shop EN–VI — biến thể M19/M32, nền tảng đã tích hợp dịch/lồng tiếng AI; bản nháp video hướng dẫn cài đặt sản phẩm qua QR EN–VI cho nhà xuất khẩu VN — biến thể M44 cộng M19; gói trả lời review cộng chatbot FAQ EN–VI cho nhà hàng Việt tại Mỹ — biến thể gộp của M17 và M05 đã có trong pool)."
+  },
+  {
+   "t": "Thu Dec 03 · 7:13 AM PT",
+   "en": "Morning shift (Thu Dec 3, 2026 — Thursday draft day, roster v2 §4): DEBATE-SHEETS-CHECKPOINT-6.md drafted (evidence review since Checkpoint 5 with no flip condition met and no score change proposed; M37 contractor-form and G9 verdicts framed for Friday; draft Addendum 17 register at 0 stall marks, M06 price pilot and M05 outreach printed by name as OWNER-BLOCKED). Policy sweep: no new VN/US change affecting the pool verified (IRS 2027 mileage still unannounced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present in the clone), OPS-08 pass (results 44 == scored 44), OPS-07 not triggered (backlog 0, draft in preparation). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI dental-clinic recall/reminder drafts — variant of the M29/M30 admin-draft family, recall flows already bundled in practice software; EN-VI subtitle-QC drafts for creators — variant of M15/M20, commodity per-minute work with no named separate buyer signal in this screen; EN-VI Etsy listing-translation drafts — variant of M19/M35, no separate paid signal for the translation-only slice in this screen). Push status: OPS-09 still open — clone entered this run 11 commits ahead after SSH-over-proxy resets since Nov 26; this run retries under the deploy checklist and reports the outcome honestly.",
+   "vi": "Ca sáng (thứ Năm 3/12/2026 — ngày soạn nháp theo roster v2 §4): đã soạn DEBATE-SHEETS-CHECKPOINT-6.md (rà soát bằng chứng kể từ Checkpoint 5, không điều kiện lật nào chạm, không đề xuất đổi điểm; khung phán quyết dạng nhà thầu M37 và G9 cho thứ Sáu; nháp sổ nợ Addendum 17 ở 0 vết, pilot giá M06 và outreach M05 in đích danh OWNER-BLOCKED). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới chạm pool (mileage IRS 2027 vẫn chưa công bố); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (msg-ava / previewOf / noindex đều có trong clone), OPS-08 đạt (results 44 == scored 44), OPS-07 không kích hoạt (hậu tồn 0, nháp đang chuẩn bị). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp nhắc tái khám nha khoa EN–VI — biến thể họ bản nháp hành chính M29/M30, luồng nhắc đã gộp trong phần mềm phòng khám; bản nháp kiểm phụ đề EN–VI cho nhà sáng tạo — biến thể M15/M20, việc theo phút đã phổ thông hóa, không tín hiệu người mua riêng đích danh trong lần sàng này; bản nháp dịch listing Etsy EN–VI — biến thể M19/M35, không tín hiệu trả tiền riêng cho lát chỉ-dịch trong lần sàng này). Trạng thái đẩy: OPS-09 vẫn mở — clone vào lượt đã ahead 11 commit sau các lần reset SSH qua proxy từ 26/11; lượt này thử lại theo checklist đẩy và báo cáo kết quả trung thực."
   }
  ],
  "scored": 44,
@@ -733,7 +738,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-02T07:14:53-08:00",
+ "updated": "2026-12-03T07:13:52-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2544,6 +2549,25 @@
    "summary": {
     "en": "Full-episode M20/M23 test passed machine QA 10/10 at 7,479 words; the scale debt is closed, human time stays UNVERIFIED, and Checkpoint 6 decides the rest on Fri Dec 4.",
     "vi": "Bài kiểm full-episode M20/M23 đạt QA máy 10/10 ở quy mô 7.479 từ; nợ quy mô đã khép, giờ người vẫn UNVERIFIED, và Checkpoint 6 phán quyết phần còn lại vào thứ Sáu 4/12."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Desk",
+    "vi": "Ban Nghiên cứu"
+   },
+   "tag": {
+    "en": "Checkpoint 6 draft sheets (Thursday)",
+    "vi": "Nháp phiếu Checkpoint 6 (thứ Năm)"
+   },
+   "ts": "2026-12-03T07:13:52-08:00",
+   "text": {
+    "en": "Morning shift (Thu Dec 3, 2026): the Checkpoint 6 draft sheets are written — files/DEBATE-SHEETS-CHECKPOINT-6.md (DRAFT). The scoring backlog is 0, so the draft does three things: (A) it reviews the evidence closed since Checkpoint 5 — M30 Vietnamese-CRM check (Nov 28), M34 California UPL boundary (Nov 29), M37 insurance-licensing slice (Nov 30), M21 bilingual timed test + Addendum 13 model (Dec 1), M20/M23 full-episode test at scale (Dec 2) — and reads no flip condition as met, so it proposes no score change for any locked candidate; (B) it frames the two verdicts Friday must actually give: the M37 independent-contractor form (the Section 1635 clerical exemptions are written for employees of a licensed producer) and G9 (the characterisation of foreign-platform income in Vietnam, still UNVERIFIED in the official texts retrieved); (C) it prints the draft Addendum 17 debt register — all registered Lab debts ran in agent form, 0 stall marks expected, with M06 price pilot and M05 outreach printed by name as OWNER-BLOCKED, and it asks Friday to decide by name whether the remaining human-time items (M20/M23, M43-M46) get registered with a deadline before the Dec 25 season end. Policy sweep: no new VN/US change affecting the pool was verified (IRS 2027 mileage still unannounced in trackers checked against IRS text to Nov 29; base subscription prices unchanged). Nightly intake: screened 3, posted 0.",
+    "vi": "Ca sáng (thứ Năm 3/12/2026): bản nháp phiếu Checkpoint 6 đã soạn xong — files/DEBATE-SHEETS-CHECKPOINT-6.md (NHÁP). Hậu tồn chấm điểm bằng 0 nên nháp làm ba việc: (A) rà soát bằng chứng đã khép kể từ Checkpoint 5 — kiểm module tiếng Việt CRM cho M30 (28/11), ranh giới UPL California cho M34 (29/11), lát giấy phép bảo hiểm cho M37 (30/11), bài kiểm bấm giờ song ngữ + mô hình Addendum 13 cho M21 (1/12), bài kiểm full-episode M20/M23 ở quy mô đầy đủ (2/12) — và đọc không điều kiện lật nào chạm, nên không đề xuất đổi điểm cho bất kỳ ứng viên đã khóa nào; (B) khung hai phán quyết thứ Sáu phải ra thật: dạng nhà thầu độc lập của M37 (miễn trừ văn thư §1635 viết cho nhân viên của producer có giấy phép) và G9 (tính chất thu nhập nền tảng nước ngoài theo luật VN, vẫn UNVERIFIED trong các văn bản chính thức đã truy); (C) in nháp sổ nợ Addendum 17 — mọi khoản nợ Lab đã đăng ký đều đã chạy dạng agent, dự kiến 0 vết đứng yên, với pilot giá M06 và outreach M05 in đích danh là OWNER-BLOCKED, và đề nghị thứ Sáu quyết đích danh có đăng ký các khoản giờ người còn lại (M20/M23, M43–M46) kèm hạn chót trước mốc cuối mùa 25/12 hay không. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới chạm pool (mileage IRS 2027 vẫn chưa công bố theo các bản theo dõi đối chiếu văn bản IRS tới 29/11; giá subscription ở nền không đổi). Nạp hằng ngày: đã sàng 3, đăng 0."
+   },
+   "summary": {
+    "en": "Thursday draft for Checkpoint 6 is ready: evidence since Checkpoint 5 proposes no score change; Friday must rule on the M37 contractor form and G9, and decide the Addendum 17 register for the remaining human-time items.",
+    "vi": "Nháp thứ Năm cho Checkpoint 6 đã sẵn sàng: bằng chứng kể từ Checkpoint 5 không đề xuất đổi điểm; thứ Sáu phải phán quyết dạng nhà thầu của M37 và G9, và quyết sổ Addendum 17 cho các khoản giờ người còn lại."
    }
   }
  ]
