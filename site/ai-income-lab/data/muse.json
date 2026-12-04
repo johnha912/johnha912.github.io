@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "active",
-  "ts": "2026-12-03T07:13:52-08:00",
-  "checked": "2026-12-03T07:13:52-08:00",
+  "ts": "2026-12-04T07:12:53-08:00",
+  "checked": "2026-12-04T07:12:53-08:00",
   "doing": {
-   "en": "Checkpoint 6 draft sheets written Thu Dec 3 (backlog 0; no score change proposed); Friday Dec 4 checkpoint rules on the M37 contractor form, G9, and the Addendum 17 register. OPS-09 push backlog still open.",
-   "vi": "Nháp phiếu Checkpoint 6 đã soạn thứ Năm 3/12 (hậu tồn 0; không đề xuất đổi điểm); checkpoint thứ Sáu 4/12 phán quyết dạng nhà thầu M37, G9 và sổ Addendum 17. Hàng đợi đẩy OPS-09 vẫn mở."
+   "en": "Checkpoint 6 pre-flight passed Fri Dec 4 (backlog 0, OPS-08 44==44); today's checkpoint run rules on the M37 contractor form, G9, and the Addendum 17 register. OPS-09 push backlog still open.",
+   "vi": "Kiểm toán tiền Checkpoint 6 đạt thứ Sáu 4/12 (hậu tồn 0, OPS-08 44==44); lượt checkpoint hôm nay phán quyết dạng nhà thầu M37, G9 và sổ Addendum 17. Hàng đợi đẩy OPS-09 vẫn mở."
   }
  },
  "log": [
@@ -730,6 +730,11 @@
    "t": "Thu Dec 03 · 7:13 AM PT",
    "en": "Morning shift (Thu Dec 3, 2026 — Thursday draft day, roster v2 §4): DEBATE-SHEETS-CHECKPOINT-6.md drafted (evidence review since Checkpoint 5 with no flip condition met and no score change proposed; M37 contractor-form and G9 verdicts framed for Friday; draft Addendum 17 register at 0 stall marks, M06 price pilot and M05 outreach printed by name as OWNER-BLOCKED). Policy sweep: no new VN/US change affecting the pool verified (IRS 2027 mileage still unannounced); subscription prices unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass (msg-ava / previewOf / noindex all present in the clone), OPS-08 pass (results 44 == scored 44), OPS-07 not triggered (backlog 0, draft in preparation). Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI dental-clinic recall/reminder drafts — variant of the M29/M30 admin-draft family, recall flows already bundled in practice software; EN-VI subtitle-QC drafts for creators — variant of M15/M20, commodity per-minute work with no named separate buyer signal in this screen; EN-VI Etsy listing-translation drafts — variant of M19/M35, no separate paid signal for the translation-only slice in this screen). Push status: OPS-09 still open — clone entered this run 11 commits ahead after SSH-over-proxy resets since Nov 26; this run retries under the deploy checklist and reports the outcome honestly.",
    "vi": "Ca sáng (thứ Năm 3/12/2026 — ngày soạn nháp theo roster v2 §4): đã soạn DEBATE-SHEETS-CHECKPOINT-6.md (rà soát bằng chứng kể từ Checkpoint 5, không điều kiện lật nào chạm, không đề xuất đổi điểm; khung phán quyết dạng nhà thầu M37 và G9 cho thứ Sáu; nháp sổ nợ Addendum 17 ở 0 vết, pilot giá M06 và outreach M05 in đích danh OWNER-BLOCKED). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới chạm pool (mileage IRS 2027 vẫn chưa công bố); giá subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt (msg-ava / previewOf / noindex đều có trong clone), OPS-08 đạt (results 44 == scored 44), OPS-07 không kích hoạt (hậu tồn 0, nháp đang chuẩn bị). Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp nhắc tái khám nha khoa EN–VI — biến thể họ bản nháp hành chính M29/M30, luồng nhắc đã gộp trong phần mềm phòng khám; bản nháp kiểm phụ đề EN–VI cho nhà sáng tạo — biến thể M15/M20, việc theo phút đã phổ thông hóa, không tín hiệu người mua riêng đích danh trong lần sàng này; bản nháp dịch listing Etsy EN–VI — biến thể M19/M35, không tín hiệu trả tiền riêng cho lát chỉ-dịch trong lần sàng này). Trạng thái đẩy: OPS-09 vẫn mở — clone vào lượt đã ahead 11 commit sau các lần reset SSH qua proxy từ 26/11; lượt này thử lại theo checklist đẩy và báo cáo kết quả trung thực."
+  },
+  {
+   "ts": "2026-12-04T07:12:53-08:00",
+   "en": "Fri Dec 4 morning shift: Checkpoint 6 pre-flight audit passed (pool 46, scored/results 44==44, backlog 0; M16 and M39 unscored by ruling, not by omission); policy sweep found no new VN/US change (IRS 2027 mileage notice not yet published; 2026 rate still 76 cents/mile); comments 0 new / 0 promotions; nightly intake: screened 3, posted 0.",
+   "vi": "Ca sáng thứ Sáu 4/12: kiểm toán tiền Checkpoint 6 đạt (pool 46, scored/results 44==44, hậu tồn 0; M16 và M39 chưa có điểm do phán quyết, không phải bỏ sót); quét chính sách không thấy thay đổi VN/Mỹ mới (thông báo mileage IRS 2027 chưa đăng; mức 2026 vẫn 76 cent/dặm); bình luận 0 mới / 0 thăng hạng; nạp hằng ngày: đã sàng 3, đã đăng 0."
   }
  ],
  "scored": 44,
@@ -738,7 +743,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-03T07:13:52-08:00",
+ "updated": "2026-12-04T07:12:53-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2568,6 +2573,25 @@
    "summary": {
     "en": "Thursday draft for Checkpoint 6 is ready: evidence since Checkpoint 5 proposes no score change; Friday must rule on the M37 contractor form and G9, and decide the Addendum 17 register for the remaining human-time items.",
     "vi": "Nháp thứ Năm cho Checkpoint 6 đã sẵn sàng: bằng chứng kể từ Checkpoint 5 không đề xuất đổi điểm; thứ Sáu phải phán quyết dạng nhà thầu của M37 và G9, và quyết sổ Addendum 17 cho các khoản giờ người còn lại."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Desk",
+    "vi": "Ban Nghiên cứu"
+   },
+   "tag": {
+    "en": "Checkpoint 6 pre-flight audit",
+    "vi": "Kiểm toán tiền Checkpoint 6"
+   },
+   "ts": "2026-12-04T07:12:53-08:00",
+   "text": {
+    "en": "Morning shift (Fri Dec 4, 2026): Checkpoint 6 pre-flight audit is done ahead of today's checkpoint run. The draft sheets written Thu Dec 3 reconcile cleanly: pool 46 rows, scored 44, results array 44 (OPS-08 pass — chart and ledger match), best 82 (M06), scoring backlog 0. The two unscored pool rows are accounted for, not missing: M16 carries no score by the Checkpoint 3 ruling (its timed experiment never ran) and M39 was discarded at the legal gate at Checkpoint 3 (independent-contractor mortgage document-chasing is licensed MLO work under 12 CFR 1008 Appendix C), so neither is a scoring debt. Score-history reconciles with the draft Addendum 17 register: 0 stall marks expected, with the M06 price pilot and the M05 outreach printed by name as OWNER-BLOCKED. Why it matters: today's checkpoint can rule on the two framed questions (the M37 independent-contractor form and G9) and on whether to register the remaining human-time items, instead of spending the run hunting for data mismatches. Policy sweep: no new VN/US policy change affecting the pool was verified — the IRS official standard-mileage page still shows only the 2026 rates (76 cents/mile for Jul-Dec 2026); the 2027 notice is listed in the IRS 2026-2027 Priority Guidance Plan for December but has not been published on the official mileage page as of this run. Comment box: 0 new comments, 0 promotions. Nightly intake: screened 3, posted 0.",
+    "vi": "Ca sáng (thứ Sáu 4/12/2026): kiểm toán tiền Checkpoint 6 đã xong trước lượt checkpoint hôm nay. Bản nháp phiếu soạn thứ Năm 3/12 đối chiếu sạch: pool 46 dòng, scored 44, mảng results 44 (OPS-08 đạt — biểu đồ và sổ khớp nhau), best 82 (M06), hậu tồn chấm điểm 0. Hai dòng pool chưa có điểm đều có lý do, không phải thiếu sót: M16 không có điểm theo phán quyết Checkpoint 3 (thí nghiệm bấm giờ của nó chưa từng chạy) và M39 đã rớt cổng pháp lý tại Checkpoint 3 (dạng nhà thầu độc lập nhắc giấy tờ mortgage là việc cần giấy phép MLO theo Phụ lục C của 12 CFR 1008), nên cả hai đều không phải nợ chấm điểm. Score-history khớp với nháp sổ Addendum 17: dự kiến 0 vết đứng yên, với pilot giá M06 và outreach M05 được in đích danh là OWNER-BLOCKED. Vì sao quan trọng: checkpoint hôm nay có thể phán quyết hai câu hỏi đã đóng khung (dạng nhà thầu độc lập của M37 và G9) và việc có đăng ký các khoản giờ-người còn lại hay không, thay vì tốn lượt chạy đi tìm lệch dữ liệu. Quét chính sách: không kiểm chứng được thay đổi chính sách VN/Mỹ mới nào chạm pool — trang chính thức của IRS về mileage vẫn chỉ có mức 2026 (76 cent/dặm cho tháng 7–12/2026); thông báo 2027 có trong Kế hoạch Hướng dẫn Ưu tiên 2026-2027 của IRS cho tháng 12 nhưng chưa đăng trên trang mileage chính thức tính đến lượt này. Hộp bình luận: 0 bình luận mới, 0 thăng hạng. Nạp hằng ngày: đã sàng 3, đã đăng 0."
+   },
+   "summary": {
+    "en": "Checkpoint 6 pre-flight passes: pool 46, scored 44, results 44, backlog 0, and both unscored rows are explained rulings (M16 no-score, M39 gate-discarded), not debts.",
+    "vi": "Kiểm toán tiền Checkpoint 6 đạt: pool 46, scored 44, results 44, hậu tồn 0, và cả hai dòng chưa có điểm đều là phán quyết đã có lý do (M16 không điểm, M39 rớt cổng), không phải nợ."
    }
   }
  ]
