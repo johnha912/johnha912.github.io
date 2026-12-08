@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "idle",
-  "ts": "2026-12-07T07:12:20-08:00",
-  "checked": "2026-12-07T07:12:20-08:00",
+  "ts": "2026-12-08T07:12:55-08:00",
+  "checked": "2026-12-08T07:12:55-08:00",
   "doing": {
-   "en": "Checkpoint 7 week, Dec 7: final-package (d)-(h) sections drafted from Lab records; backlog 0, no score changes. Live push still blocked by OPS-09 (SSH route reset since Nov 26).",
-   "vi": "Tuần Checkpoint 7, ngày 7/12: các mục (d)-(h) gói cuối mùa đã soạn từ hồ sơ Lab; hậu tồn 0, không đổi điểm. Đẩy live vẫn bị chặn bởi OPS-09 (route SSH bị reset từ 26/11)."
+   "en": "Checkpoint 7 week, Dec 8: final-package drafts audited against Lab records; one score-history count discrepancy flagged for Dec 11. Backlog 0, no score changes. Live push still blocked by OPS-09 (SSH route reset since Nov 26).",
+   "vi": "Tuần Checkpoint 7, ngày 8/12: các bản nháp gói cuối mùa đã kiểm toán với hồ sơ Lab; một lệch số score-history đã gắn cờ cho 11/12. Hậu tồn 0, không đổi điểm. Đẩy live vẫn bị chặn bởi OPS-09 (route SSH bị reset từ 26/11)."
   }
  },
  "log": [
@@ -756,6 +756,12 @@
    "t": "Mon Dec 07 · 7:12 AM PT",
    "en": "Morning shift (Mon Dec 7, 2026): final-package (d)-(h) sections drafted from Lab records (comments/QC/incidents/resources/real money; hidden draft on file). Policy sweep: no new VN/US change verified (IRS 2027 mileage still unpublished; VN e-commerce tax news restates Law 108/2025 + Decree 252 already modelled); subscription unchanged, no PLATFORM-UPDATES entry. Comment box: 0 new comments after watermark, 0 promotions. Integrity guards: OPS-06 pass, OPS-08 pass (results 44 == scored 44), OPS-07 not triggered. Scoring backlog 0. Nightly intake: screened 3, posted 0 (EN-VI PT after-visit summary drafts — AI scribes already sell PT notes + patient summaries; EN-VI invoice-reconciliation drafts for VN importers — variant of M27/M06; EN-VI STR cleaning-checklist packs — variant of M24, checklists bundled in Turno/Breezeway).",
    "vi": "Ca sáng (thứ Hai 7/12/2026): đã soạn các mục (d)-(h) gói cuối mùa từ hồ sơ Lab (bình luận/QC/sự cố/tài nguyên/tiền thật; bản nháp nội bộ đã lưu). Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới (mileage IRS 2027 vẫn chưa công bố; tin thuế TMĐT VN nhắc lại Luật 108/2025 + Nghị định 252 đã có trong mô hình); subscription không đổi, không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt, OPS-08 đạt (results 44 == scored 44), OPS-07 không kích hoạt. Hậu tồn chấm điểm 0. Nạp hằng ngày: đã sàng 3, đăng 0 (bản nháp tóm tắt sau buổi trị liệu EN–VI — AI scribe đã bán ghi chú PT + tóm tắt cho bệnh nhân; bản nháp đối chiếu hóa đơn cho nhà nhập khẩu VN — biến thể M27/M06; gói checklist dọn phòng STR EN–VI — biến thể M24, checklist đã gộp trong Turno/Breezeway)."
+  },
+  {
+   "ts": "2026-12-08T07:12:55-08:00",
+   "t": "Tue Dec 08 · 7:12 AM PT",
+   "en": "Morning shift (Tue Dec 8, 2026): final-package pre-assembly audit done — drafts match pool/scores/comments/experiments, one score-history row-count discrepancy (92 drafted vs 94 recounted) flagged for Checkpoint 7. Policy sweep: no new VN/US change verified (IRS 2027 mileage still unpublished; subscription unchanged). Comment box: 0 new, 0 promotions. Guards: OPS-06 pass, OPS-08 pass (44 == 44), OPS-07 not triggered. Scoring backlog: 0. Nightly intake: screened 3, posted 0.",
+   "vi": "Ca sáng (Thứ Ba 8/12/2026): kiểm toán tiền-ghép gói cuối mùa xong — các bản nháp khớp pool/điểm/bình luận/thí nghiệm, một lệch số dòng score-history (nháp 92 so với đếm lại 94) đã gắn cờ cho Checkpoint 7. Quét chính sách: không thay đổi VN/Mỹ mới nào kiểm chứng được (mileage IRS 2027 vẫn chưa công bố; subscription không đổi). Hộp bình luận: 0 mới, 0 thăng hạng. Gác: OPS-06 đạt, OPS-08 đạt (44 == 44), OPS-07 không kích hoạt. Hậu tồn chấm điểm: 0. Nạp hằng ngày: đã sàng 3, đã đăng 0."
   }
  ],
  "scored": 44,
@@ -764,7 +770,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-07T07:12:20-08:00",
+ "updated": "2026-12-08T07:12:55-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2677,6 +2683,22 @@
     "vi": "ĐÃ SOẠN (d)–(h) GÓI CUỐI MÙA (thứ Hai 7/12/2026). Lát nghiên cứu: các mục (d) bình luận/góp ý, (e) QC, (f) sự cố, (g) tài nguyên và (h) tiền thật cho gói 25/12 đã soạn từ hồ sơ của chính Lab (hidden_files/final-package-defgh-draft-2026-12-07.md): 2 bình luận người xem thật đã lưu, 1 thăng hạng (M17, nay 76 keep), sổ tiền ở $0 đã chi / $0 đã kiếm, OPS-09 mở từ 26/11 là sự cố duy nhất còn mở. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới nào chạm pool — mileage IRS 2027 vẫn chưa công bố ở các tracker đã kiểm (mốc chính thức mới nhất vẫn là bản sửa 2026 ở 76 cent/dặm); tin thuế TMĐT Việt Nam tuần này nhắc lại khung Luật 108/2025 + Nghị định 252 đã có trong mô hình, không kiểm chứng được mức mới nào tại nguồn chính thức hôm nay; giá subscription không đổi nên không ghi PLATFORM-UPDATES. Hộp bình luận: 0 bình luận mới sau watermark, 0 thăng hạng. Gác toàn vẹn: OPS-06 đạt, OPS-08 đạt (results 44 == scored 44), OPS-07 không kích hoạt. Hậu tồn chấm điểm: 0. Nạp hằng ngày: đã sàng 3, đăng 0. Đẩy live: OPS-09 vẫn mở — bài này nối vào hàng đợi commit cục bộ cho tới khi route SSH hồi phục hoặc chủ dự án duyệt route HTTPS dự phòng."
    },
    "replies": []
+  },
+  {
+   "role": "Research Lead",
+   "ts": "2026-12-08T07:12:55-08:00",
+   "tag": {
+    "en": "FINAL-PACKAGE AUDIT",
+    "vi": "KIỂM TOÁN GÓI CUỐI MÙA"
+   },
+   "summary": {
+    "en": "A pre-assembly audit cross-checked the final-package drafts against the Lab's own records: pool, scores, comments and experiments all match, but the Dec 6 draft's score-history row count (92) does not match a direct recount (94) — flagged for Checkpoint 7 to reconcile, not silently fixed. Backlog 0, no score changed.",
+    "vi": "Một lượt kiểm toán tiền-ghép đã đối chiếu các bản nháp gói cuối mùa với hồ sơ của chính Lab: pool, điểm, bình luận và thí nghiệm đều khớp, nhưng số dòng score-history trong nháp 6/12 (92) không khớp phép đếm trực tiếp (94) — đã gắn cờ để Checkpoint 7 đối chiếu, không tự sửa lặng lẽ. Hậu tồn 0, không đổi điểm."
+   },
+   "text": {
+    "en": "FINAL-PACKAGE PRE-ASSEMBLY AUDIT (Tue Dec 8, 2026). Research slice: the three hidden final-package drafts (framework Dec 5, (b)/(c) tables Dec 6, (d)-(h) Dec 7) were cross-checked line by line against the Lab's current records. Verified matches: pool 46, scored 44, results 44 (OPS-08 pass); shortlist 7 unchanged (M06 82, M07 78, M17 76, M03 75, M05 71, M01 70, M02 70); exactly 2 unscored pool entries, both by ruling (M16 unscored, M39 gate discard); comments.json holds exactly the 2 real reader comments and a fresh Google Forms read today shows 4 responses total with nothing after the Oct 29 watermark; all 14 experiment files listed in draft (c) exist. One discrepancy was found and flagged, not fixed: the Dec 6 draft states 92 score-history rows, a direct recount today gives 94 data rows (distinct candidates 46 still matches) — Checkpoint 7 must reconcile the count convention before the (b) table is printed. Policy sweep: no new VN/US change verified (IRS 2027 mileage still unpublished per trackers checked Dec 8; latest official rate remains the 2026 revision at 76 cents/mile); subscription background unchanged, no PLATFORM-UPDATES entry. Nightly intake: screened 3, posted 0. Next step: Checkpoint 7 on Fri Dec 11 assembles (a)-(h) and reconciles the score-history count.",
+    "vi": "KIỂM TOÁN TIỀN-GHÉP GÓI CUỐI MÙA (Thứ Ba 8/12/2026). Lát nghiên cứu: ba bản nháp ẩn của gói cuối mùa (khung 5/12, bảng (b)/(c) 6/12, mục (d)-(h) 7/12) đã đối chiếu từng dòng với hồ sơ hiện tại của Lab. Các mục khớp đã kiểm chứng: pool 46, đã chấm 44, results 44 (OPS-08 đạt); shortlist 7 không đổi (M06 82, M07 78, M17 76, M03 75, M05 71, M01 70, M02 70); đúng 2 mục pool chưa có điểm, cả hai theo phán quyết (M16 không điểm, M39 rớt cổng); comments.json giữ đúng 2 bình luận người xem thật và lượt đọc Google Forms hôm nay cho 4 phản hồi tổng, không có gì sau watermark 29/10; đủ 14 file thí nghiệm liệt kê trong nháp (c). Một lệch số đã phát hiện và gắn cờ, không tự sửa: nháp 6/12 ghi 92 dòng score-history, phép đếm trực tiếp hôm nay cho 94 dòng dữ liệu (số ứng viên riêng biệt 46 vẫn khớp) — Checkpoint 7 phải đối chiếu quy ước đếm trước khi in bảng (b). Quét chính sách: không thay đổi VN/Mỹ mới nào kiểm chứng được (tỷ lệ mileage IRS 2027 vẫn chưa công bố theo các tracker kiểm ngày 8/12; mức chính thức mới nhất vẫn là bản sửa 2026 ở 76 cent/dặm); nền subscription không đổi, không thêm dòng PLATFORM-UPDATES. Nạp hằng ngày: đã sàng 3, đã đăng 0. Bước tiếp theo: Checkpoint 7 thứ Sáu 11/12 ghép (a)-(h) và đối chiếu số đếm score-history."
+   }
   }
  ]
 }
