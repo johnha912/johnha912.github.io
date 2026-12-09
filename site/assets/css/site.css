@@ -918,101 +918,69 @@ main { flex: 1; padding-top: var(--nav-h); }
 /* ==========================================================================
    ABOUT
    ========================================================================== */
-.collage {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--space-3);
-}
-/* Phones: the presentation photo (first on desktop) spans the row below the two squares */
-.collage .frame:nth-child(1) { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 16 / 10; }
-.collage .frame:nth-child(2),
-.collage .frame:nth-child(3) { grid-column: span 3; aspect-ratio: 1; }
-.collage .frame:nth-child(1) img { object-position: 50% 45%; }
-.collage .frame:nth-child(2) img { object-position: 90% 30%; }
-.collage .frame:nth-child(3) img { object-position: 5% 50%; }
+/* One 46rem reading column (intro, Education, Credentials, end row) under a 72rem photo strip. */
+.page-about { --prose: 46rem; }
+.about-col { width: min(100% - 2 * var(--gutter), var(--prose)); margin-inline: auto; }
+.about-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.about-photos .frame { aspect-ratio: 4 / 3; }
+.about-photos .frame:first-child { grid-column: 1 / -1; } /* phones: first photo full width, the other two side by side */
+.about-photos .frame:first-child img { object-position: 50% 45%; }
 @media (min-width: 48rem) {
-  .collage { gap: var(--space-4); }
-  .collage .frame:nth-child(n) { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 5; }
+  .about-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .about-photos .frame:first-child { grid-column: auto; }
 }
-
-/* About is left-aligned like the H1: a lead paragraph exactly as wide as the collage, then sections stacked with generous space. */
-.intro {
+.about-intro {
   margin-top: var(--space-section);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-copy);
-  letter-spacing: var(--tracking-tight);
+  font-size: var(--fs-article);
+  line-height: var(--lh-body);
   color: var(--text-muted);
   text-wrap: pretty;
 }
-.intro strong { color: var(--accent); font-weight: 600; }
-.about-block { padding-block: var(--space-section) 0; }
-.about-block__title {
-  margin-bottom: var(--space-7);
-  font-size: var(--fs-2xl); /* below the H1 (--fs-3xl) */
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tracking-display);
-}
-.about-block__sub {
-  margin-block: var(--space-7) var(--space-5);
-  font-size: var(--fs-xl);
-  letter-spacing: var(--tracking-tight);
-}
-.about-block__title + .about-block__sub { margin-top: 0; }
+.about-intro strong { color: var(--text); font-weight: 600; }
+.about-sec { margin-top: var(--space-section); }
+.about-sec .ed-h { margin-bottom: var(--space-5); }
 
-/* About: education as a ledger, newest first, on the same rhythm as the Credentials rows below
-   (same rules, row padding, min height, and the date column = their provider column).
-   Phones: the date sits on its own line above mark + school/degree, so school names keep the width.
-   Desktop: date | gap | mark | school + degree on one row. Marks are one-colour masks (below). */
+/* Education: logo, school with degree muted, years right-aligned (phones: years under the school).
+   Marks are one-colour masks, so they take the text colour in both themes. */
 .ledger { list-style: none; padding: 0; }
 .ledger li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  row-gap: 2px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-areas: "mark name" ". date";
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
   min-height: 64px;
   padding-block: var(--space-4);
-  border-top: 1px solid var(--border-strong); /* same rules as the .stack rows */
 }
-.ledger li:last-child { border-bottom: 1px solid var(--border-strong); }
-.ledger__date { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--space-2); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-meta); line-height: var(--lh-ui); color: var(--text-faint); }
-.ledger .is-current .ledger__date { color: var(--accent); }
-.ledger__mark { grid-column: 1; grid-row: 2 / span 2; display: grid; width: 28px; height: 28px; margin-right: var(--space-3); }
-/* One-colour school marks: the file is only a mask, so the mark takes the text colour in both themes. */
-.ledger__mark { background: var(--text-muted); -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+.ledger li + li { border-top: 1px solid var(--border); }
+.ledger__mark { grid-area: mark; width: 28px; height: 28px; background: var(--text-muted); -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
 .ledger__mark--neu { --mark: url(/assets/img/logos/northeastern.svg); }
 .ledger__mark--wqu { --mark: url(/assets/img/logos/worldquant.svg); }
 .ledger__mark--suffolk { --mark: url(/assets/img/logos/suffolk.svg); }
 .ledger__mark--ueh { --mark: url(/assets/img/logos/ueh.webp); }
-.ledger__school { grid-column: 2; grid-row: 2; font-weight: 600; font-size: var(--fs-lg); letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); }
-.ledger__degree { grid-column: 2; grid-row: 3; color: var(--text-muted); }
+.ledger__name { grid-area: name; font-size: var(--fs-base); line-height: var(--lh-snug); }
+.ledger__school { font-weight: 500; }
+.ledger__degree { display: block; color: var(--text-muted); }
+.ledger__date { grid-area: date; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; line-height: var(--lh-ui); color: var(--text-faint); }
+.ledger .is-current .ledger__date { color: var(--accent); }
 @media (min-width: 48rem) {
-  .ledger li { grid-template-columns: 9.5rem var(--space-6) auto minmax(0, 1fr); }
-  .ledger__date { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
-  .ledger__mark { grid-column: 3; grid-row: 1 / span 2; width: 32px; height: 32px; margin-right: var(--space-4); }
-  .ledger__school { grid-column: 4; grid-row: 1; }
-  .ledger__degree { grid-column: 4; grid-row: 2; }
+  .ledger li { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "mark name date"; column-gap: var(--space-4); align-items: center; }
+  .ledger__mark { width: 32px; height: 32px; }
+  .ledger__degree { display: inline; }
+  .ledger__degree::before { content: " · "; }
+  .ledger__date { white-space: nowrap; }
 }
 
-/* Reading-size index rows (About credentials): the home rows (.stack) with a
-   mono label on the left, title, arrow. */
-.stack--meta { margin: 0; }
-.stack--meta .stack__btn { padding-block: var(--space-4); }
-.stack--meta .stack__label { row-gap: var(--space-1); }
-.stack--meta .stack__title { font-size: var(--fs-lg); font-weight: 600; letter-spacing: normal; line-height: var(--lh-snug); }
-.stack--meta .stack__desc { font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); }
-.stack--meta .stack__arrow { width: 32px; height: 32px; }
-.stack--meta .stack__arrow svg { width: 20px; height: 20px; }
-@media (min-width: 48rem) {
-  .stack--meta .stack__label { grid-template-columns: 9.5rem minmax(0, 1fr); } /* = the ledger date column */
+/* End of page: hairline, status left, actions right; stacked on phones. */
+/* End of About: a hairline, then the two buttons centered (owner 2026-12-09: no status line). */
+.about-end {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-section);
+  padding-block: var(--space-6) var(--space-section);
+  border-top: 1px solid var(--border-strong);
 }
-
-/* End of page (About): no card, a hairline above, then status, heading, line, buttons. */
-.about-cta { margin-top: var(--space-section); padding-bottom: var(--space-section); border-top: 1px solid var(--border-strong); }
-:is(.about-cta, .page-head) .pill { padding: 0; border: 0; background: none; }
-.about-cta__title { margin-top: var(--space-4); font-size: var(--fs-2xl); letter-spacing: var(--tracking-display); line-height: var(--lh-heading); }
-.about-cta p:not(.pill) { margin-top: var(--space-3); color: var(--text-muted); }
-.about-cta .btn-row { margin-top: var(--space-6); }
+.about-end .btn-row { justify-content: center; }
 .swash path {
   fill: none;
   stroke: var(--accent);
@@ -1748,6 +1716,12 @@ main { flex: 1; padding-top: var(--nav-h); }
   .reach__icon { width: 32px; height: 32px; }
   .reach__name { font-size: var(--fs-base); }
 }
+/* About credentials: the same tiles, 2 x 2 (4 across from 60rem), handle always shown (it names the provider). */
+.reach--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.reach--4 .reach__tile { text-align: center; }
+.reach--4 :is(.reach__name, .reach__handle) { overflow-wrap: anywhere; }
+.reach--4 .reach__handle { display: block; }
+@media (min-width: 60rem) { .reach--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ==========================================================================
    Footer
