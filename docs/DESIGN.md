@@ -70,6 +70,8 @@ Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
 
 ## 5. Components
 
+Section page head (`.page-head`, owner request 2026-12-09): About, Coffee Blog, Music and 404 match the Projects head: centered, H1 `--fs-headline` at `--fw-heavy` (700), `--lh-heading`, `--tracking-tight`, max 22ch, lede centered (`text-wrap: balance`), padding `--space-8` (phones) / `--space-9` (from 60rem). The Contact outline heading uses the same size and top line. Article H1s (`.brew-head`, Privacy `.article-head`, the case study) are not section heads and keep their own sizes.
+
 | Component | Notes |
 |---|---|
 | Logo mark | Avatar line art as a CSS mask in a 40px circle. On hover or keyboard focus it inverts with a 320 ms ease (circle fills with `--text`, drawing turns `--bg`) while a 1.5px accent ring draws itself clockwise (animated `@property --ring`); on press it scales to 0.92 for tactile feedback. Reduced motion makes both instant. |
