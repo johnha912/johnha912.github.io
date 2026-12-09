@@ -110,14 +110,51 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
 .sched td,.sched th{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .sched{border-collapse:collapse;width:100%;font-size:.95rem}
 .tablewrap{overflow-x:auto}
+dialog.nav{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100vw);max-width:100vw;padding:0;border:0;border-left:1px solid var(--border-strong);background:var(--bg);color:var(--text)}
+dialog.nav::backdrop{background:rgb(0 0 0/.5)}
+.nav-head{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-head input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--elev);color:var(--text);font:inherit}
+.nav-body{padding:6px 12px 40px}
+.nav-body h4{margin:18px 4px 6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.nav-body a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;color:var(--text);text-decoration:none}
+.nav-body a:hover,.nav-body a:focus-visible{background:var(--surface-2)}
+.nav-body a.cur{background:var(--accent-soft)}
+.nav-body .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);font-size:.8rem;font-weight:700}
+.nav-body details{border-radius:12px}
+.nav-body details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;font-weight:600}
+.nav-body details summary::-webkit-details-marker{display:none}
+.nav-body details summary::after{content:"▸";margin-left:auto;color:var(--accent)}
+.nav-body details[open] summary::after{content:"▾"}
+.nav-body details summary:hover{background:var(--surface-2)}
+.nav-body .sub{padding-left:38px}
+.nav-body .sub a{min-height:40px;font-size:.93rem;color:var(--muted)}
+.hit{display:block!important;min-height:0!important;padding:10px!important;border-bottom:1px solid var(--border);border-radius:0!important}
+.hit small{display:block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.04em}
+.hit .snip{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
+.hit mark{background:var(--warn-soft);color:var(--text);border-radius:3px}
+.empty{color:var(--muted);padding:12px 10px}
+.kbd{font-family:"Google Sans Code",ui-monospace,monospace;font-size:.8rem;border:1px solid var(--border-strong);border-radius:6px;padding:0 6px;color:var(--muted)}
+.fs h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fs h2 a{font-size:.9rem;font-weight:500}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
   <a class="brand" href="#home"><i>NLP</i><span>CS6120 Final Review</span></a>
-  <a class="btn" href="#mocks">Mock exams</a>
+  <button class="btn" type="button" id="navbtn" aria-haspopup="dialog" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
   <button class="btn icon" id="theme" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 </div></header>
+
+<dialog class="nav" id="nav" aria-label="Contents and search">
+  <div class="nav-head">
+    <input type="search" id="q" placeholder="Search formulas, ideas, examples…" aria-label="Search all skills" autocomplete="off">
+    <button class="btn icon" type="button" id="navclose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="nav-body" id="navbody" tabindex="-1"></div>
+</dialog>
 
 <main class="wrap" id="app" tabindex="-1"></main>
 
@@ -148,6 +185,7 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
     ["Sun Dec 13", "Two skills, then Mock Exam 3 timed.", ["s10", "s11"]],
     ["Mon Dec 14 (morning)", "Mock Exam 4 or 5, re-read every Exam traps box, sleep and eat. Exam at class time.", []]
   ];
+  var SECS = [["plan","Plan"],["notes","Key ideas"],["formulas","Formulas"],["traps","Exam traps"],["examples","Examples"],["quiz","Quiz"]];
   var CRAM = [["s1",45],["s4",35],["s5",40],["s9",40],["s6",40],["s8",25],["s2",30],["s3",25],["s7",25],["s10",25],["s11",20]];
 
   function math(root){
@@ -189,7 +227,7 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
       '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
       (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
       '</div></section>'+
-      '<div class="pager" style="justify-content:flex-start"><a class="btn primary" href="#w1">Start with Mock Exam 1 (diagnostic)</a></div>'+
+      '<div class="pager" style="justify-content:flex-start"><a class="btn primary" href="#w1">Start with Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a><a class="btn" href="#mocks">All mock exams</a></div>'+
       '<h2>Five-day plan to the exam</h2><p class="tag">'+D.length+' skills × 4 hours = '+(D.length*4)+' hours. Order follows the exam weight: gradients, edit distance, language models, embeddings and attention are full problems.</p>'+
       '<div class="tablewrap"><table class="sched"><thead><tr><th>Day</th><th>What to do</th></tr></thead><tbody>'+
       DAYS.map(function(d){ return '<tr><td><b>'+d[0]+'</b></td><td>'+d[1]+(d[2].length?' '+d[2].map(function(id){var c=byId(id); var b=best[id]; return '<a href="#'+id+'">Skill '+c.n+': '+c.title+'</a>'+(b!=null?' ('+b+'/10)':'');}).join(' · '):'')+'</td></tr>'; }).join("")+
@@ -258,14 +296,14 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
   function chapter(c, idx){
     var best=store("best")||{};
     var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+c.weight+'</div><h1>'+c.title+'</h1><p class="tag">'+c.tag+'</p>'+
-      '<nav class="tabs" aria-label="Sections"><a class="btn" href="#'+c.id+'/plan">Plan</a><a class="btn" href="#'+c.id+'/notes">Notes</a><a class="btn" href="#'+c.id+'/examples">Examples</a><a class="btn primary" href="#'+c.id+'/quiz">Quiz</a></nav></section>'+
+      '<nav class="tabs" aria-label="Sections">'+SECS.map(function(s){ return '<a class="btn'+(s[0]==="quiz"?' primary':'')+'" href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+'</nav></section>'+
       '<h2 id="plan">4-hour plan</h2><div class="timer"><button class="btn" type="button" id="tstart">Start 4-hour session</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div>'+
       '<div class="plan" id="blocks">'+BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+c.focus[i]+'</div></div>';}).join("")+'</div>'+
       '<h2 id="notes">Key ideas</h2><div class="panel"><ul class="clean">'+c.concepts.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
-      '<div class="panel formula"><h3>Formulas to know</h3><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
-      '<div class="panel trap"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel formula" id="formulas"><h3>Formulas to know</h3><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel trap" id="traps"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
       '<h2 id="examples">Worked examples</h2><p class="tag">Try each one first. Open it only to check.</p>'+
-      c.examples.map(function(x,i){return '<details class="ex"><summary><b>Example '+(i+1)+'.</b> '+x.q+'</summary><div class="ans">'+x.a+'</div></details>';}).join("")+
+      c.examples.map(function(x,i){return '<details class="ex" id="ex-'+(i+1)+'"><summary><b>Example '+(i+1)+'.</b> '+x.q+'</summary><div class="ans">'+x.a+'</div></details>';}).join("")+
       '<h2 id="quiz">Quiz · 10 questions</h2><p class="tag">Best score so far: '+(best[c.id]!=null?best[c.id]+'/10':'not taken yet')+'. Answers are shuffled every time.</p><div id="qbox"></div>'+
       '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Skill '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All skills</a>')+
       (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Skill '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mocks">Mock exams →</a>')+'</div>';
@@ -353,14 +391,76 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
     quiz(document.getElementById("qbox"), pickMix(), "mix", function(s){ var p=store("best-mix"); if(p==null||s>p) store("best-mix",s); });
   }
 
+  /* ---------- formula sheet ---------- */
+  function sheet(){
+    app.innerHTML='<section class="hero"><div class="eyebrow">All 11 skills on one page</div><h1>Formula sheet</h1>'+
+      '<p class="lede">Every formula from every skill, in exam order. The instructor supplies an equation sheet in the room; use this page to make sure you can apply each line without looking anything else up.</p></section>'+
+      D.map(function(c){ return '<section class="fs" id="f-'+c.id+'"><h2><span>'+c.n+'. '+c.title+'</span><a href="#'+c.id+'/formulas">Open skill →</a></h2>'+
+        '<div class="panel formula"><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+        '<div class="panel trap"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div></section>'; }).join("")+
+      '<div class="pager"><a class="btn" href="#home">← All skills</a><a class="btn primary" href="#mocks">Mock exams →</a></div>';
+    math();
+  }
+
+  /* ---------- menu + search ---------- */
+  var nav=document.getElementById("nav"), navbody=document.getElementById("navbody"), qin=document.getElementById("q");
+  function plain(s){ var d=document.createElement("div"); d.innerHTML=s; return (d.textContent||"").replace(/\s+/g," ").trim(); }
+  var IDX=[];
+  D.forEach(function(c){
+    IDX.push({c:c, sec:"", label:"Overview", html:c.title+" — "+c.tag});
+    c.concepts.forEach(function(x){ IDX.push({c:c, sec:"notes", label:"Key idea", html:x}); });
+    c.formulas.forEach(function(x){ IDX.push({c:c, sec:"formulas", label:"Formula", html:x}); });
+    c.traps.forEach(function(x){ IDX.push({c:c, sec:"traps", label:"Exam trap", html:x}); });
+    c.examples.forEach(function(x,i){ IDX.push({c:c, sec:"ex-"+(i+1), label:"Example "+(i+1), html:x.q+" "+x.a, show:x.q}); });
+    c.quiz.forEach(function(x){ IDX.push({c:c, sec:"quiz", label:"Quiz question", html:x.q, show:x.q}); });
+  });
+  IDX.forEach(function(r){ r.text=plain(r.html).toLowerCase().replace(/\\/g," "); });
+  function menuHTML(){
+    var cur=location.hash.slice(1).split("/")[0]||"home";
+    function a(href,label,num){ var id=href.slice(1).split("/")[0]; return '<a href="'+href+'"'+(id===cur?' class="cur" aria-current="page"':'')+'>'+(num?'<span class="n">'+num+'</span>':'')+'<span>'+label+'</span></a>'; }
+    return '<h4>Pages</h4>'+a("#home","Home &amp; 5-day plan","⌂")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+
+      '<h4>Skills</h4>'+D.map(function(c){
+        return '<details'+(c.id===cur?' open':'')+'><summary><span class="n">'+c.n+'</span><span>'+c.title+'</span></summary><div class="sub">'+
+          SECS.map(function(s){ return '<a href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+
+          c.examples.map(function(x,i){ return '<a href="#'+c.id+'/ex-'+(i+1)+'">Example '+(i+1)+': '+plain(x.q).slice(0,60)+(plain(x.q).length>60?'…':'')+'</a>'; }).join("")+
+          '</div></details>'; }).join("")+
+      '<h4>Mock exams</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", i+1); }).join("")+
+      '<p class="empty">Tip: press <span class="kbd">/</span> anywhere to search.</p>';
+  }
+  function esc(s){ return s.replace(/[&<>]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[ch];}); }
+  function search(q){
+    var words=q.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits=IDX.filter(function(r){ return words.every(function(w){ return r.text.indexOf(w)>=0; }); }).slice(0,40);
+    if(!hits.length){ navbody.innerHTML='<p class="empty">No match for “'+esc(q)+'”. Try a shorter word, e.g. “softmax”, “perplexity”, “viterbi”.</p>'; return; }
+    navbody.innerHTML='<h4>'+hits.length+(hits.length===40?'+':'')+' results</h4>'+hits.map(function(r){
+      return '<a class="hit" href="#'+r.c.id+(r.sec?'/'+r.sec:'')+'"><small>Skill '+r.c.n+' · '+r.c.title+' · '+r.label+'</small><div class="snip">'+(r.show||r.html)+'</div></a>'; }).join("");
+    math(navbody);
+  }
+  function openNav(){ qin.value=""; navbody.innerHTML=menuHTML(); math(navbody); if(nav.showModal) nav.showModal(); else nav.setAttribute("open",""); setTimeout(function(){ var c=navbody.querySelector(".cur"); if(c) c.scrollIntoView({block:"center"}); if(window.matchMedia&&matchMedia("(pointer:fine)").matches) qin.focus(); else navbody.focus(); },30); }
+  function closeNav(){ if(nav.open){ if(nav.close) nav.close(); else nav.removeAttribute("open"); } }
+  document.getElementById("navbtn").addEventListener("click",openNav);
+  document.getElementById("navclose").addEventListener("click",closeNav);
+  nav.addEventListener("click",function(e){ if(e.target===nav) closeNav(); if(e.target.closest("a")) closeNav(); });
+  var st=null; qin.addEventListener("input",function(){ clearTimeout(st); st=setTimeout(function(){ var v=qin.value.trim(); if(v.length<2){ navbody.innerHTML=menuHTML(); math(navbody); } else search(v); },120); });
+  document.addEventListener("keydown",function(e){ if(e.key==="/" && !/input|textarea/i.test((e.target.tagName||"")) && !nav.open){ e.preventDefault(); openNav(); } });
+
+  function jump(sec){
+    var t=sec&&document.getElementById(sec);
+    if(!t){ window.scrollTo(0,0); return; }
+    if(t.tagName==="DETAILS") t.open=true;
+    t.scrollIntoView({block:"start"});
+    t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+  }
+
   function route(){
     var h=location.hash.slice(1), parts=h.split("/"), id=parts[0];
     var idx=D.findIndex(function(c){return c.id===id;}), ei=EX.findIndex(function(m){return m.id===id;});
     if(app.dataset.view!==id && timerTick){ clearInterval(timerTick); timerTick=null; }
     if(idx>=0){
       if(app.dataset.view!==id){ chapter(D[idx],idx); app.dataset.view=id; }
-      var t=parts[1]&&document.getElementById(parts[1]); if(t) t.scrollIntoView({block:"start"}); else window.scrollTo(0,0);
-    } else if(id==="mocks"){ mocks(); app.dataset.view=id; window.scrollTo(0,0); }
+      jump(parts[1]);
+    } else if(id==="formulas"){ sheet(); app.dataset.view=id; jump(parts[1]); }
+    else if(id==="mocks"){ mocks(); app.dataset.view=id; window.scrollTo(0,0); }
     else if(ei>=0){ written(EX[ei],ei); app.dataset.view=id; window.scrollTo(0,0); }
     else if(id==="mix"){ mix(); app.dataset.view=id; window.scrollTo(0,0); }
     else { home(); app.dataset.view="home"; window.scrollTo(0,0); }
