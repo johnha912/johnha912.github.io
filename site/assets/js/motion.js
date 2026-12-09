@@ -1,6 +1,6 @@
 // johnha.info — GSAP motion layer: smooth scrolling (mouse/trackpad devices) and the Home intro.
 // Optional: the inline loader in <head> fetches GSAP + this file only where they are used (smooth scrolling on
-// fine pointers; the Home and Contact intros; the About write-on), never under reduced motion. Without GSAP the page scrolls natively.
+// fine pointers; the Home and Contact intros), never under reduced motion. Without GSAP the page scrolls natively.
 // Ordered dynamic scripts can run before the body is parsed, so the work waits for the DOM.
 const motion = () => {
   const { gsap, ScrollTrigger, ScrollSmoother } = window;
@@ -233,50 +233,6 @@ const motion = () => {
       p.setAttribute("d", box(cx - w / 2, cy - h / 2, w, h, r));
       tl.fromTo(p, { fill: accent }, { morphSVG: { shape: letter, shapeIndex: "auto" }, fill: ink, clearProps: "fill" }, i * EACH);
     });
-  }
-
-  // About: the intro writes itself on as if by pen, left to right, line after line, once, at a constant pen
-  // speed (~110 characters/s, so ~3.9s for the paragraph at any width). No DOM split: one mask layer per line
-  // box with a soft leading edge, so screen readers, <strong> and the line breaks are untouched (no layout shift).
-  const note = $(".page-about .intro");
-  // Late scripts: the safety net may have shown it already; replay only if the visitor can't have seen it yet.
-  if (note && intro && motionOK && !(late && note.getBoundingClientRect().top < innerHeight)) {
-    const show = () => { note.style.opacity = note.style.mask = note.style.webkitMask = ""; };
-    note.style.opacity = 0; // holds the CSS start state once html.motion-intro goes
-    // Lines are measured in the final fonts, so wait for them (capped so a stalled font can't hide the text).
-    let fontsIn = false;
-    const font = Promise.race([document.fonts.ready.then(() => (fontsIn = true)), new Promise((r) => setTimeout(r, 2500))]);
-    const write = () => {
-      if (!fontsIn) return show(); // a late font swap would move the lines: just show it
-      // ponytail: lines are measured once; a resize during the ~4s write misplaces the bands until it ends.
-      const cs = getComputedStyle(note), lh = parseFloat(cs.lineHeight), soft = parseFloat(cs.fontSize);
-      const box = note.getBoundingClientRect(), range = document.createRange();
-      range.selectNodeContents(note);
-      const lines = []; // right edge of each line's text, px from the paragraph's left
-      for (const r of range.getClientRects()) {
-        const i = Math.floor(((r.top + r.bottom) / 2 - box.top) / lh);
-        lines[i] = Math.max(lines[i] || 0, r.right - box.left);
-      }
-      const pen = { x: 0 };
-      const paint = () => {
-        let left = pen.x; // pen travel left over for this line
-        note.style.mask = note.style.webkitMask = [...lines].map((w = 0, i) => {
-          const x = Math.min(Math.max(left, 0), w + soft);
-          left -= w + soft;
-          return `linear-gradient(90deg,#000 ${x - soft}px,transparent ${x}px) 0 ${i * lh}px/100% ${lh}px no-repeat`;
-        }).join();
-      };
-      paint();
-      note.style.opacity = "";
-      const travel = lines.reduce((a, w = 0) => a + w + soft, 0);
-      gsap.to(pen, { x: travel, duration: note.textContent.trim().length / 110, ease: "none", onUpdate: paint, onComplete: show });
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      font.then(write);
-    }, { threshold: 0.3 });
-    io.observe(note);
   }
 
   // GSAP now holds every start state inline, so the CSS one (and its safety net) can go.
