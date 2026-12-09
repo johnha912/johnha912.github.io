@@ -95,33 +95,33 @@
     <div class="container">
       <div class="brew-head__text">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">JOIN Order Optimization</li></ol></nav>
-        <p class="eyebrow">Case study · solo · v2, October 2026</p>
         <h1 class="page-head__title">Does the database pick the right join order?</h1>
+        <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, v2, October 2026 · 8&nbsp;min&nbsp;read</p>
         <p class="chapter__lede">I forced every join order of four TPC-H chain queries on DuckDB and Postgres 17, timed each one, and scored three planners against that ground truth.</p>
         <div class="case-meta">
           <p class="case-meta__credit">My solo rebuild of v1, a CS 5800 Algorithms project by Nguyen Ha and Yanglin Hu · <a href="https://github.com/johnha912/JoinOrderOptimizationDP" target="_blank" rel="noopener">v1 on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          <p class="case-meta__time">8 min read</p>
           <a class="icon-star" href="https://github.com/johnha912/join-order-bench" target="_blank" rel="noopener" aria-label="Star join-order-bench on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
         </div>
       </div>
     </div>
   </header>
 
-  <section class="chapter chapter--band" aria-labelledby="glance">
+  <section class="chapter chapter--band chapter--glance" aria-labelledby="glance">
     <div class="container chapter__inner">
-      <h2 class="eyebrow" id="glance">At a glance</h2>
+      <aside class="glance glance--card">
+      <h2 class="glance__title" id="glance">At a glance</h2>
       <dl class="stats">
         <div><dt>3 of 4</dt><dd>chains where the DP picked the fastest order on Postgres</dd></div>
         <div><dt>1.42×</dt><dd>largest win over Postgres’s own optimizer</dd></div>
         <div><dt>75</dt><dd>forced plans per engine, each row count checked</dd></div>
         <div><dt>30</dt><dd>dbt tests on 8 models, run before any number</dd></div>
       </dl>
+      </aside>
     </div>
   </section>
 
   <section class="chapter" aria-labelledby="arch">
     <div class="container chapter__inner">
-      <p class="eyebrow">Architecture</p>
       <h2 class="chapter__title" id="arch">One command, five stages</h2>
       <p class="chapter__lede">Raw TPC-H lands as parquet, dbt tests every key before a single timing runs, and every forced plan must return the same row count as the engine’s own.</p>
       <ol class="flow" aria-label="The five stages">
@@ -136,7 +136,6 @@
 
   <section class="chapter chapter--band" aria-labelledby="how">
     <div class="container chapter__inner">
-      <p class="eyebrow">How it works</p>
       <h2 class="chapter__title" id="how">Taking the optimizer’s hands off the wheel</h2>
       <p class="chapter__lede">To time a join order the engine did not choose, each engine is told to run the JOIN nesting exactly as written: DuckDB with its join-order optimizer disabled, Postgres with join_collapse_limit set to 1.</p>
       <figure class="code">
@@ -159,9 +158,8 @@
 
   <section class="chapter" aria-labelledby="results">
     <div class="container chapter__inner">
-      <p class="eyebrow">Results · TPC-H SF 1</p>
       <h2 class="chapter__title" id="results">On Postgres, the textbook DP won</h2>
-      <p class="chapter__lede">Each planner’s runtime as a multiple of the fastest join order found by brute force. 1.00× is perfect. Median of 5 warm runs.</p>
+      <p class="chapter__lede">On TPC-H at scale factor 1, each planner’s runtime as a multiple of the fastest join order found by brute force. 1.00× is perfect. Median of 5 warm runs.</p>
       <div class="table-scroll" role="region" aria-label="Results by engine and chain, scrolls sideways" tabindex="0">
         <table class="results">
           <caption class="visually-hidden">Runtime of each planner relative to the fastest join order, by engine and chain</caption>
@@ -200,7 +198,6 @@
 
   <section class="chapter chapter--warm" aria-labelledby="learned">
     <div class="container chapter__inner">
-      <p class="eyebrow">What I learned</p>
       <h2 class="chapter__title" id="learned">The cost model is the weak link</h2>
       <p class="chapter__lede">On DuckDB the DP counts intermediate rows only and ignores scan and hash-build cost, so on the 6-table chain it picks an order 1.41× slower than the best. The model ranks join orders well on Postgres and poorly on DuckDB’s two largest chains.</p>
       <figure class="chart-figure sq" aria-labelledby="model-title">
@@ -233,7 +230,6 @@
 
   <section class="chapter chapter--end" aria-labelledby="run">
     <div class="container chapter__inner">
-      <p class="eyebrow">Run it</p>
       <h2 class="chapter__title" id="run">Three commands</h2>
       <figure class="code">
         <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>

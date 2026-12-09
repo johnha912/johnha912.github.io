@@ -1034,7 +1034,10 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chips li { padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--r-pill); font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); color: var(--text-muted); }
 .tcard__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); }
 /* The Read more link stretches over the whole card; the star link sits above it. */
+.tcard { position: relative; }
 .tcard__more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+/* No press scale here: a transform would make the button the overlay's containing block, shrink it mid-click and drop the click. */
+.tcard__more:active { transform: none; }
 .tcard__more[target] svg { transform: rotate(-45deg); }
 .tcard__more:focus-visible { outline-offset: 3px; }
 .icon-star { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text); transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
@@ -1434,26 +1437,20 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chapter__inner > .chart-figure { max-width: var(--prose-wide); }
 
 /* ==========================================================================
-   CASE STUDY (Tech > join-order-bench): the Chapters pattern, left-aligned, plus a code block, a stage flow,
+   CASE STUDY (Tech > join-order-bench): the Coffee Chapters pattern as is (centered from 60rem), plus a code block, a stage flow,
    a results table and three lazy charts. No motion: the only transitions are the hover colors.
    ========================================================================== */
-.eyebrow { font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
-.chapter--warm .eyebrow { color: var(--crema); }
-.chapter__inner > .eyebrow { margin-bottom: var(--space-4); }
-.brew--case .brew-head .eyebrow { margin-bottom: var(--space-4); }
-.brew--case .brew-head .page-head__title { max-width: 16ch; }
-.brew--case .chapter__lede { max-width: 40ch; }
 .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
-.case-meta__credit { flex: 1 1 24rem; max-width: var(--measure); font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-muted); }
+.case-meta__credit { flex: 1 1 16rem; max-width: var(--measure); font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-muted); }
 .case-meta__credit a { color: var(--accent); }
-.case-meta__time { font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); color: var(--text-faint); }
-.case-meta .icon-star { margin-left: auto; }
+.brew--case .brew-head .chapter__lede { margin-top: var(--space-5); }
+/* At a glance: one centered card, like the Coffee glance card without the art */
+.glance--card { margin-top: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
 @media (min-width: 60rem) {
-  .brew--case .brew-head__text { text-align: left; }
-  .brew--case .brew-head .breadcrumb { justify-content: flex-start; }
-  .brew--case .brew-head .page-head__title { margin-inline: 0; }
-  .brew--case .chapter__inner { justify-items: start; }
-  .brew--case .chapter__inner > :is(.chapter__title, .chapter__lede) { text-align: left; }
+  .brew--case .brew-head .chapter__lede { margin-inline: auto; }
+  .case-meta { justify-content: center; max-width: var(--prose); margin-inline: auto; }
+  .case-meta__credit { flex: 0 1 auto; text-align: center; }
+  .glance--card { max-width: var(--prose); padding: var(--space-6); }
 }
 
 /* At a glance: four figures, two by two */
