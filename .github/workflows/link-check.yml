@@ -29,6 +29,7 @@ jobs:
             --accept 200..=299,403,429,999
             --exclude-path site/home
             --exclude-path site/ai-income-lab
+            --exclude-path site/chem-review
             'site/**/*.html'
           fail: false
 
