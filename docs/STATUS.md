@@ -20,6 +20,11 @@ _Last updated: 2026-12-09_
 
 ## Owner decisions (dated)
 
+- **2026-12-09:** Tech page rebuilt for Summer 2027 data engineering recruiters, layout "Option A" chosen from three canvas options: title stays "Projects"; pill "Open to Summer 2027 data engineering internships"; round icon socials; no lede, no tool line, no metric cards; Coffee-style card grid with "Read more" and an icon-only star at the far right. New order: JOIN Order Optimization → datafromzero → keeploop (stays third) → Mini Wrangling. No CV yet. Phone navigation stays as it is (bottom tab bar idea dropped).
+- **2026-12-09:** JOIN Order Optimization gets an internal case study, `/tech/join-order-bench/`, that integrates the old Plotly report (johnha.info/join-order-bench/, served by the join-order-bench repo's own Pages site); that page is retired. Charts are redrawn from the repo's results CSVs by `docs/tools/joinbench-data.py` into `site/assets/data/join-order-bench.json`. ⚠️ Owner step: turn off GitHub Pages in the join-order-bench repo (Settings → Pages), then `site/join-order-bench/` redirects old links to the case study; the repo README's "Interactive report" link can then point to johnha.info/tech/join-order-bench/.
+- **2026-12-09:** Tech and the case study are speed-first: no GSAP, no entrance or scroll motion; the case-study hero is text only and the charts load only when scrolled into view.
+- **Next (planned):** case studies for datafromzero, keeploop and Mini Wrangling, in the same style.
+
 - **2026-11-25:** Add **datafromzero** to the Tech page, first in the list, above keeploop (owner request). It is the owner's open learning-roadmap project at datafromzero.github.io — four foundation stages then four career tracks, 208 lessons published, version 1.0.0 archived on Zenodo with a DOI. Three public repos under the `datafromzero` org (site, Data Engineer starter, ML starter), so the card carries a site button plus three GitHub buttons. Facts were taken from the **live site and its CHANGELOG, not the repo README**, because that README is stale and still says "in construction" — see the warning in BRIEF §2.
 - **2026-11-25:** datafromzero card now says it is John's own work (owner: "dự án do tôi làm"; confirmed from the site's About page and footer, which credit Nguyen "John" Ha with his photo): label "Personal project · v1.0.0" instead of "Live · v1.0.0", and the lede reads "my free, open roadmap".
 - **2026-10-07:** Communication in Vietnamese; all site/repo content in American English.
@@ -119,9 +124,10 @@ Owner decisions (spec files were in `docs/working/`; the facts now live in BRIEF
 
 1. **CS50 certificate:** the old About page lists "edX: Computer Science for Python Programming by Harvard CS50". It is shown on the new About page; confirm it should stay.
 2. ~~Credly badge link~~ Resolved 2026-10-07: the owner supplied credly.com/users/johnha912 (verified live). Its public badges: MSc in Financial Engineering (WorldQuant University), IBM AI Engineering Professional Certificate (V2), Deep Neural Networks with PyTorch, Deep Learning with TensorFlow, Computer Vision and Image Processing Essentials, Deep Learning Essentials with Keras, and Machine Learning with Python (Coursera). Should these appear individually on About?
-3. **Resume PDF:** not provided. Add `site/assets/resume.pdf` to get a "Résumé" button on About/Tech.
+3. **Resume PDF:** not provided (owner 2026-12-09: no CV yet). Add `site/assets/resume.pdf` to get a "Résumé" button on About/Tech.
 4. ~~Project links/screenshots~~ Resolved 2026-11-13: the two in-progress projects have no public repo, so they came off the Tech page. Publish a repo first if one should return.
-5. ~~Other public repos~~ Resolved 2026-11-13: the Tech page shows keeploop, JOIN Order Optimization and Mini Wrangling for a School Decision (see the 2026-11-13 entries).
+5. ~~Other public repos~~ Resolved 2026-11-13; order updated 2026-12-09: JOIN Order Optimization, datafromzero, keeploop, Mini Wrangling for a School Decision.
+9. **join-order-bench Pages:** turn off GitHub Pages in that repo so johnha.info/join-order-bench/ redirects to the new case study (this session cannot push to that repo).
 6. **Homepage availability pill:** BRIEF allows only the subtitle as a homepage addition. The "Open to Summer 2027 internships" pill appears on About and Tech only (Contact lost it on 2026-11-13 with its lede). Approve it on Home too?
 7. **Your own photos:** coffee articles now use licensed Commons photos; your own shots could replace them and could power an internal Photography gallery.
 8. ~~Guest folders~~ Resolved 2026-10-27: the owner approved `noindex` on `/cs6120-team/` and `/ai-income-lab/` (`/lora-2dcd3d/` already had it; that folder was removed 2026-11-08); the health check verifies it stays. `/cs6120-team/` was removed 2026-12-09.
