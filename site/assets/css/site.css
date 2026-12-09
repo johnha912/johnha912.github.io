@@ -972,19 +972,15 @@ main { flex: 1; padding-top: var(--nav-h); }
 }
 
 /* End of page: hairline, status left, actions right; stacked on phones. */
+/* End of About: a hairline, then the two buttons centered (owner 2026-12-09: no status line). */
 .about-end {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  justify-content: center;
   margin-top: var(--space-section);
   padding-block: var(--space-6) var(--space-section);
   border-top: 1px solid var(--border-strong);
 }
-.about-end__status { padding: 0; border: 0; background: none; font-size: var(--fs-base); line-height: var(--lh-ui); white-space: normal; }
-@media (min-width: 48rem) {
-  .about-end { flex-direction: row; align-items: center; justify-content: space-between; }
-  .about-end .btn-row { flex: none; flex-wrap: nowrap; }
-}
+.about-end .btn-row { justify-content: center; }
 .swash path {
   fill: none;
   stroke: var(--accent);
