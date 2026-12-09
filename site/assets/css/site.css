@@ -1446,10 +1446,11 @@ main { flex: 1; padding-top: var(--nav-h); }
 .brew--case .brew-head .chapter__lede { margin-top: var(--space-5); }
 /* At a glance: one centered card, like the Coffee glance card without the art */
 .glance--card { margin-top: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+/* From 60rem only the headings are centered; every paragraph stays left-aligned in the reading column (owner 2026-12-09). */
 @media (min-width: 60rem) {
-  .brew--case .brew-head .chapter__lede { margin-inline: auto; }
-  .case-meta { justify-content: center; max-width: var(--prose); margin-inline: auto; }
-  .case-meta__credit { flex: 0 1 auto; text-align: center; }
+  .brew--case .chapter__lede,
+  .brew--case .chapter__inner > .chapter__lede { max-width: var(--prose); margin-inline: auto; text-align: left; }
+  .case-meta { justify-content: space-between; max-width: var(--prose); margin-inline: auto; text-align: left; }
   .glance--card { max-width: var(--prose); padding: var(--space-6); }
 }
 
