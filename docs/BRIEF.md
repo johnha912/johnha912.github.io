@@ -82,7 +82,7 @@ Every page also needs: meta title, meta description, and Open Graph text (drafte
 ## 4. Design direction (2026)
 
 - **Dark-mode-first design**, with a **Dark / Light** sun/moon sliding switch that defaults to Dark (owner decision 2026-10-07, replacing the Light / Dark / System menu; switch style from 2026-10-10). Both modes are designed, not inverted afterthoughts.
-- **Typography:** Google Sans (variable, self-hosted WOFF2) for a clean look that renders identically on every phone and PC; Google Sans Code for small technical labels (owner decision 2026-11-13, replacing Inter and JetBrains Mono from 2026-10-07: Inter is overused by AI-built sites).
+- **Typography:** Google Sans (variable, self-hosted WOFF2) for a clean look that renders identically on every phone and PC; Google Sans Code only for code (code blocks, keyboard keys, pipeline commands) and data-table headers (owner decision 2026-12-09: it is Google's own companion to Google Sans, so it stays, but labels, chips, dates and eyebrows use Google Sans; first chosen 2026-11-13, replacing Inter and JetBrains Mono from 2026-10-07: Inter is overused by AI-built sites).
 - **Rounded photos:** images sit in rounded frames that become true squircles (`corner-shape: squircle`) in browsers that support it, with ordinary rounded corners elsewhere.
 - **Mirrored homepage, restyled** — the home page keeps the old landing page's layout exactly as specced in Section 3; the styling in this section is applied to that skeleton, never a re-layout. A card treatment may be used on the **Tech/Projects page** instead.
 - **Large display typography** using a variable font; type is a design element, not a default.
