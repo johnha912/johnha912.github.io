@@ -22,6 +22,6 @@ Sonnet, effort **low** for routine deploys; **medium** when a workflow file chan
 - After every push: confirm the deploy run succeeded and the live page shows the change.
 
 ## Boundaries
-- The guest folders `site/ai-income-lab/` and `site/chem-review/` belong to other projects. They are excluded from the link check and the sitemap; report problems there to the owner.
+- The guest folders `site/ai-income-lab/`, `site/chem-review/` and `site/cs6120-final/` belong to other projects. They are excluded from the link check and the sitemap; report problems there to the owner.
 - DNS, Namecheap, and the GitHub Pages custom-domain/HTTPS settings belong to the owner (`docs/DOMAIN-MIGRATION.md`). Flag those steps; never change them.
 - Only `site/` is published. Docs, agent files, and skills must never be deployed.

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CS6120 NLP Final Review</title>
+<meta name="description" content="Private study page for the CS6120 Natural Language Processing final: 11 skills with a 4-hour mastery plan each, notes, worked examples and quizzes, plus five written mock exams.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+@font-face{font-family:"Google Sans";src:url("/assets/fonts/google-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Google Sans Code";src:url("/assets/fonts/google-sans-code-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0a0b;--elev:#121215;--surface:rgb(255 255 255/.035);--surface-2:rgb(255 255 255/.065);--border:rgb(255 255 255/.09);--border-strong:rgb(255 255 255/.16);--text:#f4f4f5;--muted:#a8a8b1;--faint:#8a8a93;--accent:#34d399;--accent-ink:#0a0a0b;--accent-soft:rgb(52 211 153/.12);--warn:#e9a35b;--warn-soft:rgb(233 163 91/.12);--bad:#f87171;--bad-soft:rgb(248 113 113/.12);--glass:rgb(14 14 17/.72)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f5f3;--elev:#fff;--surface:rgb(0 0 0/.025);--surface-2:rgb(0 0 0/.045);--border:rgb(0 0 0/.08);--border-strong:rgb(0 0 0/.14);--text:#111113;--muted:#4f4f57;--faint:#66666e;--accent:#047857;--accent-ink:#fff;--accent-soft:rgb(4 120 87/.09);--warn:#a3561a;--warn-soft:rgb(163 86 26/.09);--bad:#b91c1c;--bad-soft:rgb(185 28 28/.08);--glass:rgb(246 245 243/.8)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 "Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+sub,sup{font-size:.72em;line-height:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.bar{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+header.bar .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{font-weight:700;text-decoration:none;color:var(--text);margin-right:auto;display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-size:.8rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;text-decoration:none;color:var(--text);font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.btn.icon{width:44px;padding:0}
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+h2{font-size:clamp(1.35rem,3.6vw,1.7rem);letter-spacing:-.01em;margin:36px 0 12px;line-height:1.2}
+h3{font-size:1.05rem;margin:0 0 8px}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.stat{padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:120px}
+.stat b{display:block;font-size:1.4rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+@media(min-width:40rem){.grid{grid-template-columns:1fr 1fr}}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;color:var(--text);min-height:72px}
+.card:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.card .num{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);font-weight:700}
+.card.done .num{background:var(--accent);color:var(--accent-ink)}
+.card .t{font-weight:700;line-height:1.3}
+.card .s{grid-column:2;color:var(--muted);font-size:.86rem;line-height:1.35}
+.card .sc{grid-row:1/span 2;grid-column:3;font-family:"Google Sans Code",ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+.panel{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:18px 18px 14px;margin:14px 0}
+.panel.trap{background:var(--warn-soft);border-color:color-mix(in oklab,var(--warn) 35%,transparent)}
+.panel.trap h3{color:var(--warn)}
+.panel.formula{background:var(--accent-soft);border-color:color-mix(in oklab,var(--accent) 30%,transparent)}
+ul.clean{margin:0;padding-left:1.1em}
+ul.clean li{margin:6px 0}
+.formula li{font-family:"Google Sans Code",ui-monospace,monospace;font-size:.92rem}
+.plan{display:grid;gap:8px;margin:12px 0}
+.block{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.block.now{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.block .tm{font-family:"Google Sans Code",ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+.block b{display:block}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 4px}
+.timer .clock{font-family:"Google Sans Code",ui-monospace,monospace;font-size:1.05rem}
+details.ex{border:1px solid var(--border);border-radius:14px;background:var(--surface);margin:10px 0}
+details.ex summary{cursor:pointer;padding:14px 16px;list-style:none;min-height:44px}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::before{content:"▸ ";color:var(--accent)}
+details.ex[open] summary::before{content:"▾ "}
+details.ex .ans{padding:0 16px 14px;border-top:1px dashed var(--border);padding-top:12px;color:var(--text)}
+details.ex .ans::before{content:"Solution — ";font-weight:700;color:var(--accent)}
+.q{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:16px;margin:12px 0}
+.q .qn{font-size:.8rem;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.q .qt{margin:4px 0 12px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--elev);cursor:pointer;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.right::after{content:"  ✓";color:var(--accent);font-weight:700}
+.opt.wrong::after{content:"  ✗";color:var(--bad);font-weight:700}
+.exp{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.exp b{color:var(--text)}
+.score{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:10px 14px;border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border-strong);margin:16px 0}
+.result{padding:16px;border-radius:16px;border:1px solid var(--accent);background:var(--accent-soft);margin:12px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
+.tag{color:var(--muted);margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.tabs a{min-height:44px}
+footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px solid var(--border);margin-top:40px}
+.hide{display:none!important}
+@media(max-width:30rem){.block{grid-template-columns:1fr;gap:2px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<style>
+.katex{font-size:1.06em}
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.formula li{font-family:inherit;font-size:1rem;list-style:none;margin-left:-1.1em}
+.prob{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:18px;margin:16px 0}
+.prob h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.prob h3 small{color:var(--muted);font-weight:500;white-space:nowrap}
+.prob .stem{margin:6px 0 12px}
+.part{border-top:1px dashed var(--border);padding:12px 0 4px}
+.part .pq{margin:0 0 8px}
+.part .pq b.pts{color:var(--faint);font-weight:700;font-size:.85rem;margin-left:6px}
+.grade{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.grade button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--elev);cursor:pointer}
+.grade button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.sched td,.sched th{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.sched{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home"><i>NLP</i><span>CS6120 Final Review</span></a>
+  <a class="btn" href="#mocks">Mock exams</a>
+  <button class="btn icon" id="theme" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+
+<main class="wrap" id="app" tabindex="-1"></main>
+
+<div class="wrap"><footer>
+  Personal study page built from the CS6120 Fall 2026 course site: lecture slides, lecture recordings, assignments 1–7 and labs. The mock exams are original practice problems written in the course's quiz format, not copies of course material. Worked numbers were checked by code; this is not an official answer key. Progress, timers and scores are saved only in this browser. Math rendered with KaTeX (MIT license).
+</footer></div>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="data.js"></script>
+<script src="exams.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.CS, EX = window.EXAMS || [], app = document.getElementById("app"), NS = "cs6120-final:";
+  var BLOCKS = [
+    {t:"0:00–0:50", h:"Learn", m:50},
+    {t:"0:50–2:00", h:"Worked examples", m:70},
+    {t:"2:00–3:10", h:"Practice from scratch", m:70},
+    {t:"3:10–4:00", h:"Quiz + error log", m:50}
+  ];
+  /* 5-day plan, Wed Dec 9 evening to Mon Dec 14. */
+  var DAYS = [
+    ["Wed Dec 9 (evening)", "Mock Exam 1 as a diagnostic (3 h, no notes), then grade it.", ["s1"]],
+    ["Thu Dec 10", "Three skills, 4 h each.", ["s4", "s5", "s2"]],
+    ["Fri Dec 11", "Three skills, 4 h each.", ["s6", "s9", "s8"]],
+    ["Sat Dec 12", "Two skills, then Mock Exam 2 timed.", ["s3", "s7"]],
+    ["Sun Dec 13", "Two skills, then Mock Exam 3 timed.", ["s10", "s11"]],
+    ["Mon Dec 14 (morning)", "Mock Exam 4 or 5, re-read every Exam traps box, sleep and eat. Exam at class time.", []]
+  ];
+  var CRAM = [["s1",45],["s4",35],["s5",40],["s9",40],["s6",40],["s8",25],["s2",30],["s3",25],["s7",25],["s10",25],["s11",20]];
+
+  function math(root){
+    if (window.renderMathInElement) try {
+      renderMathInElement(root||app, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false});
+    } catch(e){}
+  }
+  function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(NS+k)); localStorage.setItem(NS+k,JSON.stringify(v)); }catch(e){ return null; } }
+  function unstore(k){ try{ localStorage.removeItem(NS+k); }catch(e){} }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function byId(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; }
+
+  document.getElementById("theme").addEventListener("click",function(){
+    var n=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=n; try{localStorage.setItem("theme",n)}catch(e){}
+  });
+
+  var timerTick=null;
+  var EXAM=new Date("2026-12-14T16:00:00-08:00");
+  function left(){
+    var ms=EXAM-Date.now(); if(ms<=0) return "The final has started. Good luck!";
+    var d=Math.floor(ms/86400000), h=Math.floor(ms%86400000/3600000), m=Math.floor(ms%3600000/60000);
+    return (d?d+" d ":"")+h+" h "+m+" min until Mon Dec 14, 4:00 PM (class time; confirm the time and room on the course page)";
+  }
+
+  function home(){
+    var best=store("best")||{}, done=0, total=0;
+    D.forEach(function(c){ if(best[c.id]!=null){ done++; total+=best[c.id]; } });
+    var nq=D.reduce(function(a,c){return a+c.quiz.length+(c.exam||[]).length;},0);
+    var mins=CRAM.reduce(function(a,x){return a+x[1];},0);
+    var h='<section class="hero"><div class="eyebrow">CS6120 Natural Language Processing · Fall 2026 final</div>'+
+      '<h1>Master every skill on the final.</h1>'+
+      '<p class="lede">'+D.length+' skills taken from the lecture slides, recordings, assignments and labs. Each one is a 4-hour session: learn the ideas, rework exam-style examples, practice from scratch, then a 10-question quiz. Finish with five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
+      '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
+      '<div class="stats"><div class="stat"><b>'+D.length+' × 4 h</b><span>full mastery plan</span></div>'+
+      '<div class="stat"><b>'+nq+'</b><span>quiz questions</span></div>'+
+      '<div class="stat"><b>'+EX.length+'</b><span>written mock exams</span></div>'+
+      '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
+      (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
+      '</div></section>'+
+      '<div class="pager" style="justify-content:flex-start"><a class="btn primary" href="#w1">Start with Mock Exam 1 (diagnostic)</a></div>'+
+      '<h2>Five-day plan to the exam</h2><p class="tag">'+D.length+' skills × 4 hours = '+(D.length*4)+' hours. Order follows the exam weight: gradients, edit distance, language models, embeddings and attention are full problems.</p>'+
+      '<div class="tablewrap"><table class="sched"><thead><tr><th>Day</th><th>What to do</th></tr></thead><tbody>'+
+      DAYS.map(function(d){ return '<tr><td><b>'+d[0]+'</b></td><td>'+d[1]+(d[2].length?' '+d[2].map(function(id){var c=byId(id); var b=best[id]; return '<a href="#'+id+'">Skill '+c.n+': '+c.title+'</a>'+(b!=null?' ('+b+'/10)':'');}).join(' · '):'')+'</td></tr>'; }).join("")+
+      '</tbody></table></div>'+
+      '<h2>Short on time? Fast track (~'+Math.round(mins/60*10)/10+' h + mocks)</h2>'+
+      '<p class="tag">For each skill: read Key ideas and Exam traps (10 min), cover and redo two worked examples, take the quiz, re-read the explanation of every miss.</p>'+
+      '<div class="plan">'+CRAM.map(function(x,i){ var c=byId(x[0]); var b=best[c.id];
+        return '<div class="block"><div class="tm">'+(i+1)+' · '+x[1]+' min</div><div><b><a href="#'+c.id+'">'+c.title+'</a></b>'+c.weight+(b!=null?' · best quiz '+b+'/10':'')+'</div></div>'; }).join("")+'</div>'+
+      '<h2>The 4-hour session for each skill</h2><div class="plan">'+
+      BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+
+        ["Read the key ideas, formulas and traps. Write a one-page summary from memory.",
+         "Open each worked example, cover the solution, solve it yourself, compare line by line.",
+         "Redo each problem type with new numbers; show every step as on the exam.",
+         "Take the 10-question quiz. Log every miss with the rule you broke; retake until 9/10+."][i]+'</div></div>';}).join("")+
+      '</div><h2>Skills</h2><div class="grid">'+
+      D.map(function(c){ var b=best[c.id];
+        return '<a class="card'+(b!=null&&b>=9?' done':'')+'" href="#'+c.id+'"><span class="num">'+c.n+'</span>'+
+        '<span class="t">'+c.title+'</span><span class="s">'+c.ch+' · '+c.weight+'</span>'+
+        '<span class="sc">'+(b!=null?b+'/10':'—')+'</span></a>'; }).join("")+
+      '</div><div class="pager"><a class="btn primary" href="#mocks">5 written mock exams</a></div>';
+    app.innerHTML=h; math();
+    timerTick=setInterval(function(){ var e=document.getElementById("countdown"); if(e) e.textContent=left(); },30000);
+  }
+
+  function quiz(container, items, key, onDone){
+    container.innerHTML="";
+    var answered=0, right=0, n=items.length;
+    var bar=el("div","score"), label=el("span","",""), reset=el("button","btn","Reset &amp; shuffle"); reset.type="button";
+    bar.appendChild(label); bar.appendChild(reset);
+    function upd(){ label.innerHTML="<b>"+right+"</b> correct · "+answered+"/"+n+" answered"; }
+    var list=el("div");
+    items.forEach(function(it,i){
+      var box=el("div","q");
+      box.appendChild(el("div","qn","Question "+(i+1)+(it.ch?" · Skill "+it.ch:"")));
+      box.appendChild(el("div","qt",it.q));
+      var opts=el("div","opts"), exp=el("div","exp hide");
+      var order=shuffle(it.o.map(function(o,k){return {o:o,ok:k===0};})), btns=[];
+      order.forEach(function(x){
+        var b=el("button","opt",x.o); b.type="button"; btns.push([b,x.ok]);
+        b.addEventListener("click",function(){
+          btns.forEach(function(p){ p[0].disabled=true; if(p[1]) p[0].classList.add("right"); });
+          if(!x.ok) b.classList.add("wrong"); else right++;
+          answered++;
+          exp.innerHTML="<b>"+(x.ok?"Correct.":"Not quite.")+"</b> "+it.e; math(exp);
+          exp.classList.remove("hide"); upd();
+          if(answered===n) finish();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(exp); list.appendChild(box);
+    });
+    var res=el("div","result hide");
+    function finish(){
+      var pct=Math.round(right/n*100);
+      res.innerHTML="<h3>Score: "+right+"/"+n+" ("+pct+"%)</h3><p style='margin:0'>"+
+        (pct>=90?"Exam-ready on this material. Review your misses once more, then move on.":
+         pct>=70?"Close. Re-read the traps, redo the worked examples you missed, and retake.":
+         "Go back through the notes and worked examples, then retake after a short break.")+"</p>";
+      res.classList.remove("hide");
+      if(onDone) onDone(right);
+    }
+    reset.addEventListener("click",function(){ quiz(container, key==="mix"?pickMix():shuffle(items), key, onDone); container.scrollIntoView({block:"start"}); });
+    container.appendChild(list); container.appendChild(res); container.appendChild(bar); upd(); math(container);
+  }
+
+  function chapter(c, idx){
+    var best=store("best")||{};
+    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+c.weight+'</div><h1>'+c.title+'</h1><p class="tag">'+c.tag+'</p>'+
+      '<nav class="tabs" aria-label="Sections"><a class="btn" href="#'+c.id+'/plan">Plan</a><a class="btn" href="#'+c.id+'/notes">Notes</a><a class="btn" href="#'+c.id+'/examples">Examples</a><a class="btn primary" href="#'+c.id+'/quiz">Quiz</a></nav></section>'+
+      '<h2 id="plan">4-hour plan</h2><div class="timer"><button class="btn" type="button" id="tstart">Start 4-hour session</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div>'+
+      '<div class="plan" id="blocks">'+BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+c.focus[i]+'</div></div>';}).join("")+'</div>'+
+      '<h2 id="notes">Key ideas</h2><div class="panel"><ul class="clean">'+c.concepts.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel formula"><h3>Formulas to know</h3><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel trap"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+      '<h2 id="examples">Worked examples</h2><p class="tag">Try each one first. Open it only to check.</p>'+
+      c.examples.map(function(x,i){return '<details class="ex"><summary><b>Example '+(i+1)+'.</b> '+x.q+'</summary><div class="ans">'+x.a+'</div></details>';}).join("")+
+      '<h2 id="quiz">Quiz · 10 questions</h2><p class="tag">Best score so far: '+(best[c.id]!=null?best[c.id]+'/10':'not taken yet')+'. Answers are shuffled every time.</p><div id="qbox"></div>'+
+      '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Skill '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All skills</a>')+
+      (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Skill '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mocks">Mock exams →</a>')+'</div>';
+    app.innerHTML=h; math();
+    quiz(document.getElementById("qbox"), c.quiz, c.id, function(score){
+      var b=store("best")||{}; if(b[c.id]==null||score>b[c.id]){ b[c.id]=score; store("best",b); }
+    });
+    timer("timer-"+c.id, 240, document.querySelectorAll("#blocks .block"));
+  }
+
+  function timer(key, total, blocks){
+    var start=document.getElementById("tstart"), reset=document.getElementById("treset"), clock=document.getElementById("tclock");
+    function paint(){
+      var t=store(key); if(blocks) blocks.forEach(function(b){b.classList.remove("now");});
+      if(!t){ start.classList.remove("hide"); reset.classList.add("hide"); clock.textContent=""; return; }
+      start.classList.add("hide"); reset.classList.remove("hide");
+      var mins=Math.floor((Date.now()-t)/60000);
+      if(mins>=total){ clock.textContent="Time is up. Grade yourself below."; return; }
+      if(blocks){ var acc=0; for(var i=0;i<BLOCKS.length;i++){ acc+=BLOCKS[i].m; if(mins<acc){ blocks[i].classList.add("now"); break; } } }
+      var l=total-mins; clock.textContent=Math.floor(mins/60)+"h "+(mins%60)+"m in · "+Math.floor(l/60)+"h "+(l%60)+"m left";
+    }
+    start.addEventListener("click",function(){ store(key,Date.now()); paint(); });
+    reset.addEventListener("click",function(){ unstore(key); paint(); });
+    paint(); timerTick=setInterval(paint,30000);
+  }
+
+  /* Optional MCQ drill drawn from every skill's question bank. */
+  function pickMix(){
+    var out=[];
+    D.forEach(function(c){ shuffle(c.quiz.concat(c.exam||[])).slice(0,3).forEach(function(q){ out.push({q:q.q,o:q.o,e:q.e,ch:c.n}); }); });
+    return shuffle(out);
+  }
+
+  function mocks(){
+    app.innerHTML='<section class="hero"><div class="eyebrow">Written format · show all work · 180 minutes each</div><h1>Mock exams</h1>'+
+      '<p class="lede">Five original exams in the format of the instructor\'s quiz packet: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part as full, half or zero.</p></section>'+
+      '<div class="grid">'+EX.map(function(m,i){ var b=store("best-"+m.id);
+        return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+(i+1)+'</span><span class="t">'+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
+      '<a class="card" href="#mix"><span class="num">+</span><span class="t">Quick-fire drill</span><span class="s">33 multiple-choice questions drawn from all skills; new set on every reset.</span><span class="sc">'+(store("best-mix")!=null?store("best-mix")+'/33':'—')+'</span></a>'+
+      '</div><div class="pager"><a class="btn" href="#home">← All skills</a></div>';
+  }
+
+  function written(m, idx){
+    var key="grade-"+m.id, g=store(key)||{};
+    var h='<section class="hero"><div class="eyebrow">Mock exam '+(idx+1)+' of '+EX.length+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
+      '<p class="lede">'+m.note+' Closed book, no calculator, show all work. Open a solution only after you have written your own answer.</p>'+
+      '<div class="timer"><button class="btn primary" type="button" id="tstart">Start '+m.minutes+'-minute timer</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div></section>';
+    m.problems.forEach(function(p,pi){
+      var c=byId(p.sec);
+      h+='<div class="prob"><h3><span>Problem '+(pi+1)+': '+p.title+'</span><small>'+p.pts+' pts · <a href="#'+p.sec+'">Skill '+(c?c.n:"")+'</a></small></h3>'+(p.q?'<div class="stem">'+p.q+'</div>':'');
+      p.parts.forEach(function(pt,ki){
+        var id=pi+"-"+ki, v=g[id];
+        h+='<div class="part"><p class="pq"><b>('+String.fromCharCode(97+ki)+')</b> '+pt.q+'<b class="pts">['+pt.pts+' pts]</b></p>'+
+          '<details class="ex"><summary>Show solution</summary><div class="ans">'+pt.a+'</div></details>'+
+          '<div class="grade" role="group" aria-label="Grade part '+String.fromCharCode(97+ki)+'" data-id="'+id+'" data-pts="'+pt.pts+'">'+
+          [["Full",1],["Half",0.5],["Zero",0]].map(function(o){ return '<button type="button" data-v="'+o[1]+'" aria-pressed="'+(v===o[1])+'">'+o[0]+'</button>'; }).join("")+'</div></div>';
+      });
+      h+='</div>';
+    });
+    h+='<div class="score"><span id="wscore"></span><button class="btn" type="button" id="wclear">Clear grades</button></div>'+
+      '<div class="pager"><a class="btn" href="#mocks">← All mock exams</a>'+(EX[idx+1]?'<a class="btn primary" href="#'+EX[idx+1].id+'">'+EX[idx+1].title+' →</a>':'')+'</div>';
+    app.innerHTML=h; math();
+    function total(){
+      var s=0, graded=0, parts=0;
+      app.querySelectorAll(".grade").forEach(function(gr){ parts++; var v=g[gr.dataset.id]; if(v!=null){ graded++; s+=v*Number(gr.dataset.pts); } });
+      document.getElementById("wscore").innerHTML="<b>"+(Math.round(s*10)/10)+"</b> / "+m.total+" points · "+graded+"/"+parts+" parts graded";
+      if(graded===parts){ var b=store("best-"+m.id); if(b==null||s>b) store("best-"+m.id, Math.round(s*10)/10); }
+    }
+    app.querySelectorAll(".grade").forEach(function(gr){
+      gr.addEventListener("click",function(e){
+        var b=e.target.closest("button"); if(!b) return;
+        g[gr.dataset.id]=Number(b.dataset.v); store(key,g);
+        gr.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+        total();
+      });
+    });
+    document.getElementById("wclear").addEventListener("click",function(){ g={}; unstore(key); app.querySelectorAll(".grade button").forEach(function(x){x.setAttribute("aria-pressed","false");}); total(); });
+    total();
+    timer("timer-"+m.id, m.minutes, null);
+  }
+
+  function mix(){
+    var b=store("best-mix");
+    app.innerHTML='<section class="hero"><div class="eyebrow">Multiple choice · 3 per skill</div><h1>Quick-fire drill</h1><p class="lede">A fast check across all 11 skills. Every reset draws a new set.'+(b!=null?' Best so far: '+b+'/33.':'')+'</p></section><div id="qbox"></div><div class="pager"><a class="btn" href="#mocks">← All mock exams</a></div>';
+    quiz(document.getElementById("qbox"), pickMix(), "mix", function(s){ var p=store("best-mix"); if(p==null||s>p) store("best-mix",s); });
+  }
+
+  function route(){
+    var h=location.hash.slice(1), parts=h.split("/"), id=parts[0];
+    var idx=D.findIndex(function(c){return c.id===id;}), ei=EX.findIndex(function(m){return m.id===id;});
+    if(app.dataset.view!==id && timerTick){ clearInterval(timerTick); timerTick=null; }
+    if(idx>=0){
+      if(app.dataset.view!==id){ chapter(D[idx],idx); app.dataset.view=id; }
+      var t=parts[1]&&document.getElementById(parts[1]); if(t) t.scrollIntoView({block:"start"}); else window.scrollTo(0,0);
+    } else if(id==="mocks"){ mocks(); app.dataset.view=id; window.scrollTo(0,0); }
+    else if(ei>=0){ written(EX[ei],ei); app.dataset.view=id; window.scrollTo(0,0); }
+    else if(id==="mix"){ mix(); app.dataset.view=id; window.scrollTo(0,0); }
+    else { home(); app.dataset.view="home"; window.scrollTo(0,0); }
+  }
+  window.addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
