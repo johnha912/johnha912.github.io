@@ -967,7 +967,7 @@ main { flex: 1; padding-top: var(--nav-h); }
   .ledger li { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "mark name date"; column-gap: var(--space-4); align-items: center; }
   .ledger__mark { width: 32px; height: 32px; }
   .ledger__degree { display: inline; }
-  .ledger__degree::before { content: "· "; }
+  .ledger__degree::before { content: " · "; }
   .ledger__date { white-space: nowrap; }
 }
 
@@ -981,7 +981,10 @@ main { flex: 1; padding-top: var(--nav-h); }
   border-top: 1px solid var(--border-strong);
 }
 .about-end__status { padding: 0; border: 0; background: none; font-size: var(--fs-base); line-height: var(--lh-ui); white-space: normal; }
-@media (min-width: 48rem) { .about-end { flex-direction: row; align-items: center; justify-content: space-between; } }
+@media (min-width: 48rem) {
+  .about-end { flex-direction: row; align-items: center; justify-content: space-between; }
+  .about-end .btn-row { flex: none; flex-wrap: nowrap; }
+}
 .swash path {
   fill: none;
   stroke: var(--accent);
@@ -1717,6 +1720,12 @@ main { flex: 1; padding-top: var(--nav-h); }
   .reach__icon { width: 32px; height: 32px; }
   .reach__name { font-size: var(--fs-base); }
 }
+/* About credentials: the same tiles, 2 x 2 (4 across from 60rem), handle always shown (it names the provider). */
+.reach--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.reach--4 .reach__tile { text-align: center; }
+.reach--4 :is(.reach__name, .reach__handle) { overflow-wrap: anywhere; }
+.reach--4 .reach__handle { display: block; }
+@media (min-width: 60rem) { .reach--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ==========================================================================
    Footer
