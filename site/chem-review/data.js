@@ -2064,7 +2064,7 @@ window.CHEM = [
   "weight": "Final: ~5 of 50",
   "concepts": [
    "<b>Ionic bond</b>: electrons are <i>transferred</i> from a metal to a nonmetal, making cations and anions held together by attraction (NaCl, MgO). <b>Covalent bond</b>: electrons are <i>shared</i> between nonmetals (H_2O, CO_2).",
-   "<b>Electronegativity</b> is an atom's pull on shared electrons. It increases up a group and left to right across a period; F is the most electronegative element (then O, N, Cl).",
+   "<b>Electronegativity</b> is an atom's pull on shared electrons. It increases up a group and left to right across a period; F is the most electronegative element (then O, Cl, N).",
    "Bond type from the electronegativity difference (ΔEN): about 0–0.4 nonpolar covalent (Cl–Cl, C–H), about 0.4–2.0 polar covalent (H–Cl, O–H), above about 2.0 ionic (Na–Cl). Identical atoms always share equally.",
    "<b>Valence electrons</b> for main-group elements = the group's last digit: H 1, C 4, N 5, O 6, halogens 7. Lewis dot symbols show only these electrons.",
    "<b>Octet rule</b>: atoms bond until they are surrounded by 8 electrons. <b>Duet rule</b>: H only needs 2, so H always makes exactly one bond and is never central.",
@@ -2296,7 +2296,7 @@ window.CHEM = [
    "An <b>electron domain</b> is any lone pair or any bond. A double or triple bond counts as <b>one</b> domain, the same as a single bond.",
    "<b>Electron geometry</b> uses all domains (bonds + lone pairs); <b>molecular geometry</b> describes only where the atoms are. With no lone pairs on the center, the two names are the same.",
    "2 domains → linear, 180° (CO_2, HCN). 3 domains, 0 lone pairs → trigonal planar, 120° (BF_3, CH_2O). 3 domains with 1 lone pair → electron geometry trigonal planar, molecular <b>bent</b>, a bit under 120° (SO_2, O_3).",
-   "4 domains, 0 lone pairs → tetrahedral, 109.5° (CH_4, CCl_4, NH_4^{+}). 4 domains with 1 lone pair → <b>trigonal pyramidal</b>, about 107° (NH_3, PCl_3). 4 domains with 2 lone pairs → <b>bent</b>, about 104.5° (H_2O, H_2S).",
+   "4 domains, 0 lone pairs → tetrahedral, 109.5° (CH_4, CCl_4, NH_4^{+}). 4 domains with 1 lone pair → <b>trigonal pyramidal</b>, about 107° in NH_3 (PCl_3 has the same shape). 4 domains with 2 lone pairs → <b>bent</b>, about 104.5° in H_2O (H_2S has the same shape).",
    "Lone pairs repel more strongly than bonding pairs, so they squeeze bond angles: 109.5° (CH_4) > ~107° (NH_3) > ~104.5° (H_2O).",
    "A molecule is <b>polar</b> if it has polar bonds <i>and</i> its shape lets the bond dipoles add up instead of canceling. Symmetrical shapes with identical outer atoms (linear CO_2, trigonal planar BF_3, tetrahedral CCl_4) are <b>nonpolar</b> even though their bonds are polar.",
    "Bent and trigonal pyramidal molecules (H_2O, NH_3, SO_2) are polar. A symmetric shape with <i>different</i> outer atoms (CH_2Cl_2, CH_3Cl, HCN, CH_2O) is also polar."
