@@ -1,6 +1,6 @@
 # STATUS.md
 
-_Last updated: 2026-11-25_
+_Last updated: 2026-12-09_
 
 ## Where the build stands
 
@@ -75,6 +75,7 @@ _Last updated: 2026-11-25_
 - **2026-11-24:** Full-site check (owner request): deploys green (two transient GitHub "artifact not found" deploy failures on Nov 21/22, superseded by later green deploys), 0 broken internal links, external links fine apart from bot blocks (LinkedIn 429, Clive Coffee / Barista Hustle 403), 0 HTML errors, no JS errors, overflow, broken images or missing alt at 360/390/768/1024/1440 in both themes, mobile Lighthouse 98-100 / 100 / 100 / 100 on eight pages. Two keyboard fixes: Escape now closes the Coffee Blog dropdown even while the pointer or focus is on it (CSS opened it on :hover / :focus-within), and one Escape closes search (the search input used to eat the first press).
 - **2026-11-24:** Guest folder `/family-visit/` (Family Visit planning forum) and its root `firestore.rules` removed: the project is cancelled (owner, 2026-11-24; an earlier note said it had moved to another domain). Its exclusion in every page's speculation-rules prefetch list removed too. The owner deletes the ten `family-visit-v5` … `v15` branches on GitHub (the session proxy cannot delete branches). Their last commits, to restore one if ever needed: v5 `0741ffc`, v6 `2ee10a5`, v7 `dfd5ea4`, v9 `3822f8f`, v10 `4d86b42`, v11 `410bf2c`, v12 `ddfcd7a`, v13 `6cdbf0f`, v14 `6ca694b`, v15 `7d1dba1` (v13–v15 are already in `main`).
 - **2026-11-24:** Deploy workflow hardened: the deploy of #12 failed twice with "No artifacts named github-pages were found" right after a successful upload (fourth such failure since Nov 21). The workflow now uses current action majors (checkout v6, configure-pages v6, upload-pages-artifact v5, deploy-pages v5; the old ones ran on deprecated Node 20) and splits into `build` and `deploy` jobs, as in GitHub's Pages starter. `site/` has no dotfiles, so upload-pages-artifact v4+ skipping hidden files changes nothing.
+- **2026-12-09:** Guest folder `/cs6120-team/` (CS6120 NLP final-project research board) removed: the project is over (owner request). Its link-check exclusion, speculation-rules exclusion and agent-file mentions removed too; `/cs6120-team/` now returns 404.
 
 ### 2026-11-13: experiment branch `experiment/home-about-motion`
 
@@ -123,7 +124,7 @@ Owner decisions (spec files were in `docs/working/`; the facts now live in BRIEF
 5. ~~Other public repos~~ Resolved 2026-11-13: the Tech page shows keeploop, JOIN Order Optimization and Mini Wrangling for a School Decision (see the 2026-11-13 entries).
 6. **Homepage availability pill:** BRIEF allows only the subtitle as a homepage addition. The "Open to Summer 2027 internships" pill appears on About and Tech only (Contact lost it on 2026-11-13 with its lede). Approve it on Home too?
 7. **Your own photos:** coffee articles now use licensed Commons photos; your own shots could replace them and could power an internal Photography gallery.
-8. ~~Guest folders~~ Resolved 2026-10-27: the owner approved `noindex` on `/cs6120-team/` and `/ai-income-lab/` (`/lora-2dcd3d/` already had it; that folder was removed 2026-11-08); the health check verifies it stays.
+8. ~~Guest folders~~ Resolved 2026-10-27: the owner approved `noindex` on `/cs6120-team/` and `/ai-income-lab/` (`/lora-2dcd3d/` already had it; that folder was removed 2026-11-08); the health check verifies it stays. `/cs6120-team/` was removed 2026-12-09.
 
 ## Toolchain
 
