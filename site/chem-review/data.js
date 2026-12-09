@@ -122,7 +122,7 @@ window.CHEM = [
     "Build a classification tree (element / compound / homogeneous / heterogeneous) and sort 20 everyday materials into it.",
     "Redo the five worked examples; write the calorimetry setup with signs before plugging numbers.",
     "Practice temperature conversions both ways and three new calorimetry problems (solve for C, for T_{f}, for T_{i}).",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Brass (copper + zinc) is best classified as a:", o: ["Homogeneous mixture", "Compound", "Element", "Heterogeneous mixture"], e: "An alloy with variable composition that is uniform throughout." },
@@ -166,7 +166,7 @@ window.CHEM = [
     "Learn the three experiments and what each proved; memorize the particle table and the family charges.",
     "Redo the four worked examples; build a 10-row particle-count table for ions you choose.",
     "Practice two-isotope algebra and three-isotope averages with new numbers.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "In the gold foil experiment, most α particles passed straight through. This showed that:", o: ["Atoms are mostly empty space", "Electrons are negatively charged", "The nucleus is negatively charged", "Atoms are indivisible"], e: "Only a tiny fraction hit the small, dense nucleus." },
@@ -213,7 +213,7 @@ window.CHEM = [
     "Make flashcards for all polyatomic ions (formula + charge) and the prefix list; learn the decision tree.",
     "Redo the four drills with answers covered; say the compound type before naming.",
     "Write 30 random name ↔ formula conversions mixing all five types.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Name Cr_2(CO_3)_3.", o: ["Chromium(III) carbonate", "Chromium(II) carbonate", "Dichromium tricarbonate", "Chromium carbonite"], e: "3 CO_3^{2−} = −6, so 2 Cr = +6 → Cr^{3+}." },
@@ -255,7 +255,7 @@ window.CHEM = [
     "Draw the mass ↔ mole ↔ particle map from memory; practice 10 quick molar masses.",
     "Redo the four worked examples; label every conversion factor with units.",
     "Do 3 empirical-formula problems with awkward ratios (×2, ×3, ×4) and 2 hydrate problems.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "How many O atoms are in 14.8 g of Al_2(SO_4)_3 (342.15 g/mol)?", o: ["3.13 × 10^{23}", "2.60 × 10^{22}", "1.04 × 10^{23}", "6.02 × 10^{23}"], e: "0.04326 mol × 12 O × 6.022 × 10^{23} = 3.13 × 10^{23}." },
@@ -299,7 +299,7 @@ window.CHEM = [
     "Memorize the solubility table, the 6 strong acids and the strong bases; learn OIL RIG and the oxidation-number rules.",
     "Redo the three worked examples; then write net ionic equations for 5 new pairs.",
     "Assign oxidation numbers in 10 species (include peroxides, hydrides, polyatomic ions).",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Net ionic equation for Fe(NO_3)_3(aq) + Na_2CO_3(aq)?", o: ["2 Fe^{3+}(aq) + 3 CO_3^{2−}(aq) → Fe_2(CO_3)_3(s)", "Na^{+}(aq) + NO_3^{−}(aq) → NaNO_3(s)", "Fe^{3+}(aq) + CO_3^{2−}(aq) → FeCO_3(s)", "No reaction"], e: "Iron(III) carbonate is insoluble; Na^{+} and NO_3^{−} are spectators." },
@@ -339,7 +339,7 @@ window.CHEM = [
     "Write the stoichiometry bridge and the LR method on a card; review % yield both directions.",
     "Redo the four worked problems without looking.",
     "Invent two LR problems and one backward % yield problem; check by computing reactant left over.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "28.0 g N_2 reacts with 8.00 g H_2: N_2 + 3 H_2 → 2 NH_3. The limiting reactant is:", o: ["N_2", "H_2", "NH_3", "Neither"], e: "N_2 gives 34.04 g NH_3; H_2 would give 45.05 g. Smaller product → N_2." },
@@ -383,7 +383,7 @@ window.CHEM = [
     "Memorize the spectrum order, the Aufbau order and the four trends with their reasons (shells vs. Z_{eff}).",
     "Redo the three worked examples; write configurations for Z = 1–36 plus Cr and Cu exceptions.",
     "Do 5 photon calculations and 5 ranking questions (radius, IE, isoelectronic).",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Frequency of 532 nm light?", o: ["5.64 × 10^{14} Hz", "1.77 × 10^{-15} Hz", "5.64 × 10^{5} Hz", "1.60 × 10^{17} Hz"], e: "ν = (3.00 × 10^{8}) / (5.32 × 10^{-7} m)." },
@@ -425,7 +425,7 @@ window.CHEM = [
     "Memorize the Lewis algorithm, the VSEPR table and the polarity rule.",
     "Redo the three comparisons; draw Lewis structures for 10 molecules/ions.",
     "For each of those 10, state electron geometry, shape, angle and polarity.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Molecular shape of NH_3?", o: ["Trigonal pyramidal", "Trigonal planar", "Tetrahedral", "Bent"], e: "4 electron groups (1 lone pair) → pyramidal, ~107°." },
@@ -469,7 +469,7 @@ window.CHEM = [
     "Memorize KMT postulates, pressure equivalences and every gas law; know which variable is held constant.",
     "Redo the five worked examples with the 4-point checklist (K, L, atm, subtract P_{H2O}).",
     "Do 2 combined-gas-law, 2 molar-mass/density and 2 gas-stoichiometry problems of your own.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "A balloon holds 42.0 L at 22.0 °C and 755 mmHg. At −38.0 °C and 190. mmHg its volume is:", o: ["133 L", "167 L", "10.6 L", "−72.6 L"], e: "Use Kelvin: V_2 = 755 × 42.0 × 235.15 / (190. × 295.15)." },
@@ -514,7 +514,7 @@ window.CHEM = [
     "Learn the concentration units and colligative formulas; memorize i values and the tonicity words.",
     "Redo the four worked examples.",
     "Practice 3 dilutions (including 'how much water to add'), 2 titrations and 2 freezing/boiling point problems.",
-    "Quiz + error log."
+    "Take the quiz; for every miss, write the rule you broke, then retake until 9/10."
   ],
   quiz: [
     { q: "Concentrated HBr is 48.0% HBr by mass (80.91 g/mol), density 1.49 g/mL. Molarity?", o: ["8.84 M", "5.93 M", "0.593 M", "13.2 M"], e: "0.5933 mol per 0.06711 L of solution." },
@@ -558,7 +558,7 @@ window.CHEM = [
     "Learn the K expression rules and the full Le Châtelier table.",
     "Redo the four worked examples.",
     "Write K for 5 heterogeneous reactions; predict shifts for 10 stresses; do 2 K_{sp} problems.",
-    "Quiz + error log, then take the 30-question mock exam."
+    "Take the quiz and log every miss, then take the 30-question mock exam."
   ],
   quiz: [
     { q: "N_2 + 3 H_2 ⇌ 2 NH_3; at equilibrium [N_2] = 0.50 M, [H_2] = 0.40 M, [NH_3] = 0.20 M. K_{eq}?", o: ["1.3", "0.80", "0.031", "6.3"], e: "0.20^{2} / (0.50 × 0.40^{3}) = 1.25." },
