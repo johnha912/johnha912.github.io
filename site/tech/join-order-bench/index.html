@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) with Consent Mode v2: no analytics cookies until the visitor opts in -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    var consent = JSON.parse(localStorage.getItem('cookie-consent') || 'null');
+    if (consent && consent.v === 1 && consent.analytics && Date.now() - consent.ts < 31536000000) {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-F5CQP78SJK');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F5CQP78SJK"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does the database pick the right join order? | Nguyen “John” Ha</title>
+<meta name="description" content="A case study: every join order of four TPC-H chain queries forced and timed on DuckDB and Postgres 17, scoring a textbook dynamic program, each engine’s own optimizer and left-to-right against brute force. The DP beat Postgres’s optimizer on all four chains, by up to 1.42×.">
+<link rel="canonical" href="https://johnha.info/tech/join-order-bench/">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nguyen “John” Ha">
+<meta property="og:title" content="Does the database pick the right join order? | Nguyen “John” Ha">
+<meta property="og:description" content="A case study: every join order of four TPC-H chain queries forced and timed on DuckDB and Postgres 17, scoring a textbook dynamic program, each engine’s own optimizer and left-to-right against brute force. The DP beat Postgres’s optimizer on all four chains, by up to 1.42×.">
+<meta property="og:url" content="https://johnha.info/tech/join-order-bench/">
+<meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nguyen “John” Ha, MSCS at Northeastern University with a data engineering focus">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/ai-income-lab/*"}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Does the database pick the right join order?","description":"A case study: every join order of four TPC-H chain queries forced and timed on DuckDB and Postgres 17, scoring a textbook dynamic program, each engine’s own optimizer and left-to-right against brute force. The DP beat Postgres’s optimizer on all four chains, by up to 1.42×.","image":["https://johnha.info/assets/img/tech-join-order-dark-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-09","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/join-order-bench/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnha.info/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://johnha.info/tech/"},{"@type":"ListItem","position":3,"name":"Does the database pick the right join order?","item":"https://johnha.info/tech/join-order-bench/"}]}</script>
+<script src="/assets/js/joinbench-charts.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"></div>
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <button class="icon-btn burger" type="button" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="burger__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="brand" href="/">
+      <span class="brand__logo" aria-hidden="true"><span class="brand__mark"></span></span>
+      <span class="brand__name">Nguyen “John” Ha</span>
+    </a>
+    <nav class="nav__links" id="site-menu" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/tech/">Tech</a></li>
+        <li class="has-menu">
+          <a href="/coffee-blog/">Coffee Blog</a>
+          <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="coffee-menu"><span class="visually-hidden">Show brew guides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="submenu" id="coffee-menu">
+            <li><a href="/coffee-blog/pour-over-flash-brew/">Pour Over / Flash Brew</a></li>
+            <li><a href="/coffee-blog/aeropress/">AeroPress</a></li>
+            <li><a href="/coffee-blog/espresso/">Espresso</a></li>
+            <li><a href="/coffee-blog/vietnamese-phin/">Vietnamese Phin</a></li>
+          </ul>
+        </li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="https://www.instagram.com/johnha.ns/" target="_blank" rel="noopener">Photography<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search this site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark mode" data-theme-toggle><span class="theme-switch__thumb" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="brew brew--case">
+  <header class="brew-head">
+    <div class="container">
+      <div class="brew-head__text">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">JOIN Order Optimization</li></ol></nav>
+        <p class="eyebrow">Case study · solo · v2, October 2026</p>
+        <h1 class="page-head__title">Does the database pick the right join order?</h1>
+        <p class="chapter__lede">I forced every join order of four TPC-H chain queries on DuckDB and Postgres 17, timed each one, and scored three planners against that ground truth.</p>
+        <div class="case-meta">
+          <p class="case-meta__credit">My solo rebuild of v1, a CS 5800 Algorithms project by Nguyen Ha and Yanglin Hu · <a href="https://github.com/johnha912/JoinOrderOptimizationDP" target="_blank" rel="noopener">v1 on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p class="case-meta__time">8 min read</p>
+          <a class="icon-star" href="https://github.com/johnha912/join-order-bench" target="_blank" rel="noopener" aria-label="Star join-order-bench on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="chapter chapter--band" aria-labelledby="glance">
+    <div class="container chapter__inner">
+      <h2 class="eyebrow" id="glance">At a glance</h2>
+      <dl class="stats">
+        <div><dt>3 of 4</dt><dd>chains where the DP picked the fastest order on Postgres</dd></div>
+        <div><dt>1.42×</dt><dd>largest win over Postgres’s own optimizer</dd></div>
+        <div><dt>75</dt><dd>forced plans per engine, each row count checked</dd></div>
+        <div><dt>30</dt><dd>dbt tests on 8 models, run before any number</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="arch">
+    <div class="container chapter__inner">
+      <p class="eyebrow">Architecture</p>
+      <h2 class="chapter__title" id="arch">One command, five stages</h2>
+      <p class="chapter__lede">Raw TPC-H lands as parquet, dbt tests every key before a single timing runs, and every forced plan must return the same row count as the engine’s own.</p>
+      <ol class="flow" aria-label="The five stages">
+        <li>tpchgen-cli<span>parquet → data/raw</span></li>
+        <li class="is-key">dbt build<span>8 models, 30 tests</span></li>
+        <li>DuckDB<span>+ Postgres 17 via COPY</span></li>
+        <li>bench<span>every order, forced</span></li>
+        <li>results CSV<span>charts on this page</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter chapter--band" aria-labelledby="how">
+    <div class="container chapter__inner">
+      <p class="eyebrow">How it works</p>
+      <h2 class="chapter__title" id="how">Taking the optimizer’s hands off the wheel</h2>
+      <p class="chapter__lede">To time a join order the engine did not choose, each engine is told to run the JOIN nesting exactly as written: DuckDB with its join-order optimizer disabled, Postgres with join_collapse_limit set to 1.</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>src/joinbench/bench.py</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
+        <pre tabindex="0"><code><span class="tk-k">class</span> <span class="tk-f">DuckDB</span>:
+    <span class="tk-k">def</span> <span class="tk-f">force_order</span>(self, on):
+        self.con.execute(<span class="tk-s">"SET disabled_optimizers = 'join_order'"</span> <span class="tk-k">if</span> on
+                         <span class="tk-k">else</span> <span class="tk-s">"RESET disabled_optimizers"</span>)
+
+<span class="tk-k">class</span> <span class="tk-f">Postgres</span>:
+    <span class="tk-k">def</span> <span class="tk-f">force_order</span>(self, on):
+        self.scalar(<span class="tk-s">f"SET join_collapse_limit = {1 if on else 8}"</span>)
+
+<span class="tk-k">def</span> <span class="tk-f">timed</span>(engine, sql, repeats):
+    rows = engine.scalar(sql)  <span class="tk-c"># warm-up, also the answer every plan must match</span></code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="results">
+    <div class="container chapter__inner">
+      <p class="eyebrow">Results · TPC-H SF 1</p>
+      <h2 class="chapter__title" id="results">On Postgres, the textbook DP won</h2>
+      <p class="chapter__lede">Each planner’s runtime as a multiple of the fastest join order found by brute force. 1.00× is perfect. Median of 5 warm runs.</p>
+      <div class="table-scroll" role="region" aria-label="Results by engine and chain, scrolls sideways" tabindex="0">
+        <table class="results">
+          <caption class="visually-hidden">Runtime of each planner relative to the fastest join order, by engine and chain</caption>
+          <thead><tr><th scope="col">Engine</th><th scope="col">Chain</th><th scope="col">Join orders</th><th scope="col">Best ms</th><th scope="col">DP</th><th scope="col">Engine optimizer</th><th scope="col">Left-to-right</th><th scope="col">Worst</th></tr></thead>
+          <tbody>
+          <tr><td>Postgres</td><td>brass_parts_europe_1995</td><td>42</td><td>482.6</td><td class="is-best">1.00×</td><td>1.42×</td><td>1.41×</td><td>1.66×</td></tr>
+          <tr><td>Postgres</td><td>asia_suppliers_1994</td><td>14</td><td>508.6</td><td class="is-best">1.00×</td><td>1.10×</td><td>1.08×</td><td>2.10×</td></tr>
+          <tr><td>Postgres</td><td>min_cost_supplier</td><td>14</td><td>74.4</td><td class="is-best">1.00×</td><td>1.14×</td><td>1.17×</td><td>2.17×</td></tr>
+          <tr><td>Postgres</td><td>returned_items</td><td>5</td><td>510.6</td><td class="is-best">1.02×</td><td>1.04×</td><td>1.03×</td><td>1.04×</td></tr>
+          <tr><td>DuckDB</td><td>brass_parts_europe_1995</td><td>42</td><td>29.9</td><td>1.41×</td><td class="is-best">1.01×</td><td>1.30×</td><td>1.76×</td></tr>
+          <tr><td>DuckDB</td><td>asia_suppliers_1994</td><td>14</td><td>30.7</td><td>1.14×</td><td class="is-best">0.99×</td><td>1.00×</td><td>1.47×</td></tr>
+          <tr><td>DuckDB</td><td>min_cost_supplier</td><td>14</td><td>5.4</td><td class="is-best">1.11×</td><td>1.15×</td><td>1.34×</td><td>1.64×</td></tr>
+          <tr><td>DuckDB</td><td>returned_items</td><td>5</td><td>25.7</td><td class="is-best">1.00×</td><td>1.21×</td><td>1.68×</td><td>1.68×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results__note"><span class="is-phone">Swipe the table sideways for every column. </span>Green marks the best planner per row. The DP was fed exact filtered row counts, so on Postgres this is an upper bound on what better statistics would buy.</p>
+      <figure class="chart-figure sq" aria-labelledby="spread-title">
+        <figcaption>
+          <p class="chart-figure__title" id="spread-title">Every join order, measured</p>
+          <p class="chart-figure__sub">One gray dot per join order: 42 for a six-table chain. Hover a point for its plan and runtime; drag to zoom.</p>
+        </figcaption>
+        <div class="chart jb-chart jb-chart--spread" data-jb-chart="spread" role="img" aria-label="Scatter chart, log scale. For each engine and chain, one dot per forced join order, with the DP pick, the engine optimizer and left-to-right marked. On Postgres the DP pick sits at or next to the fastest dot on every chain; on DuckDB the engine optimizer does. The same numbers are in the table below."></div>
+        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table below.</p></noscript>
+        <details class="chart-table">
+          <summary>Show the data as a table</summary>
+          <table>
+            <caption class="visually-hidden">Number of forced join orders and the fastest and slowest runtime, by engine and chain</caption>
+            <thead><tr><th scope="col">Engine · chain</th><th scope="col">Join orders</th><th scope="col">Fastest ms</th><th scope="col">Slowest ms</th></tr></thead>
+            <tbody><tr><th scope="row">DuckDB · brass_parts_europe_1995</th><td>42</td><td>29.9</td><td>52.7</td></tr><tr><th scope="row">DuckDB · asia_suppliers_1994</th><td>14</td><td>30.7</td><td>45.0</td></tr><tr><th scope="row">DuckDB · min_cost_supplier</th><td>14</td><td>5.4</td><td>8.8</td></tr><tr><th scope="row">DuckDB · returned_items</th><td>5</td><td>25.7</td><td>43.3</td></tr><tr><th scope="row">Postgres · brass_parts_europe_1995</th><td>42</td><td>482.6</td><td>803.3</td></tr><tr><th scope="row">Postgres · asia_suppliers_1994</th><td>14</td><td>508.6</td><td>1068.1</td></tr><tr><th scope="row">Postgres · min_cost_supplier</th><td>14</td><td>74.4</td><td>161.6</td></tr><tr><th scope="row">Postgres · returned_items</th><td>5</td><td>510.6</td><td>529.0</td></tr></tbody>
+          </table>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter chapter--warm" aria-labelledby="learned">
+    <div class="container chapter__inner">
+      <p class="eyebrow">What I learned</p>
+      <h2 class="chapter__title" id="learned">The cost model is the weak link</h2>
+      <p class="chapter__lede">On DuckDB the DP counts intermediate rows only and ignores scan and hash-build cost, so on the 6-table chain it picks an order 1.41× slower than the best. The model ranks join orders well on Postgres and poorly on DuckDB’s two largest chains.</p>
+      <figure class="chart-figure sq" aria-labelledby="model-title">
+        <figcaption>
+          <p class="chart-figure__title" id="model-title">Does the cost model predict runtime?</p>
+          <p class="chart-figure__sub">Model cost is the sum of intermediate rows the DP minimizes. Spearman ρ near 1 means the model ranks join orders the way the stopwatch does.</p>
+        </figcaption>
+        <div class="chart jb-chart jb-chart--model" data-jb-chart="model" role="img" aria-label="Eight scatter panels, one per engine and chain, plotting each join order’s model cost against its measured runtime, each with a Spearman rho. Rho is 0.96 on two Postgres chains and 0.13 on the DuckDB asia_suppliers_1994 chain; the table below lists all eight."></div>
+        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the Spearman values are in the table below.</p></noscript>
+        <details class="chart-table">
+          <summary>Show the data as a table</summary>
+          <table>
+            <caption class="visually-hidden">Spearman rho between model cost and runtime, by engine and chain</caption>
+            <thead><tr><th scope="col">Engine</th><th scope="col">brass_parts_europe_1995</th><th scope="col">asia_suppliers_1994</th><th scope="col">min_cost_supplier</th><th scope="col">returned_items</th></tr></thead>
+            <tbody><tr><th scope="row">DuckDB</th><td>0.34</td><td>0.13</td><td>0.78</td><td>0.90</td></tr><tr><th scope="row">Postgres</th><td>0.73</td><td>0.96</td><td>0.96</td><td>0.60</td></tr></tbody>
+          </table>
+        </details>
+      </figure>
+      <p class="chapter__lede">Row estimates are within 1% on most sub-chains and 2× too low on returned_items: TPC-H only flags line items as returned when they were received before mid-1995, so the return flag is correlated with the order-date filter, and the model assumes filters are independent.</p>
+      <figure class="chart-figure sq" aria-labelledby="cards-title">
+        <figcaption>
+          <p class="chart-figure__title" id="cards-title">Row estimates vs reality</p>
+          <p class="chart-figure__sub">Points off the diagonal are where the independence assumption breaks.</p>
+        </figcaption>
+        <div class="chart jb-chart jb-chart--cards" data-jb-chart="cards" role="img" aria-label="Scatter chart, log scale: estimated against actual rows for every sub-chain, with a dotted perfect-estimate diagonal. Most points sit on the diagonal; the returned_items sub-chains sit about 2 times below it."></div>
+        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart.</p></noscript>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter chapter--end" aria-labelledby="run">
+    <div class="container chapter__inner">
+      <p class="eyebrow">Run it</p>
+      <h2 class="chapter__title" id="run">Three commands</h2>
+      <figure class="code">
+        <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
+        <pre tabindex="0"><code>uv sync --all-extras
+docker compose up -d   <span class="tk-c"># optional: Postgres 17</span>
+uv run joinbench all --sf 1 --postgres</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+      <p class="chapter__next">CI runs lint, tests and the whole pipeline end to end at SF 0.01 against a Postgres service.</p>
+    </div>
+  </section>
+</article>
+</main>
+
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-code-copy]");if(!b)return;var f=b.closest(".code"),s=f.querySelector("[data-code-copy-status]"),t=f.querySelector("pre").textContent;if(!navigator.clipboard){s.textContent="Copy is not available here; select the text instead.";return}navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";s.textContent="Copied to clipboard";setTimeout(function(){b.textContent="Copy";s.textContent=""},2000)},function(){s.textContent="Copy failed; select the text instead."})});</script>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
+    <p>© <span data-year>2026</span> Nguyen 'John' Ha</p>
+    <ul class="footer__links">
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><button type="button" data-consent-open>Cookie settings</button></li>
+    </ul>
+  </div>
+</footer>
+
+<section class="consent" data-consent hidden aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <div class="consent__card sq">
+    <div class="consent__head">
+      <span class="consent__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.6A9 9 0 1 1 11.4 3a3.5 3.5 0 0 0 4.4 4.4 3.5 3.5 0 0 0 5.2 5.2z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="15" r=".8" fill="currentColor" stroke="none"/></svg></span>
+      <div>
+        <h2 class="consent__title" id="consent-title">Your privacy choices</h2>
+        <p class="consent__desc" id="consent-desc">I use Google Analytics cookies to see which pages are read and improve the site. No ads, and your data is never sold. You can change your choice any time. <a href="/privacy/">Privacy policy</a></p>
+      </div>
+    </div>
+    <div class="consent__prefs" data-consent-prefs hidden>
+      <div class="consent__opt">
+        <span><strong>Strictly necessary</strong><small>Remembers your theme and this cookie choice on your device. Always on.</small></span>
+        <input type="checkbox" class="switch" checked disabled aria-label="Strictly necessary storage, always on">
+      </div>
+      <label class="consent__opt">
+        <span><strong>Analytics</strong><small>Google Analytics 4: pages viewed, referring site, device type, and approximate location.</small></span>
+        <input type="checkbox" class="switch" role="switch" data-consent-analytics>
+      </label>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="consent__link" data-consent-customize aria-expanded="false">Customize</button>
+      <button type="button" class="btn btn--primary" data-consent-reject>Reject all</button>
+      <button type="button" class="btn btn--ghost" data-consent-save hidden>Save choices</button>
+      <button type="button" class="btn btn--primary" data-consent-accept>Accept all</button>
+    </div>
+  </div>
+</section>
+
+<dialog class="search" data-search aria-label="Search this site">
+  <div class="search__bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="search__input" type="search" placeholder="Search pages, projects, brew guides…" aria-label="Search" aria-controls="search-results" autocomplete="off" spellcheck="false">
+    <kbd class="kbd">Esc</kbd>
+  </div>
+  <ul class="search__results" id="search-results" role="listbox" data-search-results></ul>
+</dialog>
+</body>
+</html>

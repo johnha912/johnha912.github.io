@@ -60,9 +60,11 @@
   const PAGES = [
     { t: "Home", u: "/", s: "Page", k: "welcome portfolio john ha" },
     { t: "About Me", u: "/about/", s: "Page", k: "education northeastern worldquant suffolk ueh certificate ibm badge credly marketing market research financial engineering" },
-    { t: "Projects", u: "/tech/", s: "Tech", k: "tech projects github python sql pandas dbt duckdb postgres" },
-    { t: "keeploop", u: "/tech/#keeploop", s: "Tech", k: "ai coding assistant claude code codex cursor gemini evaluation metric keep revert pypi pipx python" },
+    { t: "Projects", u: "/tech/", s: "Tech", k: "tech projects github python sql pandas dbt duckdb postgres astro" },
     { t: "JOIN Order Optimization", u: "/tech/#join-order", s: "Tech", k: "dynamic programming matrix chain sql sqlite query optimizer algorithms cs 5800 v2 benchmark duckdb postgres dbt tpc-h plotly" },
+    { t: "Does the database pick the right join order?", u: "/tech/join-order-bench/", s: "Tech", k: "case study join order tpc-h duckdb postgres optimizer dbt benchmark" },
+    { t: "datafromzero", u: "/tech/#datafromzero", s: "Tech", k: "roadmap learn data excel sql python data engineer astro" },
+    { t: "keeploop", u: "/tech/#keeploop", s: "Tech", k: "ai coding assistant claude code codex cursor gemini evaluation metric keep revert pypi pipx python" },
     { t: "Mini Wrangling for a School Decision", u: "/tech/#school-decision", s: "Tech", k: "pandas data wrangling pipeline crime universities startup veteran dash" },
     { t: "Coffee Blog", u: "/coffee-blog/", s: "Coffee", k: "coffee lover brew guides recipes" },
     { t: "Pour Over / Flash Brew", u: "/coffee-blog/pour-over-flash-brew/", s: "Coffee", k: "v60 japanese iced coffee bloom pour" },
