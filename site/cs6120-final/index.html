@@ -139,6 +139,33 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
+[id]{scroll-margin-top:76px}
+.chap [id]{scroll-margin-top:136px}
+.stick{position:sticky;top:61px;z-index:8;margin:0 -16px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabs.stick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.tabs.stick::-webkit-scrollbar{display:none}
+.tabs.stick a{flex:none}
+.timer.stick{margin-top:10px}
+.timer .clock{font-variant-numeric:tabular-nums}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.verdict{margin:6px 0 0;color:var(--muted)}
+.gl td:first-child{white-space:nowrap}
+.tpl{counter-reset:st}
+.tpl li{margin:4px 0}
+.panic{border-color:var(--warn,var(--accent))}
+@media(max-width:30rem){.katex-display{font-size:.94em}.score{padding:6px 8px 6px 12px;bottom:8px;gap:8px;flex-wrap:nowrap}.score span{font-size:.9rem;line-height:1.3}.score .btn{flex:none;padding:0 14px}.hero{padding-top:24px}}
+@media print{
+  .bar,footer,.timer,.pager,.score,.grade,.tabs,dialog,.noprint{display:none!important}
+  :root{color-scheme:light}
+  *{color:#000!important;background:transparent!important;box-shadow:none!important}
+  html,body{background:#fff!important}
+  body::before,body::after{display:none!important}
+  details.ex summary{display:none}
+  details.ex,.prob,.panel{border:1px solid #bbb!important}
+  .prob{break-inside:avoid-page}
+  body:not(.print-key) .part{padding-bottom:28mm}
+  .katex-display{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -166,33 +193,49 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 <script src="katex/auto-render.min.js"></script>
 <script src="data.js"></script>
 <script src="exams.js"></script>
+<script src="start.js"></script>
 <script>
 (function(){
   "use strict";
-  var D = window.CS, EX = window.EXAMS || [], app = document.getElementById("app"), NS = "cs6120-final:";
+  var D = window.CS, EX = window.EXAMS || [], START = window.START || "", app = document.getElementById("app"), NS = "cs6120-final:";
   var BLOCKS = [
     {t:"0:00–0:50", h:"Learn", m:50},
     {t:"0:50–2:00", h:"Worked examples", m:70},
     {t:"2:00–3:10", h:"Practice from scratch", m:70},
     {t:"3:10–4:00", h:"Quiz + error log", m:50}
   ];
-  /* 5-day plan, Wed Dec 9 evening to Mon Dec 14. */
+  /* Realistic plan, Wed Dec 9 evening to Mon Dec 14: about 6–7 hours a day. Entries: [skill id or #page, label, minutes]. */
   var DAYS = [
-    ["Wed Dec 9 (evening)", "Mock Exam 1 as a diagnostic (3 h, no notes), then grade it.", ["s1"]],
-    ["Thu Dec 10", "Three skills, 4 h each.", ["s4", "s5", "s2"]],
-    ["Fri Dec 11", "Three skills, 4 h each.", ["s6", "s9", "s8"]],
-    ["Sat Dec 12", "Two skills, then Mock Exam 2 timed.", ["s3", "s7"]],
-    ["Sun Dec 13", "Two skills, then Mock Exam 3 timed.", ["s10", "s11"]],
-    ["Mon Dec 14 (morning)", "Mock Exam 4 or 5, re-read every Exam traps box, sleep and eat. Exam at class time.", []]
+    ["Wed Dec 9 (evening)", [["#start","Start here: notation, refreshers, step templates",30],["#w1","Mock Exam 1, timed, as a diagnostic",180],["","Grade it and read the score-by-skill table",20]]],
+    ["Thu Dec 10", [["s1","",150],["s4","",90],["s5","",120],["s2","",60]]],
+    ["Fri Dec 11", [["s6","",120],["s9","",120],["s8","",60],["s3","",45],["s7","",60]]],
+    ["Sat Dec 12", [["s10","",60],["s11","",45],["#w2","Mock Exam 2, timed",180],["#misses","Grade it, then retry your misses",60]]],
+    ["Sun Dec 13", [["#w3","Mock Exam 3, timed",180],["","Grade it; full 4-hour session on the weakest skill if time allows",120],["#formulas","Formula sheet + every Exam traps box",60]]],
+    ["Mon Dec 14 (morning)", [["#w4","Mock Exam 4 or 5: only the problems for your weakest skills",120],["#misses","Retry your misses one last time",30],["","Eat, rest, arrive early",0]]]
   ];
+  var PANIC = [["#start","Start here: the step templates only",45],["s1","",90],["s4","",60],["s5","",60],["s6","",60],["s9","",60],["#w1","Mock Exam 1, timed",180],["#formulas","Formula sheet + traps",30]];
+  var KEY = {};
+  D.forEach(function(c){ c.quiz.concat(c.exam||[]).forEach(function(q,i){ q.key=c.id+"-"+i; KEY[q.key]={q:q.q,o:q.o,e:q.e,ch:c.n,key:q.key}; }); });
+  function missItems(){ var m=store("miss")||{}; return shuffle(Object.keys(m).filter(function(k){return KEY[k];}).map(function(k){return KEY[k];})); }
   var SECS = [["plan","Plan"],["notes","Key ideas"],["formulas","Formulas"],["traps","Exam traps"],["examples","Examples"],["quiz","Quiz"]];
   var CRAM = [["s1",45],["s4",35],["s5",40],["s9",40],["s6",40],["s8",25],["s2",30],["s3",25],["s7",25],["s10",25],["s11",20]];
 
   function math(root){
     if (window.renderMathInElement) try {
       renderMathInElement(root||app, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false});
+      requestAnimationFrame(function(){ fit(root||app); });
     } catch(e){}
   }
+  /* Shrink a display formula that is wider than its column (phones), down to 70%; beyond that it scrolls. */
+  function fit(root){
+    (root||app).querySelectorAll(".katex-display").forEach(function(d){
+      d.style.fontSize=""; if(!d.clientWidth) return;
+      var r=d.clientWidth/d.scrollWidth;
+      if(r<1) d.style.fontSize=(parseFloat(getComputedStyle(d).fontSize)*Math.max(0.66,r*0.93))+"px";
+    });
+  }
+  document.addEventListener("toggle",function(e){ if(e.target.tagName==="DETAILS") fit(e.target); },true);
+  var rz=null; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){ fit(app); },150); });
   function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(NS+k)); localStorage.setItem(NS+k,JSON.stringify(v)); }catch(e){ return null; } }
   function unstore(k){ try{ localStorage.removeItem(NS+k); }catch(e){} }
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
@@ -212,36 +255,43 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     return (d?d+" d ":"")+h+" h "+m+" min until Mon Dec 14, 4:00 PM (class time; confirm the time and room on the course page)";
   }
 
+  function item(x,best){
+    if(x[0].charAt(0)==="#"||x[0]===""){ return (x[0]?'<a href="'+x[0]+'">'+x[1]+'</a>':x[1])+(x[2]?' <span class="tag">('+x[2]+' min)</span>':''); }
+    var c=byId(x[0]), b=best[x[0]];
+    return '<a href="#'+c.id+'">Skill '+c.n+': '+c.title+'</a> <span class="tag">('+x[2]+' min'+(b!=null?' · best '+b+'/10':'')+')</span>';
+  }
+  function hrs(list){ return Math.round(list.reduce(function(a,x){return a+x[2];},0)/6)/10; }
   function home(){
-    var best=store("best")||{}, done=0, total=0;
+    var best=store("best")||{}, done=0, total=0, nm=missItems().length;
     D.forEach(function(c){ if(best[c.id]!=null){ done++; total+=best[c.id]; } });
     var nq=D.reduce(function(a,c){return a+c.quiz.length+(c.exam||[]).length;},0);
     var mins=CRAM.reduce(function(a,x){return a+x[1];},0);
     var h='<section class="hero"><div class="eyebrow">CS6120 Natural Language Processing · Fall 2026 final</div>'+
       '<h1>Master every skill on the final.</h1>'+
-      '<p class="lede">'+D.length+' skills taken from the lecture slides, recordings, assignments and labs. Each one is a 4-hour session: learn the ideas, rework exam-style examples, practice from scratch, then a 10-question quiz. Finish with five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
+      '<p class="lede">'+D.length+' skills from the slides, recordings, assignments and labs, plus five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
+      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
       '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
-      '<div class="stats"><div class="stat"><b>'+D.length+' × 4 h</b><span>full mastery plan</span></div>'+
+      '<div class="stats"><div class="stat"><b>'+D.length+'</b><span>skills</span></div>'+
       '<div class="stat"><b>'+nq+'</b><span>quiz questions</span></div>'+
       '<div class="stat"><b>'+EX.length+'</b><span>written mock exams</span></div>'+
       '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
       (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
       '</div></section>'+
-      '<div class="pager" style="justify-content:flex-start"><a class="btn primary" href="#w1">Start with Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a><a class="btn" href="#mocks">All mock exams</a></div>'+
-      '<h2>Five-day plan to the exam</h2><p class="tag">'+D.length+' skills × 4 hours = '+(D.length*4)+' hours. Order follows the exam weight: gradients, edit distance, language models, embeddings and attention are full problems.</p>'+
+      '<h2>Plan to the exam (about 6–7 hours a day)</h2><p class="tag">For each skill: read Key ideas and Exam traps, cover and redo the worked examples, take the quiz, read the explanation of every miss. If the quiz is under 7/10, give that skill the full 4-hour session.</p>'+
       '<div class="tablewrap"><table class="sched"><thead><tr><th>Day</th><th>What to do</th></tr></thead><tbody>'+
-      DAYS.map(function(d){ return '<tr><td><b>'+d[0]+'</b></td><td>'+d[1]+(d[2].length?' '+d[2].map(function(id){var c=byId(id); var b=best[id]; return '<a href="#'+id+'">Skill '+c.n+': '+c.title+'</a>'+(b!=null?' ('+b+'/10)':'');}).join(' · '):'')+'</td></tr>'; }).join("")+
+      DAYS.map(function(d){ return '<tr><td><b>'+d[0]+'</b><br><span class="tag">~'+hrs(d[1])+' h</span></td><td><ul class="clean">'+d[1].map(function(x){return '<li>'+item(x,best)+'</li>';}).join("")+'</ul></td></tr>'; }).join("")+
       '</tbody></table></div>'+
-      '<h2>Short on time? Fast track (~'+Math.round(mins/60*10)/10+' h + mocks)</h2>'+
-      '<p class="tag">For each skill: read Key ideas and Exam traps (10 min), cover and redo two worked examples, take the quiz, re-read the explanation of every miss.</p>'+
+      '<div class="panel trap panic"><h3>Only 10 hours left? Panic mode (~'+hrs(PANIC)+' h)</h3><p class="tag" style="margin:0 0 6px">Five problem types appear on every quiz: gradients, edit distance, n-grams, word2vec, attention. Do only these, in order.</p><ol>'+PANIC.map(function(x){return '<li>'+item(x,best)+'</li>';}).join("")+'</ol></div>'+
+      '<h2>Fast track per skill (~'+Math.round(mins/60*10)/10+' h for all 11)</h2>'+
+      '<p class="tag">Key ideas and traps (10 min), cover and redo two worked examples, take the quiz, re-read every miss.</p>'+
       '<div class="plan">'+CRAM.map(function(x,i){ var c=byId(x[0]); var b=best[c.id];
         return '<div class="block"><div class="tm">'+(i+1)+' · '+x[1]+' min</div><div><b><a href="#'+c.id+'">'+c.title+'</a></b>'+c.weight+(b!=null?' · best quiz '+b+'/10':'')+'</div></div>'; }).join("")+'</div>'+
-      '<h2>The 4-hour session for each skill</h2><div class="plan">'+
+      '<h2>Full 4-hour session (for weak skills)</h2><div class="plan">'+
       BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+
         ["Read the key ideas, formulas and traps. Write a one-page summary from memory.",
          "Open each worked example, cover the solution, solve it yourself, compare line by line.",
          "Redo each problem type with new numbers; show every step as on the exam.",
-         "Take the 10-question quiz. Log every miss with the rule you broke; retake until 9/10+."][i]+'</div></div>';}).join("")+
+         "Take the 10-question quiz. Retry your misses until 9/10+."][i]+'</div></div>';}).join("")+
       '</div><h2>Skills</h2><div class="grid">'+
       D.map(function(c){ var b=best[c.id];
         return '<a class="card'+(b!=null&&b>=9?' done':'')+'" href="#'+c.id+'"><span class="num">'+c.n+'</span>'+
@@ -270,6 +320,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
         b.addEventListener("click",function(){
           btns.forEach(function(p){ p[0].disabled=true; if(p[1]) p[0].classList.add("right"); });
           if(!x.ok) b.classList.add("wrong"); else right++;
+          if(it.key){ var ms=store("miss")||{}; if(x.ok) delete ms[it.key]; else ms[it.key]=1; store("miss",ms); }
           answered++;
           exp.innerHTML="<b>"+(x.ok?"Correct.":"Not quite.")+"</b> "+it.e; math(exp);
           exp.classList.remove("hide"); upd();
@@ -289,68 +340,76 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
       res.classList.remove("hide");
       if(onDone) onDone(right);
     }
-    reset.addEventListener("click",function(){ quiz(container, key==="mix"?pickMix():shuffle(items), key, onDone); container.scrollIntoView({block:"start"}); });
+    reset.addEventListener("click",function(){ quiz(container, key==="mix"?pickMix():key==="misses"?missItems():shuffle(items), key, onDone); container.scrollIntoView({block:"start"}); });
     container.appendChild(list); container.appendChild(res); container.appendChild(bar); upd(); math(container);
   }
 
   function chapter(c, idx){
     var best=store("best")||{};
-    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+c.weight+'</div><h1>'+c.title+'</h1><p class="tag">'+c.tag+'</p>'+
-      '<nav class="tabs" aria-label="Sections">'+SECS.map(function(s){ return '<a class="btn'+(s[0]==="quiz"?' primary':'')+'" href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+'</nav></section>'+
-      '<h2 id="plan">4-hour plan</h2><div class="timer"><button class="btn" type="button" id="tstart">Start 4-hour session</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div>'+
+    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+c.weight+'</div><h1>'+c.title+'</h1><p class="tag">'+c.tag+'</p></section>'+
+      '<nav class="tabs stick" aria-label="Sections">'+SECS.map(function(s){ return '<a class="btn'+(s[0]==="quiz"?' primary':'')+'" href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+'</nav>'+
+      '<h2 id="plan">4-hour plan</h2><p class="tag">Use the full session if this skill scored under 60% on a mock or under 7/10 on the quiz; otherwise the fast track on the home page is enough.</p>'+TIMERHTML("Start 4-hour session","")+
       '<div class="plan" id="blocks">'+BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+c.focus[i]+'</div></div>';}).join("")+'</div>'+
       '<h2 id="notes">Key ideas</h2><div class="panel"><ul class="clean">'+c.concepts.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
       '<div class="panel formula" id="formulas"><h3>Formulas to know</h3><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
       '<div class="panel trap" id="traps"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
-      '<h2 id="examples">Worked examples</h2><p class="tag">Try each one first. Open it only to check.</p>'+
+      '<h2 id="examples">Worked examples</h2><p class="tag">Try each one on paper first. Open it only to check.</p>'+
       c.examples.map(function(x,i){return '<details class="ex" id="ex-'+(i+1)+'"><summary><b>Example '+(i+1)+'.</b> '+x.q+'</summary><div class="ans">'+x.a+'</div></details>';}).join("")+
       '<h2 id="quiz">Quiz · 10 questions</h2><p class="tag">Best score so far: '+(best[c.id]!=null?best[c.id]+'/10':'not taken yet')+'. Answers are shuffled every time.</p><div id="qbox"></div>'+
       '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Skill '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All skills</a>')+
       (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Skill '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mocks">Mock exams →</a>')+'</div>';
-    app.innerHTML=h; math();
+    app.innerHTML=h; app.className="wrap chap"; math();
     quiz(document.getElementById("qbox"), c.quiz, c.id, function(score){
       var b=store("best")||{}; if(b[c.id]==null||score>b[c.id]){ b[c.id]=score; store("best",b); }
     });
-    timer("timer-"+c.id, 240, document.querySelectorAll("#blocks .block"));
+    timer("timer-"+c.id, 240, document.querySelectorAll("#blocks .block"), "Time is up. Finish the quiz, then retry your misses.");
   }
 
-  function timer(key, total, blocks){
-    var start=document.getElementById("tstart"), reset=document.getElementById("treset"), clock=document.getElementById("tclock");
+  function TIMERHTML(label, cls){ return '<div class="timer '+cls+'" id="tbar"><button class="btn primary" type="button" id="tstart">'+label+'</button><button class="btn hide" type="button" id="tpause">Pause</button><button class="btn hide" type="button" id="treset">Reset</button><span class="clock" id="tclock" role="timer" aria-live="off"></span></div>'; }
+  function fmt(ms){ var t=Math.max(0,Math.floor(ms/1000)), h=Math.floor(t/3600), m=Math.floor(t%3600/60), x=t%60; return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x; }
+  function timer(key, total, blocks, doneMsg){
+    var start=document.getElementById("tstart"), pause=document.getElementById("tpause"), reset=document.getElementById("treset"), clock=document.getElementById("tclock");
+    function get(){ var t=store(key); if(t==null) return null; return typeof t==="number"?{s:t}:t; }
     function paint(){
-      var t=store(key); if(blocks) blocks.forEach(function(b){b.classList.remove("now");});
-      if(!t){ start.classList.remove("hide"); reset.classList.add("hide"); clock.textContent=""; return; }
-      start.classList.add("hide"); reset.classList.remove("hide");
-      var mins=Math.floor((Date.now()-t)/60000);
-      if(mins>=total){ clock.textContent="Time is up. Grade yourself below."; return; }
-      if(blocks){ var acc=0; for(var i=0;i<BLOCKS.length;i++){ acc+=BLOCKS[i].m; if(mins<acc){ blocks[i].classList.add("now"); break; } } }
-      var l=total-mins; clock.textContent=Math.floor(mins/60)+"h "+(mins%60)+"m in · "+Math.floor(l/60)+"h "+(l%60)+"m left";
+      if(!document.body.contains(clock)) return;
+      var t=get(); if(blocks) blocks.forEach(function(b){b.classList.remove("now");});
+      if(!t){ start.classList.remove("hide"); pause.classList.add("hide"); reset.classList.add("hide"); clock.textContent=""; return; }
+      start.classList.add("hide"); reset.classList.remove("hide"); pause.classList.remove("hide");
+      pause.textContent=t.p!=null?"Resume":"Pause";
+      var e=t.p!=null?t.p:Date.now()-t.s, T=total*60000;
+      if(e>=T){ clock.textContent=doneMsg; pause.classList.add("hide"); return; }
+      if(blocks){ var mins=e/60000, acc=0; for(var i=0;i<BLOCKS.length;i++){ acc+=BLOCKS[i].m; if(mins<acc){ blocks[i].classList.add("now"); break; } } }
+      clock.textContent=fmt(T-e)+" left"+(t.p!=null?" · paused":"");
     }
-    start.addEventListener("click",function(){ store(key,Date.now()); paint(); });
-    reset.addEventListener("click",function(){ unstore(key); paint(); });
-    paint(); timerTick=setInterval(paint,30000);
+    start.addEventListener("click",function(){ store(key,{s:Date.now()}); paint(); });
+    pause.addEventListener("click",function(){ var t=get(); if(!t) return; if(t.p!=null) store(key,{s:Date.now()-t.p}); else store(key,{s:t.s,p:Date.now()-t.s}); paint(); });
+    reset.addEventListener("click",function(){ if(window.confirm("Reset the timer? The elapsed time will be lost.")){ unstore(key); paint(); } });
+    paint(); timerTick=setInterval(paint,1000);
   }
 
   /* Optional MCQ drill drawn from every skill's question bank. */
   function pickMix(){
     var out=[];
-    D.forEach(function(c){ shuffle(c.quiz.concat(c.exam||[])).slice(0,3).forEach(function(q){ out.push({q:q.q,o:q.o,e:q.e,ch:c.n}); }); });
+    D.forEach(function(c){ shuffle(c.quiz.concat(c.exam||[])).slice(0,3).forEach(function(q){ out.push(KEY[q.key]); }); });
     return shuffle(out);
   }
 
   function mocks(){
     app.innerHTML='<section class="hero"><div class="eyebrow">Written format · show all work · 180 minutes each</div><h1>Mock exams</h1>'+
-      '<p class="lede">Five original exams in the format of the instructor\'s quiz packet: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part as full, half or zero.</p></section>'+
+      '<p class="lede">Five original exams in the format of the instructor\'s quiz packet: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part. Full = correct method and result; Half = correct method with a slip, or a correct result without the key step; Zero = wrong method or blank. After grading, the score-by-skill table tells you what to review.</p></section>'+
       '<div class="grid">'+EX.map(function(m,i){ var b=store("best-"+m.id);
         return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+(i+1)+'</span><span class="t">'+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
       '<a class="card" href="#mix"><span class="num">+</span><span class="t">Quick-fire drill</span><span class="s">33 multiple-choice questions drawn from all skills; new set on every reset.</span><span class="sc">'+(store("best-mix")!=null?store("best-mix")+'/33':'—')+'</span></a>'+
+      '<a class="card" href="#misses"><span class="num">↺</span><span class="t">Retry my misses</span><span class="s">Every quiz question you got wrong and have not yet answered correctly.</span><span class="sc">'+missItems().length+'</span></a>'+
       '</div><div class="pager"><a class="btn" href="#home">← All skills</a></div>';
   }
 
   function written(m, idx){
     var key="grade-"+m.id, g=store(key)||{};
     var h='<section class="hero"><div class="eyebrow">Mock exam '+(idx+1)+' of '+EX.length+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
-      '<p class="lede">'+m.note+' Closed book, no calculator, show all work. Open a solution only after you have written your own answer.</p>'+
-      '<div class="timer"><button class="btn primary" type="button" id="tstart">Start '+m.minutes+'-minute timer</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div></section>';
+      '<p class="lede">'+m.note+' Closed book, no calculator, show all work. Budget about '+(Math.round(m.minutes/m.total*10)/10)+' minutes per point. Open a solution only after you have written your own answer.</p>'+
+      '<div class="pager noprint" style="justify-content:flex-start;margin:12px 0 0"><button class="btn" type="button" id="pq">Print questions</button><button class="btn" type="button" id="pk">Print with solutions</button></div></section>'+
+      TIMERHTML("Start "+m.minutes+"-minute timer","stick");
     m.problems.forEach(function(p,pi){
       var c=byId(p.sec);
       h+='<div class="prob"><h3><span>Problem '+(pi+1)+': '+p.title+'</span><small>'+p.pts+' pts · <a href="#'+p.sec+'">Skill '+(c?c.n:"")+'</a></small></h3>'+(p.q?'<div class="stem">'+p.q+'</div>':'');
@@ -363,7 +422,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
       });
       h+='</div>';
     });
-    h+='<div class="score"><span id="wscore"></span><button class="btn" type="button" id="wclear">Clear grades</button></div>'+
+    h+='<div id="wbreak"></div><div class="score"><span id="wscore"></span><button class="btn" type="button" id="wclear">Clear grades</button></div>'+
       '<div class="pager"><a class="btn" href="#mocks">← All mock exams</a>'+(EX[idx+1]?'<a class="btn primary" href="#'+EX[idx+1].id+'">'+EX[idx+1].title+' →</a>':'')+'</div>';
     app.innerHTML=h; math();
     function total(){
@@ -371,6 +430,16 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
       app.querySelectorAll(".grade").forEach(function(gr){ parts++; var v=g[gr.dataset.id]; if(v!=null){ graded++; s+=v*Number(gr.dataset.pts); } });
       document.getElementById("wscore").innerHTML="<b>"+(Math.round(s*10)/10)+"</b> / "+m.total+" points · "+graded+"/"+parts+" parts graded";
       if(graded===parts){ var b=store("best-"+m.id); if(b==null||s>b) store("best-"+m.id, Math.round(s*10)/10); }
+      var per={}, order=[];
+      m.problems.forEach(function(p,pi){ if(!per[p.sec]){ per[p.sec]={g:0,t:0,n:0,k:0}; order.push(p.sec); } p.parts.forEach(function(pt,ki){ var o=per[p.sec]; o.t+=pt.pts; o.k++; var v=g[pi+"-"+ki]; if(v!=null){ o.g+=v*pt.pts; o.n++; } }); });
+      var wb=document.getElementById("wbreak");
+      if(!graded){ wb.innerHTML=""; return; }
+      var pct=s/m.total;
+      wb.innerHTML='<h2>Score by skill</h2><div class="tablewrap"><table class="sched"><thead><tr><th>Skill</th><th>Points</th><th>Next step</th></tr></thead><tbody>'+
+        order.map(function(id){ var o=per[id], c=byId(id), r=o.t?o.g/o.t:0;
+          return '<tr><td><a href="#'+id+'">'+c.n+'. '+c.title+'</a></td><td>'+(Math.round(o.g*10)/10)+' / '+o.t+(o.n<o.k?' <span class="tag">('+o.n+'/'+o.k+' graded)</span>':'')+'</td><td>'+
+            (o.n<o.k?'Finish grading':r>=0.85?'Exam-ready':r>=0.6?'Redo the worked examples and the quiz':'Full 4-hour session')+'</td></tr>'; }).join("")+
+        '</tbody></table></div>'+(graded===parts?'<p class="verdict"><b>'+Math.round(pct*100)+'%.</b> '+(pct>=0.85?'Exam-ready: keep it fresh with the traps and one more mock.':pct>=0.6?'Passing, with gaps: fix the skills marked above before the next mock.':'Not yet: do the full sessions for the skills marked above, then retake this mock in two days.')+'</p>':'');
     }
     app.querySelectorAll(".grade").forEach(function(gr){
       gr.addEventListener("click",function(e){
@@ -380,9 +449,12 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
         total();
       });
     });
-    document.getElementById("wclear").addEventListener("click",function(){ g={}; unstore(key); app.querySelectorAll(".grade button").forEach(function(x){x.setAttribute("aria-pressed","false");}); total(); });
+    function printMode(key){ var ds=app.querySelectorAll("details.ex"), prev=[]; ds.forEach(function(d){ prev.push(d.open); d.open=key; }); document.body.classList.toggle("print-key",key); window.print(); ds.forEach(function(d,i){ d.open=prev[i]; }); document.body.classList.remove("print-key"); }
+    document.getElementById("pq").addEventListener("click",function(){ printMode(false); });
+    document.getElementById("pk").addEventListener("click",function(){ printMode(true); });
+    document.getElementById("wclear").addEventListener("click",function(){ if(!window.confirm("Clear every grade on this mock?")) return; g={}; unstore(key); app.querySelectorAll(".grade button").forEach(function(x){x.setAttribute("aria-pressed","false");}); total(); });
     total();
-    timer("timer-"+m.id, m.minutes, null);
+    timer("timer-"+m.id, m.minutes, null, "Time is up. Pens down, then grade each part.");
   }
 
   function mix(){
@@ -390,6 +462,13 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     app.innerHTML='<section class="hero"><div class="eyebrow">Multiple choice · 3 per skill</div><h1>Quick-fire drill</h1><p class="lede">A fast check across all 11 skills. Every reset draws a new set.'+(b!=null?' Best so far: '+b+'/33.':'')+'</p></section><div id="qbox"></div><div class="pager"><a class="btn" href="#mocks">← All mock exams</a></div>';
     quiz(document.getElementById("qbox"), pickMix(), "mix", function(s){ var p=store("best-mix"); if(p==null||s>p) store("best-mix",s); });
   }
+
+  function misses(){
+    var items=missItems();
+    app.innerHTML='<section class="hero"><div class="eyebrow">Error log</div><h1>Retry my misses</h1><p class="lede">'+(items.length?items.length+' question'+(items.length>1?'s':'')+' you got wrong and have not answered correctly since. A correct answer here removes it from the list.':'No misses logged yet. Every wrong quiz answer lands here automatically.')+'</p></section><div id="qbox"></div><div class="pager"><a class="btn" href="#home">← Home</a><a class="btn primary" href="#mix">Quick-fire drill →</a></div>';
+    if(items.length) quiz(document.getElementById("qbox"), items, "misses", null);
+  }
+  function start(){ app.innerHTML=START; math(); }
 
   /* ---------- formula sheet ---------- */
   function sheet(){
@@ -407,22 +486,26 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
   function plain(s){ var d=document.createElement("div"); d.innerHTML=s; return (d.textContent||"").replace(/\s+/g," ").trim(); }
   var IDX=[];
   D.forEach(function(c){
-    IDX.push({c:c, sec:"", label:"Overview", html:c.title+" — "+c.tag});
-    c.concepts.forEach(function(x){ IDX.push({c:c, sec:"notes", label:"Key idea", html:x}); });
-    c.formulas.forEach(function(x){ IDX.push({c:c, sec:"formulas", label:"Formula", html:x}); });
-    c.traps.forEach(function(x){ IDX.push({c:c, sec:"traps", label:"Exam trap", html:x}); });
-    c.examples.forEach(function(x,i){ IDX.push({c:c, sec:"ex-"+(i+1), label:"Example "+(i+1), html:x.q+" "+x.a, show:x.q}); });
-    c.quiz.forEach(function(x){ IDX.push({c:c, sec:"quiz", label:"Quiz question", html:x.q, show:x.q}); });
+    var w="Skill "+c.n+" · "+c.title;
+    function add(sec,label,html,show){ IDX.push({href:"#"+c.id+(sec?"/"+sec:""), where:w+" · "+label, html:html, show:show}); }
+    add("","Overview",c.title+" — "+c.tag);
+    c.concepts.forEach(function(x){ add("notes","Key idea",x); });
+    c.formulas.forEach(function(x){ add("formulas","Formula",x); });
+    c.traps.forEach(function(x){ add("traps","Exam trap",x); });
+    c.examples.forEach(function(x,i){ add("ex-"+(i+1),"Example "+(i+1),x.q+" "+x.a,x.q); });
+    c.quiz.forEach(function(x){ add("quiz","Quiz question",x.q,x.q); });
   });
+  EX.forEach(function(m){ m.problems.forEach(function(p,pi){ p.parts.forEach(function(pt,ki){
+    IDX.push({href:"#"+m.id, where:m.title+" · Problem "+(pi+1)+String.fromCharCode(97+ki)+" · "+p.title, html:p.title+" "+p.q+" "+pt.q, show:pt.q}); }); }); });
   IDX.forEach(function(r){ r.text=plain(r.html).toLowerCase().replace(/\\/g," "); });
   function menuHTML(){
     var cur=location.hash.slice(1).split("/")[0]||"home";
     function a(href,label,num){ var id=href.slice(1).split("/")[0]; return '<a href="'+href+'"'+(id===cur?' class="cur" aria-current="page"':'')+'>'+(num?'<span class="n">'+num+'</span>':'')+'<span>'+label+'</span></a>'; }
-    return '<h4>Pages</h4>'+a("#home","Home &amp; 5-day plan","⌂")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+
+    return '<h4>Pages</h4>'+a("#home","Home &amp; plan","⌂")+a("#start","Start here: notation &amp; templates","★")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+a("#misses","Retry my misses","↺")+
       '<h4>Skills</h4>'+D.map(function(c){
         return '<details'+(c.id===cur?' open':'')+'><summary><span class="n">'+c.n+'</span><span>'+c.title+'</span></summary><div class="sub">'+
           SECS.map(function(s){ return '<a href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+
-          c.examples.map(function(x,i){ return '<a href="#'+c.id+'/ex-'+(i+1)+'">Example '+(i+1)+': '+plain(x.q).slice(0,60)+(plain(x.q).length>60?'…':'')+'</a>'; }).join("")+
+          c.examples.map(function(x,i){ return '<a href="#'+c.id+'/ex-'+(i+1)+'"><span class="clamp">Example '+(i+1)+': '+x.q+'</span></a>'; }).join("")+
           '</div></details>'; }).join("")+
       '<h4>Mock exams</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", i+1); }).join("")+
       '<p class="empty">Tip: press <span class="kbd">/</span> anywhere to search.</p>';
@@ -433,7 +516,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     var hits=IDX.filter(function(r){ return words.every(function(w){ return r.text.indexOf(w)>=0; }); }).slice(0,40);
     if(!hits.length){ navbody.innerHTML='<p class="empty">No match for “'+esc(q)+'”. Try a shorter word, e.g. “softmax”, “perplexity”, “viterbi”.</p>'; return; }
     navbody.innerHTML='<h4>'+hits.length+(hits.length===40?'+':'')+' results</h4>'+hits.map(function(r){
-      return '<a class="hit" href="#'+r.c.id+(r.sec?'/'+r.sec:'')+'"><small>Skill '+r.c.n+' · '+r.c.title+' · '+r.label+'</small><div class="snip">'+(r.show||r.html)+'</div></a>'; }).join("");
+      return '<a class="hit" href="'+r.href+'"><small>'+r.where+'</small><div class="snip">'+(r.show||r.html)+'</div></a>'; }).join("");
     math(navbody);
   }
   function openNav(){ qin.value=""; navbody.innerHTML=menuHTML(); math(navbody); if(nav.showModal) nav.showModal(); else nav.setAttribute("open",""); setTimeout(function(){ var c=navbody.querySelector(".cur"); if(c) c.scrollIntoView({block:"center"}); if(window.matchMedia&&matchMedia("(pointer:fine)").matches) qin.focus(); else navbody.focus(); },30); }
@@ -441,14 +524,13 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
   document.getElementById("navbtn").addEventListener("click",openNav);
   document.getElementById("navclose").addEventListener("click",closeNav);
   nav.addEventListener("click",function(e){ if(e.target===nav) closeNav(); if(e.target.closest("a")) closeNav(); });
-  var st=null; qin.addEventListener("input",function(){ clearTimeout(st); st=setTimeout(function(){ var v=qin.value.trim(); if(v.length<2){ navbody.innerHTML=menuHTML(); math(navbody); } else search(v); },120); });
-  document.addEventListener("keydown",function(e){ if(e.key==="/" && !/input|textarea/i.test((e.target.tagName||"")) && !nav.open){ e.preventDefault(); openNav(); } });
+  var st=null; qin.addEventListener("input",function(){ clearTimeout(st); st=setTimeout(function(){ var v=qin.value.trim(); if(v.length<2&&!/[^\u0000-\u007f]/.test(v)){ navbody.innerHTML=menuHTML(); math(navbody); } else search(v); },120); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&nav.hasAttribute("open")) closeNav(); if(e.key==="/" && !/input|textarea/i.test((e.target.tagName||"")) && !nav.open){ e.preventDefault(); openNav(); } });
 
   function jump(sec){
     var t=sec&&document.getElementById(sec);
     if(!t){ window.scrollTo(0,0); return; }
-    if(t.tagName==="DETAILS") t.open=true;
-    t.scrollIntoView({block:"start"});
+    t.scrollIntoView({block:"start"}); setTimeout(function(){ t.scrollIntoView({block:"start"}); },120);
     t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
   }
 
@@ -456,6 +538,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     var h=location.hash.slice(1), parts=h.split("/"), id=parts[0];
     var idx=D.findIndex(function(c){return c.id===id;}), ei=EX.findIndex(function(m){return m.id===id;});
     if(app.dataset.view!==id && timerTick){ clearInterval(timerTick); timerTick=null; }
+    if(app.dataset.view!==id) app.className="wrap";
     if(idx>=0){
       if(app.dataset.view!==id){ chapter(D[idx],idx); app.dataset.view=id; }
       jump(parts[1]);
@@ -463,6 +546,8 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     else if(id==="mocks"){ mocks(); app.dataset.view=id; window.scrollTo(0,0); }
     else if(ei>=0){ written(EX[ei],ei); app.dataset.view=id; window.scrollTo(0,0); }
     else if(id==="mix"){ mix(); app.dataset.view=id; window.scrollTo(0,0); }
+    else if(id==="misses"){ misses(); app.dataset.view=id; window.scrollTo(0,0); }
+    else if(id==="start"){ start(); app.dataset.view=id; jump(parts[1]); }
     else { home(); app.dataset.view="home"; window.scrollTo(0,0); }
   }
   window.addEventListener("hashchange",route); route();

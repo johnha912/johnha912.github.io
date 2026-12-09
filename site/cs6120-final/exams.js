@@ -4,180 +4,196 @@ window.EXAMS = [
   "id": "w1",
   "title": "Mock Exam 1",
   "minutes": 180,
-  "note": "Closest to the instructor's six-quiz packet: one problem per quiz topic, new numbers.",
+  "note": "Same layout as the instructor's six-quiz packet: one problem per quiz topic, all new numbers.",
   "problems": [
    {
     "sec": "s1",
     "title": "Multi-class logistic regression",
-    "pts": 30,
-    "q": "$z = Wx$ (no bias), $\\hat y = \\text{softmax}(z)$, one-hot $y$, $\\mathcal L = -\\sum_k y_k\\log\\hat y_k$, $x = [1,2]^\\top$, $K = 3$.",
+    "pts": 16,
+    "q": "$z = Wx$ (no bias), $\\hat y = \\text{softmax}(z)$, $\\mathcal L = -\\sum_k y_k\\log\\hat y_k$ with one-hot $y$. $x = [2, -1]^\\top$, $K = 3$, classes numbered from 1.",
     "parts": [
      {
-      "q": "Write $\\mathcal L$ in vector form for one sample.",
-      "pts": 5,
-      "a": "$\\mathcal L = -y^\\top\\log\\hat y$ $(= -\\log\\hat y_{\\text{true}})$."
+      "q": "Show that $\\frac{\\partial\\mathcal L}{\\partial z} = \\hat y - y$.",
+      "pts": 6,
+      "a": "$\\mathcal L = -y^\\top z + \\log\\sum_j e^{z_j}$ (using $\\sum_k y_k = 1$). Differentiate: $-y_k + \\frac{e^{z_k}}{\\sum_j e^{z_j}} = \\hat y_k - y_k$."
      },
      {
-      "q": "Derive $\\frac{\\partial\\mathcal L}{\\partial z}$.",
-      "pts": 10,
-      "a": "$\\mathcal L = -y^\\top z + \\log\\mathbf 1^\\top e^{z}$ (since $\\mathbf 1^\\top y = 1$), so $$\\frac{\\partial\\mathcal L}{\\partial z} = -y + \\frac{e^{z}}{\\mathbf 1^\\top e^{z}} = \\hat y - y\\in\\mathbb R^K.$$"
+      "q": "$\\hat y = [0.2, 0.6, 0.2]^\\top$, true class 3. Compute $\\frac{\\partial\\mathcal L}{\\partial W}$ and give its shape.",
+      "pts": 6,
+      "a": "$y = [0,0,1]^\\top$, $\\hat y - y = [0.2, 0.6, -0.8]^\\top$. $$\\frac{\\partial\\mathcal L}{\\partial W} = (\\hat y-y)x^\\top = \\begin{bmatrix}0.4&-0.2\\\\1.2&-0.6\\\\-1.6&0.8\\end{bmatrix}\\quad(3\\times2).$$ Half credit: right method, one arithmetic slip."
      },
      {
-      "q": "$\\hat y = [0.5, 0.3, 0.2]^\\top$, true class 2. Compute $\\frac{\\partial\\mathcal L}{\\partial W}$ and its shape.",
-      "pts": 10,
-      "a": "$$\\frac{\\partial\\mathcal L}{\\partial W} = (\\hat y-y)x^\\top = \\begin{bmatrix}0.5&1.0\\\\-0.7&-1.4\\\\0.2&0.4\\end{bmatrix}\\quad(3\\times2).$$"
-     },
-     {
-      "q": "Update with $\\eta = 0.1$; new first row if it was $[0, 0]$.",
-      "pts": 5,
-      "a": "$W\\leftarrow W - \\eta(\\hat y-y)x^\\top$; first row $[0,0] - 0.1\\,[0.5, 1.0] = \\mathbf{[-0.05, -0.1]}$."
+      "q": "One gradient step with $\\eta = 0.5$ starting from $W = 0$. New first row?",
+      "pts": 4,
+      "a": "$0 - 0.5\\,[0.4, -0.2] = \\mathbf{[-0.2, 0.1]}$."
      }
     ]
    },
    {
     "sec": "s4",
-    "title": "Edit distance and autocorrect",
-    "pts": 24,
-    "q": "Costs: insert 1, delete 1, substitute 2.",
+    "title": "Minimum edit distance",
+    "pts": 16,
+    "q": "Costs: insert 1, delete 1, substitute 2. Source “rain” down the rows, target “shine” across the columns.",
     "parts": [
      {
-      "q": "Recurrence and base cases for $D(i,j)$.",
-      "pts": 6,
-      "a": "$$D(i,j) = \\min\\{D(i-1,j)+1,\\ D(i,j-1)+1,\\ D(i-1,j-1) + (0\\text{ or }2)\\},$$ $D(0,0) = 0$, $D(i,0) = i$, $D(0,j) = j$."
+      "q": "Recurrence and base cases.",
+      "pts": 4,
+      "a": "$$D(i,j) = \\min\\begin{cases} D(i-1,j)+1\\\\ D(i,j-1)+1\\\\ D(i-1,j-1)+c_{ij}\\end{cases}$$ with $c_{ij} = 0$ on a match and 2 otherwise; $D(i,0) = i$, $D(0,j) = j$."
      },
      {
-      "q": "Edit distance play → stay and one alignment.",
-      "pts": 10,
-      "a": "$\\mathbf 4$: p→s (2), l→t (2), a and y match."
-     },
-     {
-      "q": "Autocorrect \\\"graffe\\\": giraffe $P = 0.001$, gaffe $0.01$, graft $0.1$. Score $= \\text{ED} - \\log_{10}P$. Which word?",
+      "q": "Fill the full table.",
       "pts": 8,
-      "a": "giraffe $1+3 = 4$; gaffe $1+2 = 3$; graft $3+1 = 4$ → <b>gaffe</b>."
+      "a": "$$\\begin{array}{c|cccccc} & \\# & s & h & i & n & e\\\\ \\hline \\# & 0&1&2&3&4&5\\\\ r & 1&2&3&4&5&6\\\\ a & 2&3&4&5&6&7\\\\ i & 3&4&5&4&5&6\\\\ n & 4&5&6&5&4&\\mathbf 5\\end{array}$$ Half credit: correct method with one wrong cell that propagates."
+     },
+     {
+      "q": "Distance and one optimal alignment.",
+      "pts": 4,
+      "a": "$\\mathbf 5$. r→s (2), a→h (2), i = i, n = n, insert e (1)."
+     }
+    ]
+   },
+   {
+    "sec": "s4",
+    "title": "Autocorrect",
+    "pts": 8,
+    "q": "Observed “acress”. Score $= \\text{ED} - \\log_{10}P(w)$, lower is better; same costs as above.",
+    "parts": [
+     {
+      "q": "Score acres ($P = 10^{-3}$), across ($10^{-2}$), actress ($10^{-4}$), cress ($10^{-6}$).",
+      "pts": 6,
+      "a": "acres: delete s, ED 1, score $1+3 = 4$. across: e→o, ED 2, score $2+2 = 4$. actress: insert t, ED 1, score $1+4 = 5$. cress: delete a, ED 1, score $1+6 = 7$."
+     },
+     {
+      "q": "Which word, and what do you do with the tie?",
+      "pts": 2,
+      "a": "acres and across tie at 4. State a tie-break, e.g. prefer the more frequent word (across) or the smaller edit distance (acres). A sentence context would settle it."
+     }
+    ]
+   },
+   {
+    "sec": "s3",
+    "title": "Word-level BPE",
+    "pts": 8,
+    "q": "Tokens are words joined by _: san_jose_state, san_jose, san_francisco_state. Merge the most frequent adjacent pair of words.",
+    "parts": [
+     {
+      "q": "Initial vocabulary and the first merge.",
+      "pts": 8,
+      "a": "Vocabulary {san, jose, state, francisco}. Pair counts: (san, jose) 2, (jose, state) 1, (san, francisco) 1, (francisco, state) 1. Merge <b>san_jose</b>; no tie."
      }
     ]
    },
    {
     "sec": "s5",
     "title": "Language modeling",
-    "pts": 30,
-    "q": "Counts: $C(\\text{a}) = 40$, $C(\\text{a, dog}) = 8$, $C(\\text{dog}) = 20$, $C(\\text{dog, ran}) = 5$, $C(\\text{a, dog, ran}) = 4$; $V = 500$.",
+    "pts": 14,
+    "q": "Counts: $C(\\text{like}) = 20$, $C(\\text{like, NLP}) = 4$, $C(\\text{I, like}) = 12$, $C(\\text{I, like, NLP}) = 3$; $V = 200$.",
     "parts": [
      {
-      "q": "Word-level BPE on hot_dog_stand / hot_dog / chili_dog_stand: initial vocabulary and first merge.",
-      "pts": 10,
-      "a": "Vocab {hot, dog, stand, chili}. Pairs (hot, dog) 2, (dog, stand) 2, (chili, dog) 1 → tie; lexicographically (dog, stand) comes first → <b>dog_stand</b>. State your tie-break: (hot, dog) is also defensible by first occurrence."
+      "q": "MLE $P(\\text{NLP}\\mid\\text{like})$ and $P(\\text{NLP}\\mid\\text{I, like})$.",
+      "pts": 6,
+      "a": "$\\frac{4}{20} = \\mathbf{0.2}$ and $\\frac{3}{12} = \\mathbf{0.25}$."
      },
      {
-      "q": "$P(\\text{ran}\\mid\\text{dog})$ and $P(\\text{ran}\\mid\\text{a, dog})$.",
-      "pts": 10,
-      "a": "$\\frac{5}{20} = \\mathbf{0.25}$; $\\frac{4}{8} = \\mathbf{0.5}$. The trigram uses two words of context."
+      "q": "Add-one $P(\\text{NLP}\\mid\\text{like})$.",
+      "pts": 4,
+      "a": "$\\frac{4+1}{20+200} = \\frac{5}{220} = \\mathbf{\\tfrac{1}{44}}\\approx 0.023$."
      },
      {
-      "q": "Add-one $P(\\text{ran}\\mid\\text{dog})$; when is smoothing needed?",
-      "pts": 10,
-      "a": "$\\frac{5+1}{20+500} = \\mathbf{\\tfrac{6}{520}}\\approx 0.0115$. When test n-grams were unseen in training: a zero count zeroes the sentence probability and makes perplexity infinite."
+      "q": "Why does a test sentence need smoothing? One sentence.",
+      "pts": 4,
+      "a": "One unseen n-gram has probability 0, which makes the whole sentence probability 0 and perplexity infinite."
      }
     ]
    },
    {
     "sec": "s6",
     "title": "word2vec SGNS",
-    "pts": 16,
-    "q": "$J = \\log\\sigma(v_c^\\top v_w) + \\sum_k\\log\\sigma(-v_{n_k}^\\top v_w)$.",
+    "pts": 14,
+    "q": "$J = \\log\\sigma(v_c^\\top v_w) + \\log\\sigma(-v_n^\\top v_w)$ (one negative), maximized. $v_w = [1, 1]$, $v_c = [1, 0]$, $v_n = [0, -1]$. Use $\\sigma(1)\\approx0.73$.",
     "parts": [
      {
-      "q": "$J$ for $k = 1$, then one expression with $y\\in\\{0,1\\}$, $x = v_i^\\top v_w$.",
-      "pts": 6,
-      "a": "$\\log\\sigma(v_c^\\top v_w) + \\log\\sigma(-v_n^\\top v_w)$; $J = y\\log\\sigma(x) + (1-y)\\log\\sigma(-x)$."
-     },
-     {
-      "q": "Maximize or minimize? Rewrite with $\\sigma(-x) = 1-\\sigma(x)$ and name the loss.",
-      "pts": 6,
-      "a": "Maximize (or minimize $-J$). $y\\log\\sigma(x) + (1-y)\\log(1-\\sigma(x))$ = negative <b>binary cross-entropy</b>."
-     },
-     {
-      "q": "Derive $\\frac{\\partial J}{\\partial v_c}$ for $k = 1$.",
+      "q": "Write $J_N$ for $N$ labeled pairs $(x_i, y_i)$ with $x_i = v_i^\\top v_w$.",
       "pts": 4,
-      "a": "$\\big(1-\\sigma(v_c^\\top v_w)\\big)v_w$."
+      "a": "$$J_N = \\frac1N\\sum_{i=1}^{N}\\Big[y_i\\log\\sigma(x_i) + (1-y_i)\\log\\sigma(-x_i)\\Big]$$ (negative binary cross-entropy)."
+     },
+     {
+      "q": "Evaluate $\\frac{\\partial J}{\\partial v_c}$, $\\frac{\\partial J}{\\partial v_n}$, $\\frac{\\partial J}{\\partial v_w}$.",
+      "pts": 10,
+      "a": "$v_c^\\top v_w = 1$, $v_n^\\top v_w = -1$. $\\frac{\\partial J}{\\partial v_c} = (1-\\sigma(1))v_w \\approx 0.27[1,1]$. $\\frac{\\partial J}{\\partial v_n} = -\\sigma(-1)v_w \\approx -0.27[1,1]$. $\\frac{\\partial J}{\\partial v_w} = (1-\\sigma(1))v_c - \\sigma(-1)v_n \\approx 0.27[1,0] - 0.27[0,-1] = [0.27, 0.27]$."
      }
     ]
    },
    {
     "sec": "s8",
-    "title": "Sequence modeling",
-    "pts": 12,
-    "q": "Linear RNN $h_k = Wh_{k-1}$, $\\|W\\|_2 = \\lambda$.",
+    "title": "Vanishing gradients",
+    "pts": 8,
+    "q": "Linear RNN $h_k = Wh_{k-1}$ with $\\|W\\|_2 = 0.5$.",
     "parts": [
      {
-      "q": "Bound $\\left\\|\\frac{\\partial h_K}{\\partial h_0}\\right\\|$.",
-      "pts": 6,
-      "a": "$\\frac{\\partial h_K}{\\partial h_0} = W^K$, so $\\le\\mathbf{\\lambda^K}$."
+      "q": "Bound $\\left\\|\\frac{\\partial h_{10}}{\\partial h_0}\\right\\|$.",
+      "pts": 4,
+      "a": "$\\frac{\\partial h_{10}}{\\partial h_0} = W^{10}$, so $\\le 0.5^{10} = \\mathbf{\\tfrac{1}{1024}}$."
      },
      {
-      "q": "Behavior as $K\\to\\infty$ for $\\lambda<1$, $\\lambda=1$, $\\lambda>1$.",
-      "pts": 6,
-      "a": "Vanishes; stays bounded (constant); can explode."
+      "q": "With tanh, how does the bound change?",
+      "pts": 4,
+      "a": "The Jacobian becomes $\\text{diag}(1-h^2)W$ and $0\\le 1-h^2\\le1$, so the same bound holds and the gradient can only shrink more."
      }
     ]
    },
    {
     "sec": "s9",
     "title": "Single-head attention",
-    "pts": 20,
-    "q": "Tokens as rows: $X = \\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}$, $W_Q = W_K = I$, $W_V = \\begin{bmatrix}0&1\\\\2&0\\end{bmatrix}$, $d = 2$, use $e^{1/\\sqrt2}\\approx 2$.",
+    "pts": 16,
+    "q": "Tokens as rows: $X = \\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$, $W_Q = W_K = I$, $W_V = \\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$, $d = 2$. Use $e^{1/\\sqrt2}\\approx2$.",
     "parts": [
      {
-      "q": "$Q$, $K$, $V$.",
+      "q": "$Q$, $K$, $V$ and $S = QK^\\top/\\sqrt d$.",
       "pts": 6,
-      "a": "$Q = K = X$; $V = XW_V = \\begin{bmatrix}0&1\\\\2&1\\end{bmatrix}$."
-     },
-     {
-      "q": "$S = QK^\\top/\\sqrt d$.",
-      "pts": 6,
-      "a": "$QK^\\top = \\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$, so $S = \\frac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$."
+      "a": "$Q = K = X$, $V = XW_V = \\begin{bmatrix}1&2\\\\0&2\\end{bmatrix}$, $$QK^\\top = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix},\\qquad S = \\frac{1}{\\sqrt2}\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}.$$"
      },
      {
       "q": "Attention weights.",
-      "pts": 4,
-      "a": "Row 1: $[\\frac12, \\frac12]$. Row 2: $\\propto[e^{1/\\sqrt2}, e^{2/\\sqrt2}]$, ratio $\\approx 1:2$ → $[\\frac13, \\frac23]$."
+      "pts": 6,
+      "a": "Row 1: scores differ by $\\frac{1}{\\sqrt2}$, so the weights are $\\propto[e^{1/\\sqrt2}, 1]\\approx[2, 1]$ → $[\\frac23, \\frac13]$. Row 2: equal scores → $[\\frac12, \\frac12]$."
      },
      {
       "q": "Output.",
       "pts": 4,
-      "a": "Row 1: $\\frac12[0,1] + \\frac12[2,1] = [1, 1]$. Row 2: $\\frac13[0,1] + \\frac23[2,1] = \\mathbf{[\\tfrac43, 1]}$."
+      "a": "$$\\begin{bmatrix}\\frac23&\\frac13\\\\\\frac12&\\frac12\\end{bmatrix}\\begin{bmatrix}1&2\\\\0&2\\end{bmatrix} = \\begin{bmatrix}\\frac23&2\\\\\\frac12&2\\end{bmatrix}.$$"
      }
     ]
    }
   ],
-  "total": 132
+  "total": 100
  },
  {
   "id": "w2",
   "title": "Mock Exam 2",
   "minutes": 180,
-  "note": "Gradient-heavy: sigmoid + MSE + L2, full 2-layer backprop, word2vec gradients, Bayes.",
+  "note": "Gradient-heavy: sigmoid + MSE + L2, full 2-layer backprop, word2vec gradients, Bayes, classification metrics.",
   "problems": [
    {
     "sec": "s1",
     "title": "Sigmoid + MSE + L2",
-    "pts": 25,
-    "q": "$\\hat y = \\sigma(wx+b)$, $\\mathcal L = \\frac12(\\hat y-y)^2 + \\frac\\lambda2w^2$.",
+    "pts": 22,
+    "q": "$z = wx + b$, $\\hat y = \\sigma(z)$, $\\mathcal L = \\frac12(\\hat y-y)^2 + \\frac\\lambda2w^2$.",
     "parts": [
      {
       "q": "Derive $\\frac{\\partial\\mathcal L}{\\partial z}$, $\\frac{\\partial\\mathcal L}{\\partial w}$, $\\frac{\\partial\\mathcal L}{\\partial b}$.",
-      "pts": 12,
-      "a": "$\\frac{\\partial\\mathcal L}{\\partial z} = (\\hat y-y)\\hat y(1-\\hat y)$; $\\frac{\\partial\\mathcal L}{\\partial w} = (\\hat y-y)\\hat y(1-\\hat y)x + \\lambda w$; $\\frac{\\partial\\mathcal L}{\\partial b} = (\\hat y-y)\\hat y(1-\\hat y)$."
+      "pts": 10,
+      "a": "$\\frac{\\partial\\mathcal L}{\\partial z} = (\\hat y-y)\\,\\hat y(1-\\hat y)$; $\\frac{\\partial\\mathcal L}{\\partial w} = (\\hat y-y)\\hat y(1-\\hat y)\\,x + \\lambda w$; $\\frac{\\partial\\mathcal L}{\\partial b} = (\\hat y-y)\\hat y(1-\\hat y)$ (no L2 term on $b$)."
      },
      {
-      "q": "Evaluate at $w = 0.5$, $b = -2$, $x = 4$, $y = 1$, $\\lambda = 0.1$.",
+      "q": "Evaluate at $w = -1$, $b = 2$, $x = 2$, $y = 0$, $\\lambda = 0.2$.",
       "pts": 8,
-      "a": "$z = 0\\Rightarrow\\hat y = 0.5$; $\\frac{\\partial\\mathcal L}{\\partial z} = -0.125$; $\\frac{\\partial\\mathcal L}{\\partial w} = \\mathbf{-0.45}$; $\\frac{\\partial\\mathcal L}{\\partial b} = \\mathbf{-0.125}$."
+      "a": "$z = -2 + 2 = 0$, $\\hat y = 0.5$. $\\frac{\\partial\\mathcal L}{\\partial z} = 0.5\\cdot0.25 = 0.125$; $\\frac{\\partial\\mathcal L}{\\partial w} = 0.125\\cdot2 + 0.2(-1) = \\mathbf{0.05}$; $\\frac{\\partial\\mathcal L}{\\partial b} = \\mathbf{0.125}$."
      },
      {
-      "q": "Why does MSE learn slowly when $\\hat y\\approx0$ but $y = 1$, unlike BCE?",
-      "pts": 5,
-      "a": "$\\hat y(1-\\hat y)\\approx 0$ shrinks the gradient (saturation); BCE cancels it, leaving $\\hat y - y\\approx -1$."
+      "q": "Why does MSE learn slowly when $\\hat y\\approx0$ but $y = 1$?",
+      "pts": 4,
+      "a": "The factor $\\hat y(1-\\hat y)\\approx0$ (saturation) shrinks the gradient. With BCE it cancels and the gradient is $\\hat y - y\\approx-1$."
      }
     ]
    },
@@ -185,68 +201,86 @@ window.EXAMS = [
     "sec": "s1",
     "title": "Two-layer network backprop",
     "pts": 30,
-    "q": "$H = \\sigma(W_1x+b_1)$, $\\hat y = \\sigma(W_2H+b_2)$, BCE. $x = [1,2]^\\top$, $W_1 = 0_{2\\times2}$, $b_1 = 0$, $W_2 = [2, -2]$, $b_2 = 0$, $y = 1$.",
+    "q": "$H = \\sigma(W_1x+b_1)$, $\\hat y = \\sigma(W_2H+b_2)$, BCE loss. $x = [2, 1]^\\top$, $W_1 = 0_{2\\times2}$, $b_1 = 0$, $W_2 = [1, 3]$, $b_2 = -2$, $y = 0$.",
     "parts": [
      {
-      "q": "Forward pass: $H$, $\\hat y$.",
+      "q": "Forward pass: $H$ and $\\hat y$.",
       "pts": 6,
-      "a": "$H = [0.5, 0.5]^\\top$; $z_2 = 0\\Rightarrow\\hat y = 0.5$."
+      "a": "$H = \\sigma(0) = [0.5, 0.5]^\\top$; $z_2 = 0.5 + 1.5 - 2 = 0$, $\\hat y = 0.5$."
      },
      {
       "q": "$\\delta_2$, $\\frac{\\partial\\mathcal L}{\\partial W_2}$, $\\frac{\\partial\\mathcal L}{\\partial b_2}$.",
       "pts": 8,
-      "a": "$\\delta_2 = -0.5$; $\\frac{\\partial\\mathcal L}{\\partial W_2} = [-0.25, -0.25]$; $\\frac{\\partial\\mathcal L}{\\partial b_2} = -0.5$."
+      "a": "$\\delta_2 = \\hat y - y = 0.5$; $\\frac{\\partial\\mathcal L}{\\partial W_2} = \\delta_2H^\\top = [0.25, 0.25]$; $\\frac{\\partial\\mathcal L}{\\partial b_2} = 0.5$."
      },
      {
-      "q": "$\\delta_1$, $\\frac{\\partial\\mathcal L}{\\partial W_1}$, $\\frac{\\partial\\mathcal L}{\\partial b_1}$.",
+      "q": "$\\delta_1$ and $\\frac{\\partial\\mathcal L}{\\partial W_1}$ (give shapes).",
       "pts": 12,
-      "a": "$\\delta_1 = W_2^\\top\\delta_2\\odot H(1-H) = [-0.25, 0.25]^\\top$; $$\\frac{\\partial\\mathcal L}{\\partial W_1} = \\begin{bmatrix}-0.25&-0.5\\\\0.25&0.5\\end{bmatrix},\\quad \\frac{\\partial\\mathcal L}{\\partial b_1} = [-0.25, 0.25]^\\top.$$"
+      "a": "$W_2^\\top\\delta_2 = [0.5, 1.5]^\\top$, times $H\\odot(1-H) = [0.25, 0.25]^\\top$: $\\delta_1 = [0.125, 0.375]^\\top$ ($2\\times1$). $$\\frac{\\partial\\mathcal L}{\\partial W_1} = \\delta_1x^\\top = \\begin{bmatrix}0.25&0.125\\\\0.75&0.375\\end{bmatrix}\\quad(2\\times2).$$"
      },
      {
-      "q": "One SGD step with $\\eta = 1$ on $W_2$.",
+      "q": "New $b_2$ after one step with $\\eta = 2$.",
       "pts": 4,
-      "a": "$[2,-2] - [-0.25,-0.25] = \\mathbf{[2.25, -1.75]}$."
+      "a": "$-2 - 2(0.5) = \\mathbf{-3}$."
      }
     ]
    },
    {
     "sec": "s6",
     "title": "word2vec gradients",
-    "pts": 25,
-    "q": "$J = \\log\\sigma(v_c^\\top v_w) + \\log\\sigma(-v_n^\\top v_w)$ ($k = 1$), maximized.",
+    "pts": 20,
+    "q": "$J = \\log\\sigma(v_c^\\top v_w) + \\log\\sigma(-v_n^\\top v_w)$, maximized.",
     "parts": [
      {
       "q": "Derive $\\frac{\\partial J}{\\partial v_c}$, $\\frac{\\partial J}{\\partial v_n}$, $\\frac{\\partial J}{\\partial v_w}$.",
-      "pts": 12,
-      "a": "$(1-\\sigma(v_c^\\top v_w))v_w$; $-\\sigma(v_n^\\top v_w)v_w$; $(1-\\sigma(v_c^\\top v_w))v_c - \\sigma(v_n^\\top v_w)v_n$."
+      "pts": 10,
+      "a": "Use $\\frac{d}{dx}\\log\\sigma(x) = 1-\\sigma(x)$. $(1-\\sigma(v_c^\\top v_w))v_w$; $-\\sigma(v_n^\\top v_w)v_w$; $(1-\\sigma(v_c^\\top v_w))v_c - \\sigma(v_n^\\top v_w)v_n$."
      },
      {
-      "q": "$v_w = [1,0]$, $v_c = [0,1]$, $v_n = [0,0]$: evaluate all three.",
-      "pts": 9,
-      "a": "All dot products 0 → $\\sigma = 0.5$: $[0.5, 0]$, $[-0.5, 0]$, $0.5[0,1] - 0.5[0,0] = [0, 0.5]$."
+      "q": "Evaluate at $v_w = [2, 0]$, $v_c = [0, 1]$, $v_n = [0, 0]$.",
+      "pts": 8,
+      "a": "Both dot products are 0, so $\\sigma = 0.5$: $\\frac{\\partial J}{\\partial v_c} = [1, 0]$, $\\frac{\\partial J}{\\partial v_n} = [-1, 0]$, $\\frac{\\partial J}{\\partial v_w} = 0.5[0,1] - 0.5[0,0] = [0, 0.5]$."
      },
      {
-      "q": "Update rule with learning rate $\\eta$.",
-      "pts": 4,
-      "a": "Gradient ascent $v\\leftarrow v + \\eta\\frac{\\partial J}{\\partial v}$ (or descent on $-J$)."
+      "q": "Ascent or descent? Write the update.",
+      "pts": 2,
+      "a": "Ascent on $J$: $v\\leftarrow v + \\eta\\frac{\\partial J}{\\partial v}$ (or descent on $-J$)."
      }
     ]
    },
    {
     "sec": "s2",
-    "title": "Bayes",
-    "pts": 20,
-    "q": "$P(R{=}1) = 0.5$, $P(C{=}1\\mid R{=}1) = 0.8$, $P(R{=}1\\mid C{=}1) = 0.8$.",
+    "title": "Multi-step Bayes",
+    "pts": 16,
+    "q": "$P(R{=}1) = 0.4$, $P(C{=}1\\mid R{=}1) = 0.5$, $P(R{=}1\\mid C{=}1) = 0.8$.",
     "parts": [
      {
       "q": "$P(C{=}1,R{=}1)$ and $P(C{=}1)$.",
-      "pts": 8,
-      "a": "$0.4$ and $\\frac{0.4}{0.8} = 0.5$."
+      "pts": 6,
+      "a": "$0.5\\cdot0.4 = 0.2$; $0.2/0.8 = 0.25$."
      },
      {
-      "q": "$P(C{=}1\\mid R{=}0)$ and $P(C{=}0\\mid R{=}0)$.",
-      "pts": 12,
-      "a": "$P(C{=}1,R{=}0) = 0.1$, divided by $0.5$ gives $0.2$, so $P(C{=}0\\mid R{=}0) = \\mathbf{0.8}$."
+      "q": "$P(C{=}0\\mid R{=}0)$. Show the joint table.",
+      "pts": 10,
+      "a": "$$\\begin{array}{c|cc|c} & C{=}1 & C{=}0 & \\\\ \\hline R{=}1 & 0.2 & 0.2 & 0.4\\\\ R{=}0 & 0.05 & 0.55 & 0.6\\\\ \\hline & 0.25 & 0.75 & 1\\end{array}$$ $P(C{=}0\\mid R{=}0) = \\frac{0.55}{0.6} = \\mathbf{\\tfrac{11}{12}}\\approx0.917$."
+     }
+    ]
+   },
+   {
+    "sec": "s2",
+    "title": "Classification metrics",
+    "pts": 12,
+    "q": "200 test tweets: TP = 40, FP = 10, FN = 40, TN = 110.",
+    "parts": [
+     {
+      "q": "Accuracy, precision, recall, F1.",
+      "pts": 8,
+      "a": "Accuracy $\\frac{150}{200} = 0.75$; precision $\\frac{40}{50} = 0.8$; recall $\\frac{40}{80} = 0.5$; $F_1 = \\frac{2(0.8)(0.5)}{1.3} = \\frac{8}{13}\\approx\\mathbf{0.615}$."
+     },
+     {
+      "q": "Why is accuracy alone misleading here?",
+      "pts": 4,
+      "a": "Positives are 80 of 200; the classifier misses half of them (recall 0.5) while accuracy still looks fine because most negatives are easy."
      }
     ]
    }
@@ -257,97 +291,125 @@ window.EXAMS = [
   "id": "w3",
   "title": "Mock Exam 3",
   "minutes": 180,
-  "note": "Language-model heavy: BPE, n-grams, smoothing, perplexity, Viterbi, autocorrect.",
+  "note": "Language-model heavy: BPE, bigrams, perplexity, smoothing, Viterbi and the forward algorithm, autocorrect.",
   "problems": [
    {
     "sec": "s3",
     "title": "Character BPE",
-    "pts": 20,
-    "q": "Corpus: \"low low low lower lower newest newest newest widest\"; append &lt;/w&gt;; ties broken lexicographically.",
+    "pts": 16,
+    "q": "Corpus: “bed bed bead bad bead”; append &lt;/w&gt; to every word; ties broken lexicographically.",
     "parts": [
      {
-      "q": "Initial symbols for \"lower\".",
-      "pts": 4,
-      "a": "l o w e r &lt;/w&gt;"
+      "q": "Initial symbols for “bead”.",
+      "pts": 2,
+      "a": "b e a d &lt;/w&gt;"
      },
      {
-      "q": "First four merges with counts.",
-      "pts": 16,
-      "a": "(l, o) 5 → lo; (lo, w) 5 → low; (e, s) 4, tied with (s, t) 4 → es; (es, t) 4 → est."
+      "q": "First three merges with their counts.",
+      "pts": 12,
+      "a": "Round 1: (d, &lt;/w&gt;) 5 (every word ends in d) → <b>d&lt;/w&gt;</b>. Round 2: (b, e) 4 (bed ×2, bead ×2) → <b>be</b>. Round 3: (a, d&lt;/w&gt;) 3 (bead ×2, bad) → <b>ad&lt;/w&gt;</b>. No ties in these rounds."
+     },
+     {
+      "q": "Segment “bead” after the three merges.",
+      "pts": 2,
+      "a": "be ad&lt;/w&gt;"
      }
     ]
    },
    {
     "sec": "s5",
     "title": "Bigram LM and perplexity",
-    "pts": 30,
-    "q": "Training: \"&lt;s&gt; i like a cat &lt;/s&gt;\" and \"&lt;s&gt; this dog is like a cat &lt;/s&gt;\".",
+    "pts": 28,
+    "q": "Training: “&lt;s&gt; the cat sat &lt;/s&gt;”, “&lt;s&gt; the dog sat &lt;/s&gt;”, “&lt;s&gt; the cat ran &lt;/s&gt;”.",
     "parts": [
      {
-      "q": "$C(\\text{like, a})$, $C(\\text{a, cat})$, MLE $P(\\text{cat}\\mid\\text{a})$.",
-      "pts": 8,
-      "a": "$2$, $2$, $\\mathbf 1$."
-     },
-     {
-      "q": "Add-1 $P(\\text{cat}\\mid\\text{a})$ with $|V| = 9$.",
-      "pts": 8,
-      "a": "$\\frac{2+1}{2+9} = \\mathbf{\\tfrac{3}{11}}$."
-     },
-     {
-      "q": "A model gives 4 predicted tokens probabilities 0.5, 0.25, 0.5, 0.25. Perplexity?",
-      "pts": 8,
-      "a": "$\\left(\\frac{1}{64}\\right)^{-1/4} = 2\\sqrt2\\approx\\mathbf{2.83}$."
-     },
-     {
-      "q": "Interpolation $\\lambda = (0.7, 0.2, 0.1)$ with $P_{\\text{tri}} = 0.2$, $P_{\\text{bi}} = 0.5$, $P_{\\text{uni}} = 0.1$.",
+      "q": "MLE $P(\\text{cat}\\mid\\text{the})$ and $P(\\text{sat}\\mid\\text{cat})$.",
       "pts": 6,
-      "a": "$0.14 + 0.10 + 0.01 = \\mathbf{0.25}$."
+      "a": "$\\frac23$ and $\\frac12$."
+     },
+     {
+      "q": "Probability of “the cat sat” (with &lt;s&gt; and &lt;/s&gt;).",
+      "pts": 8,
+      "a": "$1\\cdot\\frac23\\cdot\\frac12\\cdot1 = \\mathbf{\\tfrac13}$."
+     },
+     {
+      "q": "Its perplexity.",
+      "pts": 6,
+      "a": "Predicted tokens: the, cat, sat, &lt;/s&gt;, so $n = 4$: $\\left(\\tfrac13\\right)^{-1/4} = 3^{1/4}\\approx\\mathbf{1.32}$."
+     },
+     {
+      "q": "Add-1 $P(\\text{dog}\\mid\\text{cat})$. State your $V$.",
+      "pts": 8,
+      "a": "$V$ = {the, cat, sat, dog, ran, &lt;/s&gt;} = 6 (&lt;s&gt; is never predicted). $\\frac{0+1}{2+6} = \\mathbf{\\tfrac18}$."
+     }
+    ]
+   },
+   {
+    "sec": "s5",
+    "title": "Interpolation and backoff",
+    "pts": 10,
+    "q": "",
+    "parts": [
+     {
+      "q": "$\\lambda = (0.6, 0.3, 0.1)$ with $P_{\\text{tri}} = 0.5$, $P_{\\text{bi}} = 0.2$, $P_{\\text{uni}} = 0.1$.",
+      "pts": 6,
+      "a": "$0.30 + 0.06 + 0.01 = \\mathbf{0.37}$."
+     },
+     {
+      "q": "Stupid backoff vs interpolation in one sentence.",
+      "pts": 4,
+      "a": "Backoff uses the lower order only when the higher-order count is 0 (times 0.4, not a true probability); interpolation always mixes all orders."
      }
     ]
    },
    {
     "sec": "s7",
-    "title": "Viterbi",
-    "pts": 25,
-    "q": "$\\pi(N) = 0.6$, $\\pi(V) = 0.4$; $A$: N→N 0.3, N→V 0.7, V→N 0.8, V→V 0.2; $B(\\text{fish})$: N 0.6, V 0.4; $B(\\text{swim})$: N 0.2, V 0.8.",
+    "title": "HMM: Viterbi and forward",
+    "pts": 26,
+    "q": "States N, V. $\\pi$: N 0.7, V 0.3. $A$: N→N 0.2, N→V 0.8, V→N 0.6, V→V 0.4. $B$: time (N 0.5, V 0.1), flies (N 0.2, V 0.6), fast (N 0.3, V 0.2). Sentence “time flies fast”.",
     "parts": [
      {
-      "q": "Initialization column for \"fish\".",
+      "q": "Column 1.",
+      "pts": 4,
+      "a": "$c(N) = 0.7\\cdot0.5 = 0.35$, $c(V) = 0.3\\cdot0.1 = 0.03$."
+     },
+     {
+      "q": "Column 2 with back-pointers.",
+      "pts": 8,
+      "a": "$c(N) = \\max(0.35\\cdot0.2,\\ 0.03\\cdot0.6)\\cdot0.2 = 0.07\\cdot0.2 = 0.014\\leftarrow N$. $c(V) = \\max(0.35\\cdot0.8,\\ 0.03\\cdot0.4)\\cdot0.6 = 0.28\\cdot0.6 = 0.168\\leftarrow N$."
+     },
+     {
+      "q": "Column 3, best path and its probability.",
+      "pts": 8,
+      "a": "$c(N) = \\max(0.014\\cdot0.2,\\ 0.168\\cdot0.6)\\cdot0.3 = 0.1008\\cdot0.3 = 0.03024\\leftarrow V$. $c(V) = \\max(0.014\\cdot0.8,\\ 0.168\\cdot0.4)\\cdot0.2 = 0.0672\\cdot0.2 = 0.01344\\leftarrow V$. Best: <b>N V N</b>, $0.03024$."
+     },
+     {
+      "q": "Forward algorithm: $P(\\text{time flies fast})$.",
       "pts": 6,
-      "a": "$c(N) = 0.36$, $c(V) = 0.16$."
-     },
-     {
-      "q": "Second column for \"swim\" with back-pointers.",
-      "pts": 12,
-      "a": "$c(N) = \\max(0.108, 0.128)\\cdot0.2 = 0.0256 \\leftarrow V$; $c(V) = \\max(0.252, 0.032)\\cdot0.8 = 0.2016\\leftarrow N$."
-     },
-     {
-      "q": "Best sequence, its probability, and the general complexity.",
-      "pts": 7,
-      "a": "<b>N V</b>, $0.2016$; $O(K^2n)$."
+      "a": "Sum instead of max. $\\alpha_2 = [(0.07+0.018)0.2,\\ (0.28+0.012)0.6] = [0.0176, 0.1752]$. $\\alpha_3 = [(0.00352+0.10512)0.3,\\ (0.01408+0.07008)0.2] = [0.032592, 0.016832]$. Total $\\approx\\mathbf{0.0494}$."
      }
     ]
    },
    {
     "sec": "s4",
     "title": "Autocorrect",
-    "pts": 25,
-    "q": "Observed \\\"thrre\\\". Candidates: there $P = 0.1$, three $P = 0.01$, theme $P = 0.001$. Costs ins 1, del 1, sub 2.",
+    "pts": 20,
+    "q": "Observed “speling”. Costs ins 1, del 1, sub 2. Score $= \\text{ED} - \\log_{10}P$.",
     "parts": [
      {
-      "q": "Edit distances.",
-      "pts": 12,
-      "a": "there $2$, three $2$, theme $4$."
+      "q": "Edit distance to spelling, spieling, selling.",
+      "pts": 9,
+      "a": "spelling 1 (insert l); spieling 1 (insert i); selling 2 (delete p, insert l)."
      },
      {
-      "q": "Scores $\\text{ED} - \\log_{10}P$ and the choice.",
-      "pts": 8,
-      "a": "$3$, $4$, $7$ → <b>there</b>."
+      "q": "Scores with $P$: spelling $10^{-5}$, spieling $10^{-7}$, selling $10^{-3}$. Which wins?",
+      "pts": 7,
+      "a": "$1+5 = 6$, $1+7 = 8$, $2+3 = 5$ → <b>selling</b>."
      },
      {
-      "q": "Two ways to generate candidates efficiently.",
-      "pts": 5,
-      "a": "Edits-1 then edits-2 lazily (generators) filtered by the vocabulary; a trie/prefix index; Damerau swaps for typing errors."
+      "q": "Is that a good correction? Name one fix.",
+      "pts": 4,
+      "a": "Probably not: a frequent word beat the closer one. Use a better channel model (weighted typo costs), bigram context, or require ED 1 candidates first."
      }
     ]
    }
@@ -358,102 +420,120 @@ window.EXAMS = [
   "id": "w4",
   "title": "Mock Exam 4",
   "minutes": 180,
-  "note": "Embeddings and sequences: PMI, CBOW, Markov chains, RNN gradient flow, LSTM sizing, beam search.",
+  "note": "Embeddings and sequences: PMI, cosine, CBOW, Markov chains, RNN gradients, LSTM and GRU sizing, beam search.",
   "problems": [
    {
     "sec": "s6",
     "title": "Embeddings",
-    "pts": 25,
+    "pts": 20,
     "q": "",
     "parts": [
      {
-      "q": "PMI ($\\log_2$) for $P(x,y) = 0.06$, $P(x) = 0.2$, $P(y) = 0.15$; interpret.",
+      "q": "PMI ($\\log_2$) for $P(x,y) = 0.02$, $P(x) = 0.1$, $P(y) = 0.05$; interpret.",
       "pts": 6,
-      "a": "$\\log_2 2 = \\mathbf 1$: they co-occur twice as often as chance."
+      "a": "$\\log_2\\frac{0.02}{0.005} = \\log_2 4 = \\mathbf 2$: they co-occur 4 times as often as chance."
      },
      {
-      "q": "CBOW input for context (I, am, because, I), V = [am, because, happy, I, learning].",
+      "q": "Cosine similarity of $[1,2]$ and $[2,1]$. Why is one-hot useless here?",
       "pts": 6,
-      "a": "$[0.25, 0.25, 0, 0.5, 0]$."
+      "a": "$\\frac{4}{\\sqrt5\\sqrt5} = \\mathbf{0.8}$. Any two different one-hot vectors have cosine 0, so no word is similar to another."
      },
      {
-      "q": "CBOW backprop for $h = \\text{ReLU}(W_1x+b_1)$, $\\hat y = \\text{softmax}(W_2h+b_2)$: give $\\frac{\\partial J}{\\partial W_2}$ and $\\frac{\\partial J}{\\partial W_1}$.",
-      "pts": 9,
-      "a": "$$\\frac{\\partial J}{\\partial W_2} = (\\hat y-y)h^\\top,\\qquad \\frac{\\partial J}{\\partial W_1} = \\Big[\\big(W_2^\\top(\\hat y-y)\\big)\\odot\\mathbb 1[z_1>0]\\Big]x^\\top.$$"
-     },
-     {
-      "q": "Intrinsic vs extrinsic evaluation, one example each.",
+      "q": "CBOW input for context (we, love, deep, love) with V = [deep, learning, love, we].",
       "pts": 4,
-      "a": "Intrinsic: analogies/similarity; extrinsic: NER accuracy."
+      "a": "Average of one-hots: $[0.25, 0, 0.5, 0.25]$."
+     },
+     {
+      "q": "CBOW vs skip-gram in one sentence.",
+      "pts": 4,
+      "a": "CBOW predicts the center word from the averaged context; skip-gram predicts each context word from the center word (better for rare words)."
      }
     ]
    },
    {
     "sec": "s7",
     "title": "Markov chains",
-    "pts": 20,
-    "q": "$P = \\begin{bmatrix}0.9&0.1\\\\0.5&0.5\\end{bmatrix}$.",
+    "pts": 16,
+    "q": "$P = \\begin{bmatrix}0.8&0.2\\\\0.4&0.6\\end{bmatrix}$ (row = current state).",
     "parts": [
      {
-      "q": "Starting in state 1, distribution after 2 steps.",
-      "pts": 10,
-      "a": "$\\pi_1 = [0.9, 0.1]$; $\\pi_2 = [0.81 + 0.05,\\ 0.09 + 0.05] = \\mathbf{[0.86, 0.14]}$."
+      "q": "Start in state 2. Distribution after two steps.",
+      "pts": 8,
+      "a": "$\\pi_1 = [0.4, 0.6]$. $\\pi_2 = [0.4\\cdot0.8 + 0.6\\cdot0.4,\\ 0.4\\cdot0.2 + 0.6\\cdot0.6] = \\mathbf{[0.56, 0.44]}$."
      },
      {
       "q": "Stationary distribution.",
-      "pts": 10,
-      "a": "$[\\frac56, \\frac16]$."
+      "pts": 8,
+      "a": "$\\pi_1 = 0.8\\pi_1 + 0.4\\pi_2\\Rightarrow 0.2\\pi_1 = 0.4\\pi_2\\Rightarrow\\pi_1 = 2\\pi_2$; with $\\pi_1+\\pi_2 = 1$: $\\mathbf{[\\tfrac23, \\tfrac13]}$."
      }
     ]
    },
    {
     "sec": "s8",
-    "title": "RNNs",
-    "pts": 30,
-    "q": "",
+    "title": "RNN gradient flow",
+    "pts": 20,
+    "q": "$h_t = \\tanh(Wh_{t-1} + Ux_t)$, $\\|W\\|_2 = 0.9$.",
     "parts": [
      {
-      "q": "Show $\\left\\|\\frac{\\partial h_K}{\\partial h_0}\\right\\|\\le\\lambda^K$ for $h_k = Wh_{k-1}$.",
-      "pts": 8,
-      "a": "$\\frac{\\partial h_K}{\\partial h_0} = W^K$ and $\\|W^K\\|\\le\\|W\\|^K$."
-     },
-     {
-      "q": "One fix each for exploding and vanishing gradients.",
-      "pts": 6,
-      "a": "Clipping (or truncated BPTT); LSTM/GRU gating (or residuals)."
-     },
-     {
-      "q": "Parameter counts for an LSTM and a GRU with hidden 100, input 50.",
+      "q": "Write $\\frac{\\partial h_t}{\\partial h_{t-1}}$ and bound $\\left\\|\\frac{\\partial h_{20}}{\\partial h_0}\\right\\|$.",
       "pts": 10,
-      "a": "$60{,}400$ and $45{,}300$."
+      "a": "$\\text{diag}(1-h_t^2)\\,W$, norm $\\le 0.9$. Product of 20 such factors: $\\le 0.9^{20}\\approx\\mathbf{0.12}$."
      },
      {
-      "q": "Why does NER need return_sequences=True and labels padded with −1?",
+      "q": "One fix for vanishing and one for exploding gradients.",
       "pts": 6,
-      "a": "One prediction per token; −1 is ignored by the masked loss while 0 stays a real class."
+      "a": "Vanishing: LSTM/GRU gates or residual connections. Exploding: gradient clipping."
+     },
+     {
+      "q": "Why does the LSTM cell state help?",
+      "pts": 4,
+      "a": "$c_t = f_t\\odot c_{t-1} + i_t\\odot\\tilde c_t$, so $\\frac{\\partial c_t}{\\partial c_{t-1}} = f_t$: an additive path with no repeated multiplication by $W$."
+     }
+    ]
+   },
+   {
+    "sec": "s8",
+    "title": "LSTM and GRU sizing",
+    "pts": 20,
+    "q": "Hidden size 64, input size 32.",
+    "parts": [
+     {
+      "q": "Parameters of the LSTM layer.",
+      "pts": 8,
+      "a": "$4(h^2 + hx + h) = 4(4096 + 2048 + 64) = \\mathbf{24{,}832}$."
+     },
+     {
+      "q": "Parameters of the GRU layer (textbook and Keras default).",
+      "pts": 8,
+      "a": "$3(4096 + 2048 + 64) = \\mathbf{18{,}624}$; Keras reset_after=True adds a second bias: $3(4096+2048+128) = 18{,}816$."
+     },
+     {
+      "q": "Name the LSTM gates and what each controls.",
+      "pts": 4,
+      "a": "Forget (what to erase from $c$), input (what to write), output (what to expose as $h$)."
      }
     ]
    },
    {
     "sec": "s7",
     "title": "Beam search",
-    "pts": 25,
-    "q": "Step probabilities: the 0.35; after \"the\": last 0.4, second 0.2, war 0.1; \"the last\" → global 0.1; \"the second\" → war 0.25; \"the last global\" → war 0.21; \"the second war\" → was 0.2.",
+    "pts": 24,
+    "q": "Vocabulary {A, B}, sequences of length 3. $P(x_1)$: A 0.6, B 0.4. $P(x_2\\mid A)$: A 0.55, B 0.45. $P(x_2\\mid B)$: A 0.9, B 0.1. $P(x_3\\mid AA)$: A 0.6, B 0.4. $P(x_3\\mid AB)$: A 0.5, B 0.5. $P(x_3\\mid BA)$: A 0.8, B 0.2. $P(x_3\\mid BB)$: A 0.5, B 0.5.",
     "parts": [
      {
-      "q": "Greedy 4-word path probability.",
-      "pts": 10,
-      "a": "the → last → global → war: $0.35\\cdot0.4\\cdot0.1\\cdot0.21\\approx 0.0029$."
+      "q": "Greedy decoding: sequence and probability.",
+      "pts": 6,
+      "a": "A (0.6) → A (0.55) → A (0.6): $0.6\\cdot0.55\\cdot0.6 = \\mathbf{0.198}$."
      },
      {
-      "q": "With $\\beta = 2$, which 4-word sequence wins?",
-      "pts": 10,
-      "a": "\\\"the second war was\\\": $0.35\\cdot0.2\\cdot0.25\\cdot0.2 = 0.0035 > 0.0029$."
+      "q": "Beam width 2: show the kept beams at each step.",
+      "pts": 12,
+      "a": "Step 1: {A 0.6, B 0.4}. Step 2: AA 0.33, AB 0.27, BA 0.36, BB 0.04 → keep {BA 0.36, AA 0.33}. Step 3: BAA 0.288, BAB 0.072, AAA 0.198, AAB 0.132 → <b>BAA, 0.288</b>."
      },
      {
-      "q": "One downside of beam search for open-ended generation.",
-      "pts": 5,
-      "a": "Generic, repetitive text; more compute."
+      "q": "Is BAA the global optimum? What does this show?",
+      "pts": 6,
+      "a": "Yes: listing all 8 sequences, the next best is AAA 0.198. Greedy dropped B at step 1 because it looked worse locally; the beam kept it."
      }
     ]
    }
@@ -464,107 +544,128 @@ window.EXAMS = [
   "id": "w5",
   "title": "Mock Exam 5",
   "minutes": 180,
-  "note": "Transformer and LLM heavy: attention by hand, masks, scaling, LoRA, decoding, evaluation, RLHF and agents.",
+  "note": "Transformer and LLM heavy: causal attention, multi-head shapes, scaling, LoRA, BLEU, decoding, PPO and GRPO.",
   "problems": [
    {
     "sec": "s9",
-    "title": "Attention",
-    "pts": 30,
-    "q": "$X = I$ (2 tokens), $W_Q = W_K = I$, $W_V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$, $d = 2$, $e^{1/\\sqrt2}\\approx2$.",
+    "title": "Causal attention",
+    "pts": 24,
+    "q": "Scaled scores (before masking) $S = \\begin{bmatrix}0&\\cdot&\\cdot\\\\\\ln3&0&\\cdot\\\\0&\\ln2&0\\end{bmatrix}$, where $\\cdot$ is masked. $V = \\begin{bmatrix}1&0\\\\0&1\\\\1&1\\end{bmatrix}$.",
     "parts": [
      {
-      "q": "$Q$, $K$, $V$ and $S$.",
-      "pts": 10,
-      "a": "$Q = K = I$, $V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$, $S = I/\\sqrt2$."
-     },
-     {
-      "q": "Weights and output.",
-      "pts": 10,
-      "a": "$\\begin{bmatrix}\\frac23&\\frac13\\\\\\frac13&\\frac23\\end{bmatrix}$; output $\\mathbf{\\begin{bmatrix}\\frac23&\\frac53\\\\\\frac13&\\frac43\\end{bmatrix}}$."
-     },
-     {
-      "q": "All scores 0 for 3 tokens with a causal mask: weights?",
-      "pts": 6,
-      "a": "$[1,0,0]$; $[\\frac12,\\frac12,0]$; $[\\frac13,\\frac13,\\frac13]$."
-     },
-     {
-      "q": "Why scale by $\\sqrt{d_k}$?",
+      "q": "Why mask, and what value goes in the masked cells?",
       "pts": 4,
-      "a": "The variance of $q\\cdot k$ grows with $d_k$ and saturates the softmax (tiny gradients)."
+      "a": "So a token cannot see future tokens during training (autoregressive). Put $-\\infty$; $e^{-\\infty} = 0$."
+     },
+     {
+      "q": "Attention weights, row by row.",
+      "pts": 12,
+      "a": "Row 1: $[1, 0, 0]$. Row 2: $\\propto[e^{\\ln3}, e^0] = [3, 1]$ → $[\\frac34, \\frac14, 0]$. Row 3: $\\propto[1, 2, 1]$ → $[\\frac14, \\frac12, \\frac14]$."
+     },
+     {
+      "q": "Outputs.",
+      "pts": 8,
+      "a": "Row 1: $[1, 0]$. Row 2: $\\frac34[1,0] + \\frac14[0,1] = [\\frac34, \\frac14]$. Row 3: $\\frac14[1,0] + \\frac12[0,1] + \\frac14[1,1] = [\\frac12, \\frac34]$."
+     }
+    ]
+   },
+   {
+    "sec": "s9",
+    "title": "Multi-head shapes",
+    "pts": 12,
+    "q": "$d_{\\text{model}} = 512$, $h = 8$ heads, sequence length $n$.",
+    "parts": [
+     {
+      "q": "Per-head dimension and the shape of one head's score matrix.",
+      "pts": 6,
+      "a": "$512/8 = 64$; scores are $n\\times n$."
+     },
+     {
+      "q": "Parameters in $W_Q, W_K, W_V, W_O$ (no biases).",
+      "pts": 6,
+      "a": "$4\\cdot512^2 = \\mathbf{1{,}048{,}576}$; splitting into heads adds none."
      }
     ]
    },
    {
     "sec": "s10",
-    "title": "Scaling and fine-tuning",
-    "pts": 25,
+    "title": "Scaling and LoRA",
+    "pts": 18,
     "q": "",
     "parts": [
      {
-      "q": "Chinchilla tokens and training FLOPs for 7B parameters.",
-      "pts": 10,
-      "a": "$140$B tokens; $6\\cdot7\\times10^9\\cdot1.4\\times10^{11} = \\mathbf{5.88\\times10^{21}}$."
-     },
-     {
-      "q": "LoRA $r = 8$ on $4096\\times4096$: trainable parameters and inference cost after merging.",
+      "q": "Chinchilla-optimal tokens and training FLOPs for 13B parameters.",
       "pts": 8,
-      "a": "$65{,}536$; no extra latency."
+      "a": "$20\\cdot13\\text{B} = 260$B tokens; $6ND = 6\\cdot1.3\\times10^{10}\\cdot2.6\\times10^{11} = \\mathbf{2.03\\times10^{22}}$."
      },
      {
-      "q": "Why can decoder-only models reuse a KV cache while bidirectional encoders cannot?",
-      "pts": 7,
-      "a": "The causal mask keeps past keys/values unchanged when new tokens arrive; bidirectional layers mix future tokens into past states."
+      "q": "Weight memory in FP16.",
+      "pts": 4,
+      "a": "$13\\times10^9\\cdot2$ bytes $= 26$ GB."
+     },
+     {
+      "q": "LoRA $r = 16$ on a $4096\\times11008$ matrix: trainable parameters.",
+      "pts": 6,
+      "a": "$r(d+k) = 16(4096 + 11008) = \\mathbf{241{,}664}$ (vs 45M for the full matrix)."
      }
     ]
    },
    {
     "sec": "s10",
-    "title": "Decoding and evaluation",
-    "pts": 20,
-    "q": "Reference: \"the cat sat on the mat\". Candidate: \"the cat lay on the mat\".",
+    "title": "Evaluation",
+    "pts": 14,
+    "q": "Reference: “a dog runs in the park”. Candidate: “the dog runs in a park”.",
     "parts": [
      {
-      "q": "ROUGE-1 recall and BLEU-1 precision.",
-      "pts": 10,
-      "a": "Overlap 5 → $\\frac56$ and $\\frac56$."
+      "q": "Clipped unigram and bigram precision.",
+      "pts": 8,
+      "a": "Unigrams: all 6 candidate words appear in the reference → $\\frac66$. Bigrams: the dog, dog runs, runs in, in a, a park; only dog runs and runs in match → $\\frac25$."
      },
      {
-      "q": "Effect of $T = 0.5$ vs $T = 2$ on logits $[2,1,0]$.",
+      "q": "BLEU-2 (equal lengths) and why it is low.",
       "pts": 6,
-      "a": "Top-token probability $0.87$ vs $0.51$: lower $T$ is sharper."
+      "a": "$\\text{BP} = 1$; $\\sqrt{1\\cdot0.4}\\approx\\mathbf{0.63}$. Swapping a and the breaks bigrams even though the meaning is nearly the same."
+     }
+    ]
+   },
+   {
+    "sec": "s10",
+    "title": "Decoding",
+    "pts": 16,
+    "q": "",
+    "parts": [
+     {
+      "q": "Logits $[\\ln4, 0]$: probabilities at $T = 1$, $T = 2$, $T = 0.5$.",
+      "pts": 8,
+      "a": "$T{=}1$: $[0.8, 0.2]$. $T{=}2$: $\\propto[2, 1]$ → $[\\frac23, \\frac13]$. $T{=}0.5$: $\\propto[16, 1]$ → $[\\frac{16}{17}, \\frac{1}{17}]$."
      },
      {
-      "q": "Top-k vs top-p in one sentence each.",
-      "pts": 4,
-      "a": "Top-$k$ keeps a fixed $k$ tokens; top-$p$ keeps the smallest set with probability mass $\\ge p$."
+      "q": "Probabilities [0.5, 0.2, 0.15, 0.1, 0.05]: top-p 0.8 and top-k 2 renormalized.",
+      "pts": 8,
+      "a": "Top-p: cumulative 0.5, 0.7, 0.85 → keep 3: $[\\frac{10}{17}, \\frac{4}{17}, \\frac{3}{17}]$. Top-k 2: $[\\frac57, \\frac27]$."
      }
     ]
    },
    {
     "sec": "s11",
-    "title": "Alignment, RAG and agents",
-    "pts": 25,
+    "title": "Alignment",
+    "pts": 16,
     "q": "",
     "parts": [
      {
-      "q": "Write the RLHF objective and explain each term.",
-      "pts": 8,
-      "a": "$\\max\\ \\mathbb E[r(x,y)] - \\beta\\,\\text{KL}(\\pi_\\theta\\|\\pi_{\\text{ref}})$: reward from the reward model; KL keeps outputs near the reference to prevent reward hacking."
+      "q": "GRPO: rewards [1, 0, 1, 0] for four sampled answers. Advantages?",
+      "pts": 6,
+      "a": "Mean 0.5, std 0.5 → $\\mathbf{[1, -1, 1, -1]}$."
      },
      {
-      "q": "PPO vs DPO vs GRPO: what does each need?",
-      "pts": 9,
-      "a": "PPO: reward model + critic + reference; DPO: preference pairs + reference, no RL; GRPO: rewards for a group of samples, no critic."
+      "q": "PPO clip with $\\epsilon = 0.2$, ratio $r = 1.5$: objective for $A = 2$ and $A = -2$.",
+      "pts": 6,
+      "a": "$A = 2$: $\\min(3,\\ 1.2\\cdot2) = \\mathbf{2.4}$ (clipped). $A = -2$: $\\min(-3,\\ -2.4) = \\mathbf{-3}$ (not clipped: the pessimistic side is kept)."
      },
      {
-      "q": "RAG or fine-tune: (a) answer from weekly-updated docs with citations; (b) always output valid JSON in a house style.",
+      "q": "DPO vs PPO: what does DPO drop?",
       "pts": 4,
-      "a": "(a) RAG; (b) fine-tune (LoRA)."
-     },
-     {
-      "q": "A 2-step ReAct trace for a comparison question.",
-      "pts": 4,
-      "a": "Thought → Search[A] → Observation → Search[B] → Observation → Finish[answer]."
+      "a": "The reward model and the RL loop; it trains directly on preference pairs with a reference policy."
      }
     ]
    }

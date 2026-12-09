@@ -11,20 +11,21 @@ window.CS = [
   "weight": "Exam: one full problem (~25–30 pts)",
   "concepts": [
    "<b>Sigmoid</b> $\\sigma(z) = \\frac{1}{1+e^{-z}}$, with $\\sigma(0)=0.5$, $\\sigma'(z)=\\sigma(z)(1-\\sigma(z))$ and $\\sigma(-z) = 1-\\sigma(z)$.",
-   "<b>Softmax</b> $\\hat y_k = \\frac{e^{z_k}}{\\sum_j e^{z_j}}$, Jacobian $\\frac{\\partial \\hat y_i}{\\partial z_k} = \\hat y_i(\\delta_{ik} - \\hat y_k)$: diagonal $\\hat y_i(1-\\hat y_i)$, off-diagonal $-\\hat y_i \\hat y_k$.",
-   "<b>Cross-entropy</b> with one-hot $y$: $\\mathcal L = -y^\\top \\log \\hat y = -\\log \\hat y_{\\text{true}}$. <b>BCE</b>: $\\mathcal L = -[y\\log\\hat y + (1-y)\\log(1-\\hat y)]$.",
+   "<b>Softmax</b> $\\hat y_k = \\frac{e^{z_k}}{\\sum_j e^{z_j}}$, Jacobian $\\frac{\\partial \\hat y_i}{\\partial z_k} = \\hat y_i(\\delta_{ik} - \\hat y_k)$, where $\\delta_{ik}$ (Kronecker delta) is 1 if $i = k$ and 0 otherwise: diagonal $\\hat y_i(1-\\hat y_i)$, off-diagonal $-\\hat y_i \\hat y_k$.",
+   "<b>Cross-entropy</b> with one-hot $y$ (1 at the true class, 0 elsewhere): $\\mathcal L = -y^\\top \\log \\hat y = -\\log \\hat y_{\\text{true}}$. <b>BCE</b>: $\\mathcal L = -[y\\log\\hat y + (1-y)\\log(1-\\hat y)]$.",
    "<b>The cancellation</b>: softmax + CE and sigmoid + BCE both give $\\frac{\\partial \\mathcal L}{\\partial z} = \\hat y - y$. With MSE the factor $\\hat y(1-\\hat y)$ does <i>not</i> cancel.",
    "<b>Linear layer</b> $z = Wx + b$: $\\frac{\\partial \\mathcal L}{\\partial W} = \\frac{\\partial \\mathcal L}{\\partial z}x^\\top$, $\\frac{\\partial \\mathcal L}{\\partial b} = \\frac{\\partial \\mathcal L}{\\partial z}$, $\\frac{\\partial \\mathcal L}{\\partial x} = W^\\top\\frac{\\partial \\mathcal L}{\\partial z}$. A gradient always has the parameter's shape.",
-   "<b>2-layer network</b> $H = \\sigma(W_1X + b_1)$, $\\hat y = \\sigma(W_2H + b_2)$: $\\delta_2 = \\hat y - y$, $\\frac{\\partial \\mathcal L}{\\partial W_2} = \\frac1N\\delta_2H^\\top$, $\\delta_1 = (W_2^\\top\\delta_2)\\odot H\\odot(1-H)$, $\\frac{\\partial \\mathcal L}{\\partial W_1} = \\frac1N\\delta_1X^\\top$.",
+   "<b>2-layer network</b> $H = \\sigma(W_1X + b_1)$, $\\hat y = \\sigma(W_2H + b_2)$: $\\delta_2 = \\hat y - y$, $\\frac{\\partial \\mathcal L}{\\partial W_2} = \\frac1N\\delta_2H^\\top$, $\\delta_1 = (W_2^\\top\\delta_2)\\odot H\\odot(1-H)$, $\\frac{\\partial \\mathcal L}{\\partial W_1} = \\frac1N\\delta_1X^\\top$. Here $\\delta$ is a layer's error signal $\\partial\\mathcal L/\\partial z$, $\\odot$ is element-wise multiplication, $^\\top$ is transpose; with one sample drop the $\\frac1N$.",
    "<b>L2 regularization</b> $\\frac\\lambda2\\|w\\|^2$ adds $\\lambda w$ to the weight gradient, never to the bias.",
+   "<b>Chain rule</b>: if $\\mathcal L$ depends on $z$ only through $\\hat y$, then $\\frac{\\partial\\mathcal L}{\\partial z} = \\frac{\\partial\\mathcal L}{\\partial\\hat y}\\cdot\\frac{\\partial\\hat y}{\\partial z}$. Every backprop line is one such product; write the factors before multiplying.",
    "<b>Gradient descent</b> $\\theta \\leftarrow \\theta - \\eta\\nabla_\\theta\\mathcal L$, all parameters at once. Batch GD uses all data, SGD one sample, mini-batch SGD a random batch (the standard)."
   ],
   "formulas": [
    "$$\\sigma'(z) = \\sigma(z)\\big(1-\\sigma(z)\\big)$$",
-   "$$\\text{softmax + CE: }\\ \\frac{\\partial \\mathcal L}{\\partial z} = \\hat y - y,\\qquad \\frac{\\partial \\mathcal L}{\\partial W} = (\\hat y - y)\\,x^\\top \\in \\mathbb R^{K\\times d}$$",
-   "$$\\text{sigmoid + MSE + L2: }\\ \\frac{\\partial \\mathcal L}{\\partial w} = (\\hat y-y)\\,\\hat y(1-\\hat y)\\,x + \\lambda w,\\qquad \\frac{\\partial \\mathcal L}{\\partial b} = (\\hat y-y)\\,\\hat y(1-\\hat y)$$",
-   "$$\\delta_1 = (W_2^\\top\\delta_2)\\odot\\sigma'(z_1),\\qquad \\frac{\\partial \\mathcal L}{\\partial W_1} = \\delta_1 x^\\top$$",
-   "$$\\frac{d}{dx}\\log\\sigma(x) = 1-\\sigma(x),\\qquad \\frac{d}{dx}\\log\\sigma(-x) = -\\sigma(x)$$"
+   "$$\\text{softmax + CE: }\\ \\frac{\\partial \\mathcal L}{\\partial z} = \\hat y - y$$ $$\\frac{\\partial \\mathcal L}{\\partial W} = (\\hat y - y)\\,x^\\top \\in \\mathbb R^{K\\times d}$$",
+   "$$\\text{sigmoid + MSE + L2: }\\ \\frac{\\partial \\mathcal L}{\\partial w} = (\\hat y-y)\\,\\hat y(1-\\hat y)\\,x + \\lambda w$$ $$\\frac{\\partial \\mathcal L}{\\partial b} = (\\hat y-y)\\,\\hat y(1-\\hat y)$$",
+   "$$\\delta_1 = (W_2^\\top\\delta_2)\\odot\\sigma'(z_1)$$ $$\\frac{\\partial \\mathcal L}{\\partial W_1} = \\delta_1 x^\\top\\ \\ (\\text{one sample})$$ $$\\frac1N\\delta_1X^\\top\\ \\ (\\text{batch})$$",
+   "$$\\frac{d}{dx}\\log\\sigma(x) = 1-\\sigma(x)$$ $$\\frac{d}{dx}\\log\\sigma(-x) = -\\sigma(x)$$"
   ],
   "traps": [
    "Forgetting $\\hat y(1-\\hat y)$ with MSE, or keeping it with cross-entropy.",
@@ -39,16 +40,24 @@ window.CS = [
     "a": "$\\mathcal L = -\\log\\hat y_c$ ($c$ = true class). $$\\frac{\\partial\\mathcal L}{\\partial z_k} = -\\frac{1}{\\hat y_c}\\,\\hat y_c(\\delta_{ck}-\\hat y_k) = \\hat y_k - y_k.$$ Alternative: $\\mathcal L = -y^\\top z + \\log\\mathbf 1^\\top e^{z}$ (because $\\mathbf 1^\\top y = 1$), whose gradient is $-y + \\frac{e^z}{\\mathbf 1^\\top e^z} = \\hat y - y$."
    },
    {
-    "q": "$x = [1, 2]^\\top$, $K = 3$, $\\hat y = [0.5, 0.3, 0.2]^\\top$, true class 2. Compute $\\frac{\\partial\\mathcal L}{\\partial z}$ and $\\frac{\\partial\\mathcal L}{\\partial W}$.",
-    "a": "$\\hat y - y = [0.5, -0.7, 0.2]^\\top$. $$\\frac{\\partial\\mathcal L}{\\partial W} = (\\hat y-y)x^\\top = \\begin{bmatrix}0.5 & 1.0\\\\ -0.7 & -1.4\\\\ 0.2 & 0.4\\end{bmatrix}\\ (3\\times 2).$$"
+    "q": "$x = [1, 2]^\\top$, $K = 3$, $\\hat y = [0.5, 0.3, 0.2]^\\top$, true class 2 (classes numbered from 1). Compute $\\frac{\\partial\\mathcal L}{\\partial z}$ and $\\frac{\\partial\\mathcal L}{\\partial W}$.",
+    "a": "$y = [0, 1, 0]^\\top$, so $\\hat y - y = [0.5, -0.7, 0.2]^\\top$. Shapes: $(3\\times1)(1\\times2) = 3\\times2$. $$\\frac{\\partial\\mathcal L}{\\partial W} = (\\hat y-y)x^\\top = \\begin{bmatrix}0.5 & 1.0\\\\ -0.7 & -1.4\\\\ 0.2 & 0.4\\end{bmatrix}\\ (3\\times 2).$$"
    },
    {
     "q": "$\\hat y = \\sigma(wx+b)$, $\\mathcal L = \\frac12(\\hat y-y)^2 + \\frac\\lambda2 w^2$, with $w=0.5$, $b=-2$, $x=4$, $y=1$, $\\lambda=0.1$. Compute $\\frac{\\partial\\mathcal L}{\\partial w}$ and $\\frac{\\partial\\mathcal L}{\\partial b}$.",
-    "a": "$z = 0 \\Rightarrow \\hat y = 0.5$. $\\frac{\\partial\\mathcal L}{\\partial z} = (0.5-1)(0.5)(0.5) = -0.125$. $\\frac{\\partial\\mathcal L}{\\partial w} = -0.125\\cdot 4 + 0.1\\cdot0.5 = \\mathbf{-0.45}$, $\\frac{\\partial\\mathcal L}{\\partial b} = \\mathbf{-0.125}$."
+    "a": "$z = 0.5\\cdot4 - 2 = 0 \\Rightarrow \\hat y = 0.5$. Chain rule: $\\frac{\\partial\\mathcal L}{\\partial z} = \\underbrace{(\\hat y - y)}_{\\partial\\mathcal L/\\partial\\hat y}\\cdot\\underbrace{\\hat y(1-\\hat y)}_{\\partial\\hat y/\\partial z} = (-0.5)(0.25) = -0.125$; $\\frac{\\partial z}{\\partial w} = x$. $\\frac{\\partial\\mathcal L}{\\partial w} = -0.125\\cdot 4 + 0.1\\cdot0.5 = \\mathbf{-0.45}$, $\\frac{\\partial\\mathcal L}{\\partial b} = \\mathbf{-0.125}$."
    },
    {
     "q": "2-layer net: $x=[1,2]^\\top$, $W_1 = 0$, $b_1 = 0$, $W_2 = [2,-2]$, $b_2=0$, $y=1$, BCE. Compute $\\frac{\\partial\\mathcal L}{\\partial W_2}$ and $\\frac{\\partial\\mathcal L}{\\partial W_1}$.",
-    "a": "$H = \\sigma(0) = [0.5, 0.5]^\\top$, $z_2 = 0 \\Rightarrow \\hat y = 0.5$, $\\delta_2 = -0.5$. $\\frac{\\partial\\mathcal L}{\\partial W_2} = \\delta_2H^\\top = [-0.25, -0.25]$. $\\delta_1 = W_2^\\top\\delta_2\\odot H(1-H) = [-0.25, 0.25]^\\top$. $$\\frac{\\partial\\mathcal L}{\\partial W_1} = \\delta_1x^\\top = \\begin{bmatrix}-0.25 & -0.5\\\\ 0.25 & 0.5\\end{bmatrix}.$$"
+    "a": "Shapes: $x$ is $2\\times1$, $W_1$ is $2\\times2$, $W_2$ is $1\\times2$. $H = \\sigma(W_1x) = \\sigma(0) = [0.5, 0.5]^\\top$, $z_2 = 2(0.5) - 2(0.5) = 0 \\Rightarrow \\hat y = 0.5$, $\\delta_2 = \\hat y - y = -0.5$. $\\frac{\\partial\\mathcal L}{\\partial W_2} = \\delta_2H^\\top = [-0.25, -0.25]$ ($1\\times2$). $W_2^\\top\\delta_2 = [2, -2]^\\top(-0.5) = [-1, 1]^\\top$; $H\\odot(1-H) = [0.25, 0.25]^\\top$; so $\\delta_1 = [-0.25, 0.25]^\\top$. $$\\frac{\\partial\\mathcal L}{\\partial W_1} = \\delta_1x^\\top = \\begin{bmatrix}-0.25 & -0.5\\\\ 0.25 & 0.5\\end{bmatrix}.$$"
+   },
+   {
+    "q": "Derive $\\sigma'(z)$ step by step.",
+    "a": "$\\sigma(z) = (1+e^{-z})^{-1}$. Chain rule: $\\sigma'(z) = -(1+e^{-z})^{-2}\\cdot(-e^{-z}) = \\frac{e^{-z}}{(1+e^{-z})^2} = \\frac{1}{1+e^{-z}}\\cdot\\frac{e^{-z}}{1+e^{-z}} = \\sigma(z)\\big(1-\\sigma(z)\\big)$, because $\\frac{e^{-z}}{1+e^{-z}} = 1 - \\frac{1}{1+e^{-z}}$."
+   },
+   {
+    "q": "Derive the softmax Jacobian $\\frac{\\partial\\hat y_i}{\\partial z_k}$ with the quotient rule.",
+    "a": "$\\hat y_i = \\frac{e^{z_i}}{S}$ with $S = \\sum_j e^{z_j}$ and $\\frac{\\partial S}{\\partial z_k} = e^{z_k}$. If $i = k$: $\\frac{e^{z_i}S - e^{z_i}e^{z_i}}{S^2} = \\hat y_i - \\hat y_i^2 = \\hat y_i(1-\\hat y_i)$. If $i \\ne k$: $\\frac{0\\cdot S - e^{z_i}e^{z_k}}{S^2} = -\\hat y_i\\hat y_k$. Together: $\\hat y_i(\\delta_{ik} - \\hat y_k)$; in matrix form $\\text{diag}(\\hat y) - \\hat y\\hat y^\\top$."
    },
    {
     "q": "Derive $\\frac{\\partial\\mathcal L}{\\partial\\hat y}$ for BCE and simplify.",
@@ -56,7 +65,7 @@ window.CS = [
    }
   ],
   "focus": [
-   "Write the 5 formulas from memory. Derive $\\sigma'(z)$ and the softmax Jacobian on paper twice.",
+   "Write every formula in the box from memory. Derive $\\sigma'(z)$ and the softmax Jacobian on paper twice.",
    "Redo worked examples 1–3 with the solutions covered; check shapes after every line.",
    "Practice from scratch: sigmoid + BCE, sigmoid + MSE + L2, softmax + CE with new numbers; then the full 2-layer backprop (example 4) without notes.",
    "Take the quiz; for every miss write which rule (shape, cancellation, $\\lambda$ on bias, sign) you broke."
@@ -153,7 +162,7 @@ window.CS = [
     "e": "Each hidden unit scales its own error."
    },
    {
-    "q": "$\\hat y = [0.7, 0.2, 0.1]$, true class 1. $\\frac{\\partial\\mathcal L}{\\partial z} =$",
+    "q": "$\\hat y = [0.7, 0.2, 0.1]$, true class 1 (classes numbered from 1). $\\frac{\\partial\\mathcal L}{\\partial z} =$",
     "o": [
      "$[-0.3, 0.2, 0.1]$",
      "$[0.7, 0.2, 0.1]$",
@@ -205,18 +214,22 @@ window.CS = [
   "weight": "Exam: Bayes reasoning in several problems",
   "concepts": [
    "<b>Bayes</b> $P(A\\mid B) = \\frac{P(B\\mid A)P(A)}{P(B)}$; <b>total probability</b> $P(B) = \\sum_a P(B\\mid a)P(a)$; <b>joint</b> $P(A,B) = P(A\\mid B)P(B)$; <b>complement</b> $P(\\neg A\\mid B) = 1 - P(A\\mid B)$.",
+   "<b>Log rules</b>: $\\log(ab) = \\log a + \\log b$, $\\log\\frac ab = \\log a - \\log b$, $\\log a^n = n\\log a$; $\\log x < 0$ when $0 < x < 1$. <b>Exp rules</b>: $e^{a}e^{b} = e^{a+b}$, $(e^{a})^{n} = e^{na}$.",
+   "<b>Classification metrics</b> from the confusion matrix (TP, FP, FN, TN): accuracy $= \\frac{TP+TN}{\\text{all}}$, precision $= \\frac{TP}{TP+FP}$, recall $= \\frac{TP}{TP+FN}$, $F_1 = \\frac{2PR}{P+R}$. Accuracy misleads on imbalanced data.",
    "<b>Multi-step Bayes</b> (the instructor's style): get a joint, back out a marginal with Bayes, subtract to get the other joint, divide by the other marginal, take a complement.",
-   "<b>Base rates matter</b>: a 90%-accurate click classifier on 10% clicks is right only 50% of the time when it says \\\"click\\\".",
+   "<b>Base rates matter</b>: a 90%-accurate click classifier on 10% clicks is right only 50% of the time when it says “click”.",
    "<b>Naive Bayes</b> (generative): words are conditionally independent given the class; order ignored; prior = class share of training documents.",
    "<b>Laplace smoothing</b> $P(w\\mid c) = \\frac{\\text{freq}(w,c)+1}{N_c + V}$ with $N_c$ = number of <i>words</i> in class $c$, $V$ = unique words.",
    "<b>Inference in logs</b>: $\\text{score} = \\log\\frac{P(\\text{pos})}{P(\\text{neg})} + \\sum_i \\lambda(w_i)$ with $\\lambda(w) = \\log\\frac{P(w\\mid\\text{pos})}{P(w\\mid\\text{neg})}$; positive if $> 0$.",
-   "<b>Logistic regression</b> (discriminative): $h = \\sigma(\\theta^\\top x)$ with tweet features $x = [1, \\sum\\text{pos freq}, \\sum\\text{neg freq}]$; positive if $\\theta^\\top x \\ge 0$."
+   "<b>Logistic regression</b> (discriminative): $h = \\sigma(\\theta^\\top x)$ with tweet features $x = [1, \\sum\\text{pos freq}, \\sum\\text{neg freq}]$ (sum, over the tweet's words, of how often each word appeared in positive / negative training tweets); positive if $\\theta^\\top x \\ge 0$."
   ],
   "formulas": [
-   "$$P(A\\mid B) = \\frac{P(B\\mid A)\\,P(A)}{P(B)},\\qquad P(B) = \\sum_a P(B\\mid a)P(a)$$",
+   "$$P(A\\mid B) = \\frac{P(B\\mid A)\\,P(A)}{P(B)}$$ $$P(B) = \\sum_a P(B\\mid a)P(a)$$",
    "$$P(w\\mid c) = \\frac{\\text{freq}(w,c)+1}{N_c+V}$$",
    "$$\\text{score} = \\log\\frac{P(\\text{pos})}{P(\\text{neg})} + \\sum_{i}\\log\\frac{P(w_i\\mid\\text{pos})}{P(w_i\\mid\\text{neg})}$$",
-   "$$J(\\theta) = -\\frac1m\\sum_{i}\\Big[y^{(i)}\\log h^{(i)} + (1-y^{(i)})\\log(1-h^{(i)})\\Big],\\qquad \\nabla J = \\frac1m X^\\top(h-y)$$"
+   "$$J(\\theta) = -\\frac1m\\sum_{i}\\Big[y^{(i)}\\log h^{(i)} + (1-y^{(i)})\\log(1-h^{(i)})\\Big]$$",
+   "$$\\nabla J = \\frac1m X^\\top(h-y)$$",
+   "$$P = \\frac{TP}{TP+FP}$$ $$R = \\frac{TP}{TP+FN}$$ $$F_1 = \\frac{2PR}{P+R}$$"
   ],
   "traps": [
    "Confusing $P(A\\mid B)$ with $P(B\\mid A)$: write down which one is the evidence first.",
@@ -227,7 +240,7 @@ window.CS = [
   "examples": [
    {
     "q": "$P(R{=}1) = 0.6$, $P(C{=}1\\mid R{=}1) = 0.75$, $P(R{=}1\\mid C{=}1) = \\frac23$. Find $P(C{=}0\\mid R{=}0)$.",
-    "a": "$P(C{=}1,R{=}1) = 0.45$; $P(C{=}1) = 0.45/\\tfrac23 = 0.675$; $P(C{=}1,R{=}0) = 0.225$; $P(C{=}1\\mid R{=}0) = 0.225/0.4 = \\tfrac{9}{16}$. Answer $\\mathbf{\\tfrac{7}{16} = 0.4375}$."
+    "a": "1) Joint: $P(C{=}1,R{=}1) = P(C{=}1\\mid R{=}1)P(R{=}1) = 0.75\\cdot0.6 = 0.45$. 2) Bayes backwards: $P(C{=}1) = \\frac{P(C{=}1,R{=}1)}{P(R{=}1\\mid C{=}1)} = 0.45/\\tfrac23 = 0.675$. 3) Fill the $2\\times2$ joint table (rows $R$, columns $C$; margins are the sums): $$\\begin{array}{c|cc|c} & C{=}1 & C{=}0 & \\\\ \\hline R{=}1 & 0.45 & 0.15 & 0.6\\\\ R{=}0 & 0.225 & 0.175 & 0.4\\\\ \\hline & 0.675 & 0.325 & 1\\end{array}$$ 4) $P(C{=}0\\mid R{=}0) = \\frac{0.175}{0.4} = \\mathbf{\\tfrac{7}{16} = 0.4375}$."
    },
    {
     "q": "10% of events are clicks; a classifier is 90% accurate on both classes and predicts click. $P(\\text{click}\\mid\\text{pred})$?",
@@ -238,11 +251,15 @@ window.CS = [
     "a": "$0.25\\times0.4/0.13 \\approx \\mathbf{0.77}$."
    },
    {
-    "q": "Positive class has 13 words, \\\"am\\\" appears 3 times, $V = 8$. Laplace $P(\\text{am}\\mid\\text{pos})$?",
+    "q": "Positive class has 13 words, “am” appears 3 times, $V = 8$. Laplace $P(\\text{am}\\mid\\text{pos})$?",
     "a": "$\\frac{3+1}{13+8} = \\mathbf{\\tfrac{4}{21}} \\approx 0.19$ (MLE: $\\tfrac{3}{13}$)."
    },
    {
-    "q": "Log prior 0, $\\lambda(\\text{happy}) = 1.2$, $\\lambda(\\text{sad}) = -1.5$, $\\lambda(\\text{today}) = 0.1$. Classify \\\"happy today sad\\\".",
+    "q": "A classifier labels 100 tweets: TP = 30, FP = 10, FN = 20, TN = 40. Accuracy, precision, recall, F1?",
+    "a": "Accuracy $= \\frac{70}{100} = 0.7$; precision $= \\frac{30}{40} = 0.75$; recall $= \\frac{30}{50} = 0.6$; $F_1 = \\frac{2(0.75)(0.6)}{1.35} = \\mathbf{\\tfrac{2}{3}}$."
+   },
+   {
+    "q": "Log prior 0, $\\lambda(\\text{happy}) = 1.2$, $\\lambda(\\text{sad}) = -1.5$, $\\lambda(\\text{today}) = 0.1$. Classify “happy today sad”.",
     "a": "$0 + 1.2 + 0.1 - 1.5 = -0.2 < 0 \\Rightarrow$ <b>negative</b>."
    }
   ],
@@ -388,9 +405,9 @@ window.CS = [
    "<b>Tokens</b> can be words, subwords, characters or punctuation. Subwords handle rare/OOV words and shrink the vocabulary (unbreakable → un + break + able).",
    "<b>BPE</b> (GPT): start from characters (plus &lt;/w&gt; at the end of each word), repeatedly merge the <i>most frequent adjacent pair</i>, stop at the target vocab size or merge count. Pair counts are weighted by word frequency. HW3 broke ties lexicographically.",
    "<b>Word-level BPE</b>: same algorithm over word tokens (the_new_york → merge new + york → new_york).",
-   "<b>WordPiece</b> (BERT): merge the pair that most increases training likelihood. <b>SentencePiece / Unigram</b> (T5, Llama): language-independent, no whitespace pre-tokenizer.",
+   "<b>WordPiece</b> (BERT): merge the pair that most increases training likelihood. <b>SentencePiece</b>: language-independent, no whitespace pre-tokenizer; T5 uses its Unigram mode, Llama 1/2 its BPE mode (Llama 3 uses tiktoken BPE).",
    "<b>Stemming</b> chops suffixes by rule (fast, may give non-words: motivation → motiv). <b>Lemmatization</b> uses a dictionary + POS (slower, real words).",
-   "<b>Stop words</b> are dropped for bag-of-words, but not always (\"not\" matters for sentiment).",
+   "<b>Stop words</b> are dropped for bag-of-words, but not always (“not” matters for sentiment).",
    "<b>TF-IDF</b>: $\\text{tf}(t,d) = \\frac{\\text{count}(t,d)}{|d|}$, $\\text{idf}(t) = \\log\\frac{N}{\\text{df}(t)}$; important = frequent locally, rare globally. Basis of sparse retrieval (BM25) in hybrid RAG.",
    "<b>Trie</b> for autocomplete: store the top-$k$ words at each node, lookup $O(|\\text{prefix}|)$."
   ],
@@ -411,20 +428,20 @@ window.CS = [
     "a": "Vocab {the, new, york, times, city, post}. Pair counts: (new, york) 3, (the, new) 2, others 1 → merge <b>new_york</b>. the_new_york_post → [the] [new_york] [post]."
    },
    {
-    "q": "Character BPE (with &lt;/w&gt;) on \"low low low lower lower newest newest newest widest\": first 4 merges.",
-    "a": "(l, o) 5 → lo; (lo, w) 5 → low; (e, s) 4 and (s, t) 4 tie → (e, s) first lexicographically; then (es, t) 4 → est. Merges: <b>l+o, lo+w, e+s, es+t</b>."
+    "q": "Character BPE (with &lt;/w&gt;) on “low low low lower lower newest newest newest widest”: first 4 merges.",
+    "a": "Round 1: (l, o) 5, (o, w) 5, (w, e) 5 tie (low ×3 + lower ×2; lower ×2 + newest ×3) → lexicographically smallest <b>(l, o)</b>. Round 2: (lo, w) 5 and (w, e) 5 tie → <b>(lo, w)</b>. Round 3: (e, s), (s, t), (t, &lt;/w&gt;) all 4 → <b>(e, s)</b>. Round 4: (es, t) 4 and (t, &lt;/w&gt;) 4 → <b>(es, t)</b>. Merges: l+o, lo+w, e+s, es+t."
    },
    {
-    "q": "Corpus \"hug hug pug pun bun hugs\": first 3 merges (ties lexicographic).",
-    "a": "(u, g) 4 → ug; (h, ug) 3 → hug; then (hug, &lt;/w&gt;), (u, n), (p, ug) all 2 → smallest is (hug, &lt;/w&gt;). Merges: <b>u+g, h+ug, hug+&lt;/w&gt;</b>."
+    "q": "Corpus “hug hug pug pun bun hugs”: first 3 merges (ties lexicographic).",
+    "a": "Round 1: (u, g) 4 (hug ×2, pug, hugs) → <b>ug</b>. Round 2: (h, ug) 3 and (ug, &lt;/w&gt;) 3 tie → <b>(h, ug)</b>. Round 3: (hug, &lt;/w&gt;) 2, (n, &lt;/w&gt;) 2 and (u, n) 2 tie, while (p, ug) is only 1 → <b>(hug, &lt;/w&gt;)</b>. Merges: u+g, h+ug, hug+&lt;/w&gt;."
    },
    {
-    "q": "\\\"neural\\\" appears 3 times in a 100-word document; 10 of 1000 documents contain it. TF-IDF with $\\log_{10}$?",
+    "q": "“neural” appears 3 times in a 100-word document; 10 of 1000 documents contain it. TF-IDF with $\\log_{10}$?",
     "a": "$\\text{tf} = 0.03$, $\\text{idf} = \\log_{10}\\frac{1000}{10} = 2$, so $\\text{tfidf} = \\mathbf{0.06}$."
    },
    {
-    "q": "Stemming vs lemmatization for \"studies\".",
-    "a": "Porter stemmer → \"studi\" (not a word); lemmatizer → \"study\"."
+    "q": "Stemming vs lemmatization for “studies”.",
+    "a": "Porter stemmer → “studi” (not a word); lemmatizer → “study”."
    }
   ],
   "focus": [
@@ -465,7 +482,7 @@ window.CS = [
     "e": "Unknown words decompose into known pieces."
    },
    {
-    "q": "Stemming \"motivation\" gives",
+    "q": "Stemming “motivation” gives",
     "o": [
      "motiv",
      "motivate",
@@ -515,7 +532,7 @@ window.CS = [
     "e": "One node per character."
    },
    {
-    "q": "Why might you keep \"not\" despite it being a stop word?",
+    "q": "Why might you keep “not” despite it being a stop word?",
     "o": [
      "It flips sentiment",
      "It is rare",
@@ -563,11 +580,12 @@ window.CS = [
    "<b>Traceback</b> from $D(m,n)$: follow whichever neighbor produced the minimum to recover the alignment and operations.",
    "<b>Autocorrect</b>: find the misspelled word → generate strings $n$ edits away → keep real words → pick the most probable, or minimize $\\text{ED}(x,w) - \\log_{10}P(w)$.",
    "<b>Candidates</b> for a length-$n$ word and 26 letters: $n$ deletes, $n-1$ swaps, $25n$ replaces, $26(n+1)$ inserts.",
+   "<b>Other string distances</b>: Damerau–Levenshtein adds an adjacent swap as one operation (ca → ac costs 1); LCS measures the longest common subsequence; Hamming counts differing positions and needs equal-length strings.",
    "DP costs $O(mn)$; brute-force enumeration grows exponentially."
   ],
   "formulas": [
-   "$$D(i,j) = \\min\\begin{cases} D(i-1,j) + 1 & \\text{delete}\\\\ D(i,j-1) + 1 & \\text{insert}\\\\ D(i-1,j-1) + \\begin{cases}0 & s_i = t_j\\\\ 2 & s_i\\ne t_j\\end{cases} & \\text{substitute / match}\\end{cases}$$",
-   "$$D(i,0) = i,\\qquad D(0,j) = j,\\qquad \\text{answer } D(m,n)$$",
+   "$$D(i,j) = \\min\\begin{cases} D(i-1,j) + 1 & \\text{del}\\\\ D(i,j-1) + 1 & \\text{ins}\\\\ D(i-1,j-1) + c_{ij} & \\text{sub}\\end{cases}$$ $$c_{ij} = \\begin{cases}0 & s_i = t_j\\\\ 2 & s_i\\ne t_j\\end{cases}$$",
+   "$$D(i,0) = i$$ $$D(0,j) = j$$ $$\\text{answer } D(m,n)$$",
    "$$w^* = \\arg\\min_w\\ \\Big[\\text{EditDistance}(x, w) - \\log_{10}P(w)\\Big]$$",
    "Known values (sub = 2): play→stay $4$ · kitten→sitting $5$ · intention→execution $8$"
   ],
@@ -579,8 +597,8 @@ window.CS = [
   ],
   "examples": [
    {
-    "q": "Fill the table for play → stay (ins 1, del 1, sub 2).",
-    "a": "Last row: $4\\ 5\\ 6\\ 5\\ 4$. $D(4,4) = \\mathbf 4$: two substitutions (p→s, l→t), then a and y match."
+    "q": "Fill the table for play → stay (ins 1, del 1, sub 2). Source play runs down the rows, target stay across the columns.",
+    "a": "$$\\begin{array}{c|ccccc} & \\# & s & t & a & y\\\\ \\hline \\# & 0 & 1 & 2 & 3 & 4\\\\ p & 1 & 2 & 3 & 4 & 5\\\\ l & 2 & 3 & 4 & 5 & 6\\\\ a & 3 & 4 & 5 & 4 & 5\\\\ y & 4 & 5 & 6 & 5 & \\mathbf 4\\end{array}$$ Example cell: $D(1,1)$ for p→s $= \\min(1+1,\\ 1+1,\\ 0+2) = 2$. $D(3,3)$ (a = a) $= D(2,2) + 0 = 4$. Traceback from $D(4,4) = 4$: y = y (diagonal, +0) → a = a (+0) → l→t (+2) → p→s (+2). Answer $\\mathbf 4$."
    },
    {
     "q": "intention → execution: $D(9,9)$?",
@@ -591,8 +609,8 @@ window.CS = [
     "a": "$\\mathbf{4}$ (with sub 1 it would be 3). Because a substitution costs the same as delete + insert, several alignments tie."
    },
    {
-    "q": "Autocorrect \\\"graffe\\\": giraffe $P = 0.001$, gaffe $P = 0.01$, graft $P = 0.1$; score $= \\text{ED} - \\log_{10}P$, sub 2.",
-    "a": "giraffe: ED 1 (insert i) $+\\,3 = 4$; gaffe: ED 1 (delete r) $+\\,2 = 3$; graft: ED 3 $+\\,1 = 4$. Choose <b>gaffe</b>."
+    "q": "Autocorrect “graffe”: giraffe $P = 0.001$, gaffe $P = 0.01$, graft $P = 0.1$; score $= \\text{ED} - \\log_{10}P$, sub 2.",
+    "a": "giraffe: ED 1 (insert i) $+\\,3 = 4$; gaffe: ED 1 (delete r) $+\\,2 = 3$; graft: ED 3 $+\\,1 = 4$ (graft: f→t costs 2, delete e costs 1). Choose <b>gaffe</b>."
    },
    {
     "q": "How many strings are one edit from a 4-letter word (before removing duplicates)?",
@@ -644,7 +662,7 @@ window.CS = [
      "$9$",
      "$10$"
     ],
-    "e": "Jurafsky & Martin's example."
+    "e": "Delete i, two substitutions, one insertion, one more substitution: 1+2+2+1+2."
    },
    {
     "q": "kitten → sitting with sub 2:",
@@ -735,22 +753,23 @@ window.CS = [
   "n": "5",
   "ch": "Week 5, HW4, Labs 5.1–5.3, Quiz 3",
   "title": "N-gram Language Models",
-  "tag": "chain rule · Markov assumption · MLE · <s> </s> · OOV & <UNK> · add-k · backoff · interpolation · perplexity",
+  "tag": "chain rule · Markov assumption · MLE · &lt;s&gt; &lt;/s&gt; · OOV &amp; &lt;UNK&gt; · add-k · backoff · interpolation · perplexity",
   "weight": "Exam: one full problem (~20–30 pts)",
   "concepts": [
    "<b>Chain rule</b> $P(w_1\\ldots w_n) = \\prod_k P(w_k\\mid w_1\\ldots w_{k-1})$; the <b>Markov assumption</b> keeps only the last $N-1$ words.",
    "<b>MLE</b>: $P(w_i\\mid w_{i-1}) = \\frac{C(w_{i-1}w_i)}{C(w_{i-1})}$; trigram $P(w\\mid u,v) = \\frac{C(u\\,v\\,w)}{C(u\\,v)}$.",
    "<b>Sentence tokens</b>: add $N-1$ start tokens &lt;s&gt; and one end token &lt;/s&gt;.",
    "<b>OOV</b>: closed vocabulary (min frequency, e.g. ≥ 2, or top-M); everything else → &lt;UNK&gt;. Too many &lt;UNK&gt; makes perplexity look artificially low.",
-   "<b>Add-k</b>: $\\frac{C+k}{C(\\text{ctx})+kV}$. Downside: unseen n-grams can get as much mass as seen ones (lab: 0.2 vs 0.2).",
+   "<b>Add-k</b>: $\\frac{C+k}{C(\\text{ctx})+kV}$. Downside: unseen n-grams can get as much mass as seen ones (Lab 5.2: with $k = 1$, $V = 5$, a trigram seen 2 times after a context seen 10 times gets $\\frac{3}{15} = 0.2$, and a trigram after a never-seen context also gets $\\frac15 = 0.2$).",
    "<b>Backoff</b>: use the trigram if seen, else the bigram, else the unigram; stupid backoff multiplies by $0.4$ per step.",
    "<b>Interpolation</b>: $\\lambda_1P_{\\text{tri}} + \\lambda_2P_{\\text{bi}} + \\lambda_3P_{\\text{uni}}$ with $\\sum\\lambda = 1$, tuned on validation.",
+   "<b>Vocabulary size $V$ convention</b>: HW4 used $V$ = word types + &lt;e&gt; + &lt;unk&gt;. Count the end token (it can be predicted), never &lt;s&gt; (it is never predicted). On the exam, state the convention you use.",
    "<b>Perplexity</b> $\\text{PP} = P(w_1\\ldots w_n)^{-1/n}$; lower is better; uniform over $k$ words gives $\\text{PP} = k$. Compare only models with the same vocabulary."
   ],
   "formulas": [
    "$$P(w_i\\mid w_{i-1}) = \\frac{C(w_{i-1}\\,w_i)}{C(w_{i-1})}$$",
    "$$P_{\\text{add-}k}(w\\mid \\text{ctx}) = \\frac{C(\\text{ctx}, w) + k}{C(\\text{ctx}) + kV}$$",
-   "$$\\hat P = \\lambda_1 P_3 + \\lambda_2 P_2 + \\lambda_3 P_1,\\qquad \\text{stupid backoff: } 0.4\\times\\text{lower order}$$",
+   "$$\\hat P = \\lambda_1 P_3 + \\lambda_2 P_2 + \\lambda_3 P_1$$ $$\\text{stupid backoff: } 0.4\\times\\text{lower order}$$",
    "$$\\text{PP}(W) = P(W)^{-1/n} = \\exp\\Big(-\\frac1n\\sum_{i=1}^n\\log P(w_i\\mid\\text{history})\\Big)$$",
    "Data splits: small corpus 80/10/10; large corpus 98/1/1"
   ],
@@ -766,12 +785,16 @@ window.CS = [
     "a": "$\\frac{10}{50} = \\mathbf{0.2}$; $\\frac{5}{20} = \\mathbf{0.25}$; $\\frac{10+1}{50+1000} = \\mathbf{\\tfrac{11}{1050}}\\approx 0.0105$. The trigram conditions on two words of context."
    },
    {
-    "q": "Corpus \\\"I am happy I am learning\\\"; bigram add-$\\alpha$ with $\\alpha = 3$, $V = 4$. $P(\\text{can}\\mid\\text{I})$?",
+    "q": "Corpus “I am happy I am learning”; bigram add-$\\alpha$ with $\\alpha = 3$, $V = 4$. $P(\\text{can}\\mid\\text{I})$?",
     "a": "$\\frac{0+3}{2+3\\cdot4} = \\mathbf{\\tfrac{3}{14}}$."
    },
    {
     "q": "Stupid backoff: trigram and bigram unseen, $P(\\text{happy}) = 0.4$. Estimate.",
-    "a": "$0.4\\times0.4\\times0.4 = \\mathbf{0.064}$."
+    "a": "Each backoff step multiplies by $\\lambda = 0.4$: trigram → bigram ($\\times0.4$) → unigram ($\\times0.4$), then $P(\\text{happy}) = 0.4$: $0.4\\cdot0.4\\cdot0.4 = \\mathbf{0.064}$."
+   },
+   {
+    "q": "Training: “&lt;s&gt; the cat sat &lt;/s&gt;”, “&lt;s&gt; the dog sat &lt;/s&gt;”, “&lt;s&gt; the cat ran &lt;/s&gt;”. Bigram MLE perplexity of “the cat sat”.",
+    "a": "Predicted tokens: the, cat, sat, &lt;/s&gt;, so $n = 4$. $P(\\text{the}\\mid\\langle s\\rangle) = \\frac33$, $P(\\text{cat}\\mid\\text{the}) = \\frac23$, $P(\\text{sat}\\mid\\text{cat}) = \\frac12$, $P(\\langle /s\\rangle\\mid\\text{sat}) = \\frac22$. Product $= \\frac13$, so $\\text{PP} = \\left(\\tfrac13\\right)^{-1/4} = 3^{1/4} \\approx \\mathbf{1.32}$."
    },
    {
     "q": "Interpolation $\\lambda = (0.8, 0.15, 0.05)$, $P_{\\text{tri}} = 0.15$, $P_{\\text{bi}} = 0.3$, $P_{\\text{uni}} = 0.4$.",
@@ -779,13 +802,13 @@ window.CS = [
    },
    {
     "q": "A bigram model gives the 4 predicted tokens probabilities 0.5, 0.25, 0.5, 0.25. Perplexity?",
-    "a": "$P = \\frac{1}{64}$, $\\text{PP} = 64^{1/4} = 2\\sqrt2 \\approx \\mathbf{2.83}$."
+    "a": "$P = \\frac12\\cdot\\frac14\\cdot\\frac12\\cdot\\frac14 = \\frac{1}{64} = 2^{-6}$, so $\\text{PP} = (2^{-6})^{-1/4} = 2^{6/4} = 2\\sqrt2 \\approx \\mathbf{2.83}$."
    }
   ],
   "focus": [
    "Write the chain rule, bigram MLE, add-k, interpolation and perplexity from memory.",
-   "Redo the 5 examples covered; build the count table for \"i like a cat / this dog is like a cat\".",
-   "Compute $P(\\text{cat}\\mid\\text{a})$ with add-1 for that corpus ($\\frac{3}{11}$ when $|V| = 9$) and the perplexity of one sentence.",
+   "Redo the 5 examples covered; build the count table for “i like a cat / this dog is like a cat”.",
+   "Compute $P(\\text{cat}\\mid\\text{a})$ with add-1 for that corpus: 7 word types + &lt;e&gt; + &lt;unk&gt; gives $|V| = 9$ and $\\frac{2+1}{2+9} = \\frac{3}{11}$; then the perplexity of one sentence.",
    "Quiz + error log."
   ],
   "quiz": [
@@ -880,7 +903,7 @@ window.CS = [
     "e": "Context is only $N-1$ words."
    },
    {
-    "q": "Corpus \\\"I am happy I am learning\\\", $\\alpha = 3$, $V = 4$: $P(\\text{can}\\mid\\text{I}) =$",
+    "q": "Corpus “I am happy I am learning”, $\\alpha = 3$, $V = 4$: $P(\\text{can}\\mid\\text{I}) =$",
     "o": [
      "$\\frac{3}{14}$",
      "$0$",
@@ -921,21 +944,24 @@ window.CS = [
   "tag": "distributional hypothesis · dense vs one-hot · cosine · PMI · SVD · CBOW · skip-gram · negative sampling · GloVe · FastText · evaluation",
   "weight": "Exam: one full problem (~20–30 pts)",
   "concepts": [
-   "<b>Distributional hypothesis</b> (Firth 1957): \"You shall know a word by the company it keeps.\"",
+   "<b>Notation (as in the instructor's quiz)</b>: $v_w$ = vector of the center word $w$; $v_c$ = vector of a true context word; $v_{n_k}$ = vectors of the $k$ negative (random) words; $U(w)$ = unigram frequency; $\\sigma$ = sigmoid. Some books swap the roles of $c$ and $w$, so read the definitions first.",
+   "<b>Distributional hypothesis</b> (Firth 1957): “You shall know a word by the company it keeps.”",
    "<b>One-hot</b>: $|V|$-dimensional, orthogonal, no similarity. <b>Dense</b> 50–300 dimensions encode meaning; analogies like $\\vec{\\text{king}} - \\vec{\\text{man}} + \\vec{\\text{woman}} \\approx \\vec{\\text{queen}}$.",
    "<b>Cosine</b> $= \\frac{x\\cdot y}{\\|x\\|\\|y\\|}$; the dot product is an unnormalized cosine.",
    "<b>PMI</b> $= \\log\\frac{P(x,y)}{P(x)P(y)}$: 0 if independent, $>0$ correlated, $<0$ anti-correlated.",
    "<b>SVD embeddings</b>: co-occurrence matrix $A = USV^\\top$, keep $d$ components (HW5 skipped the first 3), project words.",
-   "<b>CBOW</b>: average one-hot context → ReLU hidden → softmax over V, predicts the center word. <b>Skip-gram</b>: center predicts each context word.",
+   "<b>CBOW</b>: average one-hot context → hidden layer (ReLU in the course lab; linear in the original word2vec) → softmax over V, predicts the center word. <b>Skip-gram</b>: center predicts each context word.",
    "<b>SGNS</b> $J = \\log\\sigma(v_c^\\top v_w) + \\sum_k\\log\\sigma(-v_{n_k}^\\top v_w)$, maximized; negatives $\\propto U(w)^{3/4}$. With $y\\in\\{0,1\\}$ it is exactly negative binary cross-entropy.",
    "<b>GloVe</b> (global co-occurrence), <b>FastText</b> (char n-grams → OOV vectors), <b>doc2vec</b>. Intrinsic eval (similarity, analogy) vs extrinsic (NER, POS)."
   ],
   "formulas": [
    "$$\\text{PMI}(x,y) = \\log\\frac{P(x,y)}{P(x)\\,P(y)}$$",
-   "$$J = \\log\\sigma(v_c^\\top v_w) + \\sum_{k}\\log\\sigma(-v_{n_k}^\\top v_w)\\quad(\\text{maximize})$$",
-   "$$\\frac{\\partial J}{\\partial v_c} = \\big(1-\\sigma(v_c^\\top v_w)\\big)v_w,\\qquad \\frac{\\partial J}{\\partial v_{n}} = -\\sigma(v_n^\\top v_w)\\,v_w$$",
+   "$$J = \\log\\sigma(v_c^\\top v_w) + \\sum_{k}\\log\\sigma(-v_{n_k}^\\top v_w)$$ $$(\\text{maximize})$$",
+   "$$\\frac{\\partial J}{\\partial v_c} = \\big(1-\\sigma(v_c^\\top v_w)\\big)v_w$$ $$\\frac{\\partial J}{\\partial v_{n}} = -\\sigma(v_n^\\top v_w)\\,v_w$$",
    "$$\\frac{\\partial J}{\\partial v_w} = \\big(1-\\sigma(v_c^\\top v_w)\\big)v_c - \\sum_k\\sigma(v_{n_k}^\\top v_w)\\,v_{n_k}$$",
-   "$$J = y\\log\\sigma(x) + (1-y)\\log\\big(1-\\sigma(x)\\big),\\qquad x = v_i^\\top v_w$$"
+   "$$J = y\\log\\sigma(x) + (1-y)\\log\\big(1-\\sigma(x)\\big)$$ $$x = v_i^\\top v_w$$",
+   "$$J_N = \\frac1N\\sum_{i=1}^{N}\\Big[y_i\\log\\sigma(x_i) + (1-y_i)\\log\\sigma(-x_i)\\Big]$$",
+   "$$\\cos(x,y) = \\frac{x\\cdot y}{\\|x\\|\\,\\|y\\|}$$"
   ],
   "traps": [
    "word2vec's $J$ is maximized (gradient ascent); $-J$ is the loss to minimize.",
@@ -961,7 +987,15 @@ window.CS = [
     "a": "Both dot products are 0, so $\\sigma = 0.5$. $\\frac{\\partial J}{\\partial v_c} = 0.5\\,[1,0] = [0.5, 0]$; $\\frac{\\partial J}{\\partial v_n} = -0.5\\,[1,0] = [-0.5, 0]$."
    },
    {
-    "q": "CBOW input for context (I, am, because, I) around \"happy\", V = [am, because, happy, I, learning].",
+    "q": "Derive $\\frac{\\partial J}{\\partial v_c}$, $\\frac{\\partial J}{\\partial v_n}$ and $\\frac{\\partial J}{\\partial v_w}$ for $J = \\log\\sigma(v_c^\\top v_w) + \\log\\sigma(-v_n^\\top v_w)$.",
+    "a": "Use $\\frac{d}{dx}\\log\\sigma(x) = \\frac{\\sigma(x)(1-\\sigma(x))}{\\sigma(x)} = 1-\\sigma(x)$ and the chain rule with $\\frac{\\partial (v_c^\\top v_w)}{\\partial v_c} = v_w$. First term: $\\frac{\\partial}{\\partial v_c} = (1-\\sigma(v_c^\\top v_w))\\,v_w$. Second term, with $x = -v_n^\\top v_w$: $\\frac{\\partial}{\\partial v_n} = (1-\\sigma(-v_n^\\top v_w))\\cdot(-v_w) = -\\sigma(v_n^\\top v_w)\\,v_w$. For $v_w$ both terms contribute: $(1-\\sigma(v_c^\\top v_w))\\,v_c - \\sigma(v_n^\\top v_w)\\,v_n$."
+   },
+   {
+    "q": "Cosine similarity of $[1, 2]$ and $[2, 1]$; of $[1, 0]$ and $[0, 1]$.",
+    "a": "$\\frac{2+2}{\\sqrt5\\sqrt5} = \\mathbf{0.8}$; $\\frac{0}{1} = \\mathbf 0$ (orthogonal, like one-hot vectors)."
+   },
+   {
+    "q": "CBOW input for context (I, am, because, I) around “happy”, V = [am, because, happy, I, learning].",
     "a": "Average one-hot: $[0.25, 0.25, 0, 0.5, 0]$."
    }
   ],
@@ -1063,7 +1097,7 @@ window.CS = [
     "e": "Downstream task."
    },
    {
-    "q": "\"You shall know a word by the company it keeps\" is",
+    "q": "“You shall know a word by the company it keeps” is",
     "o": [
      "the distributional hypothesis (Firth)",
      "Zipf's law",
@@ -1110,11 +1144,12 @@ window.CS = [
    "<b>Estimation</b>: $A_{ij} = \\frac{C(s_i,s_j)+\\epsilon}{C(s_i)+N\\epsilon}$, $B_{ij} = \\frac{C(s_i,w_j)+\\epsilon}{C(s_i)+V\\epsilon}$, normalized by rows.",
    "<b>Viterbi</b>: $c_{i,1} = \\pi_i b_i(w_1)$, $c_{i,j} = \\max_k c_{k,j-1}\\,a_{k,i}\\,b_i(w_j)$; $D$ stores the argmax; backtrack from the best last cell; use logs in practice.",
    "<b>Complexity</b> $O(K^2n)$ vs brute force $K^n$.",
+   "<b>Forward algorithm</b>: same table as Viterbi but <i>sum</i> instead of max, $\\alpha_{i,j} = \\sum_k \\alpha_{k,j-1}a_{k,i}b_i(w_j)$; $\\sum_i\\alpha_{i,n}$ = probability of the whole sentence under the HMM.",
    "<b>Beam search</b> keeps the $\\beta$ best partial sequences; $\\beta = 1$ is greedy."
   ],
   "formulas": [
-   "$$\\pi_{t+1}^\\top = \\pi_t^\\top P,\\qquad \\pi P = \\pi$$",
-   "$$c_{i,1} = \\pi_i\\, b_i(w_1),\\qquad c_{i,j} = \\max_k\\ c_{k,j-1}\\, a_{k,i}\\, b_i(w_j),\\qquad d_{i,j} = \\arg\\max_k(\\cdot)$$",
+   "$$\\pi_{t+1}^\\top = \\pi_t^\\top P$$ $$\\pi P = \\pi$$",
+   "$$c_{i,1} = \\pi_i\\, b_i(w_1)$$ $$c_{i,j} = \\max_k\\ c_{k,j-1}\\, a_{k,i}\\, b_i(w_j)$$ $$d_{i,j} = \\arg\\max_k(\\cdot)$$",
    "Viterbi $O(K^2n)$; beam search $O(\\beta Kn)$"
   ],
   "traps": [
@@ -1132,11 +1167,11 @@ window.CS = [
     "a": "$\\pi_1 = 0.9\\pi_1 + 0.5\\pi_2 \\Rightarrow 0.1\\pi_1 = 0.5\\pi_2 \\Rightarrow \\pi = \\mathbf{(\\tfrac56, \\tfrac16)}$."
    },
    {
-    "q": "HMM: $\\pi(N) = 0.6$, $\\pi(V) = 0.4$; $A$: N→N 0.3, N→V 0.7, V→N 0.8, V→V 0.2; $B(\\text{fish})$: N 0.6, V 0.4; $B(\\text{swim})$: N 0.2, V 0.8. Best tags for \\\"fish swim\\\".",
+    "q": "HMM: $\\pi(N) = 0.6$, $\\pi(V) = 0.4$; $A$: N→N 0.3, N→V 0.7, V→N 0.8, V→V 0.2; $B(\\text{fish})$: N 0.6, V 0.4; $B(\\text{swim})$: N 0.2, V 0.8. Best tags for “fish swim”.",
     "a": "$c_1$: N 0.36, V 0.16. $c_2(N) = \\max(0.36\\cdot0.3,\\ 0.16\\cdot0.8)\\cdot0.2 = 0.0256$ (from V); $c_2(V) = \\max(0.36\\cdot0.7,\\ 0.16\\cdot0.2)\\cdot0.8 = 0.2016$ (from N). Best: <b>N V</b>, probability $0.2016$."
    },
    {
-    "q": "Beam width 2: why can \"the second war was\" (0.0035) beat the greedy \"the last global war\" (0.0029)?",
+    "q": "Beam width 2: why can “the second war was” (0.0035) beat the greedy “the last global war” (0.0029)?",
     "a": "The cumulative product decides, not a single step; beam keeps the runner-up alive."
    }
   ],
@@ -1261,19 +1296,24 @@ window.CS = [
    "<b>RNN</b>: $h_t = f(W_h h_{t-1} + W_x x_t + b)$; weights shared over time; remembers further than a trigram.",
    "<b>BPTT</b>: $\\frac{\\partial\\mathcal L}{\\partial W_h}$ sums, over time steps, products $\\prod \\frac{\\partial h_i}{\\partial h_{i-1}}$.",
    "<b>Linear RNN</b> $h_K = Wh_{K-1} = W^Kh_0$, so $\\frac{\\partial h_K}{\\partial h_0} = W^K$ and $\\|W^K\\| \\le \\|W\\|^K = \\lambda^K$.",
-   "<b>$\\lambda<1$</b> vanishes; <b>$\\lambda = 1$</b> stays bounded; <b>$\\lambda>1$</b> can explode.",
+   "<b>Spectral norm</b> $\\|W\\|_2$ = largest singular value = the most $W$ can stretch a vector. <b>Submultiplicativity</b>: $\\|AB\\| \\le \\|A\\|\\|B\\|$, hence $\\|W^K\\| \\le \\|W\\|^K$.",
+   "<b>$\\lambda<1$</b> vanishes; <b>$\\lambda = 1$</b> stays bounded; <b>$\\lambda>1$</b> can explode. With tanh, $\\frac{\\partial h_t}{\\partial h_{t-1}} = \\text{diag}(1-h_t^2)\\,W$ and $|1-h^2|\\le1$, so the same bound holds (it only gets smaller).",
    "<b>Fixes</b>: gradient clipping and truncated BPTT (exploding); LSTM/GRU gating and residuals (vanishing).",
-   "<b>LSTM</b>: input, forget, output gates + cell state; $4(h^2 + hx + h)$ parameters. <b>GRU</b>: update + reset gates, no cell state, $3(h^2+hx+h)$.",
+   "<b>LSTM</b>: input, forget, output gates + cell state; $4(h^2 + hx + h)$ parameters. <b>GRU</b>: update + reset gates, no cell state, $3(h^2+hx+h)$ (Keras' default reset_after=True adds a second bias: $3(h^2+hx+2h)$).",
    "<b>Seq2seq</b> compresses the input into one vector → bottleneck (fine below ~20 tokens) → attention.",
    "<b>HW6 NER</b>: Embedding(mask_zero) → LSTM(return_sequences=True) → Dense(log_softmax); labels padded with −1 and masked in loss and accuracy."
   ],
   "formulas": [
    "$$\\left\\|\\frac{\\partial h_K}{\\partial h_0}\\right\\| = \\|W^K\\| \\le \\|W\\|^K = \\lambda^K$$",
-   "$$\\text{LSTM: } 4(h^2 + h\\,x + h),\\qquad \\text{GRU: } 3(h^2 + h\\,x + h)$$",
+   "$$\\text{LSTM: } 4(h^2 + h\\,x + h)$$ $$\\text{GRU: } 3(h^2 + h\\,x + h)$$",
+   "$$f_t = \\sigma(W_f[h_{t-1}, x_t] + b_f)$$ $$i_t = \\sigma(W_i[h_{t-1}, x_t] + b_i)$$ $$o_t = \\sigma(W_o[h_{t-1}, x_t] + b_o)$$",
+   "$$\\tilde c_t = \\tanh(W_c[h_{t-1}, x_t] + b_c)$$ $$c_t = f_t\\odot c_{t-1} + i_t\\odot\\tilde c_t$$ $$h_t = o_t\\odot\\tanh(c_t)$$",
+   "$$\\text{GRU: } h_t = (1-z_t)\\odot h_{t-1} + z_t\\odot\\tilde h_t$$ $$\\tilde h_t = \\tanh(W[r_t\\odot h_{t-1}, x_t])$$ $$z_t, r_t = \\sigma(\\cdot)$$",
+   "Why LSTM helps: $\\frac{\\partial c_t}{\\partial c_{t-1}} = f_t$ (an additive path), so gradients are not multiplied by $W$ at every step.",
    "$$\\text{clip: if } \\|g\\| > \\tau,\\ g \\leftarrow \\tau\\frac{g}{\\|g\\|}$$"
   ],
   "traps": [
-   "For $\\lambda = 1$ say \\\"remains bounded / constant\\\", not explode or vanish.",
+   "For $\\lambda = 1$ say “remains bounded / constant”, not explode or vanish.",
    "The spectral-norm inequality is only an upper bound.",
    "NER needs return_sequences=True (one output per token)."
   ],
@@ -1400,7 +1440,7 @@ window.CS = [
      "Vaswani",
      "Bengio"
     ],
-    "e": "Reading group."
+    "e": "Hochreiter & Schmidhuber (1997) introduced the gated cell state."
    }
   ],
   "exam": []
@@ -1425,8 +1465,9 @@ window.CS = [
   "formulas": [
    "$$\\text{Attention}(Q,K,V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}} + M\\right)V$$",
    "$$M_{t,j} = \\begin{cases}0 & j \\le t\\\\ -\\infty & j > t\\end{cases}\\quad(\\text{causal})$$",
-   "$$PE_{(pos,2i)} = \\sin\\!\\Big(\\frac{pos}{10000^{2i/d}}\\Big),\\qquad PE_{(pos,2i+1)} = \\cos\\!\\Big(\\frac{pos}{10000^{2i/d}}\\Big)$$",
-   "$$\\text{MultiHead} = \\text{Concat}(\\text{head}_1,\\ldots,\\text{head}_h)\\,W_O,\\quad d_{\\text{head}} = d_{\\text{model}}/h$$"
+   "$$PE_{(pos,2i)} = \\sin\\!\\Big(\\frac{pos}{10000^{2i/d}}\\Big)$$ $$PE_{(pos,2i+1)} = \\cos\\!\\Big(\\frac{pos}{10000^{2i/d}}\\Big)$$",
+   "$$\\text{MultiHead} = \\text{Concat}(\\text{head}_1,\\ldots,\\text{head}_h)\\,W_O$$ $$d_{\\text{head}} = d_{\\text{model}}/h$$",
+   "Parameters per layer (no biases): attention $4d^2$ ($W_Q, W_K, W_V, W_O$); FFN $2\\,d\\,d_{ff} = 8d^2$ when $d_{ff} = 4d$; total $\\approx 12d^2$."
   ],
   "traps": [
    "Using $Wx$ instead of $XW$: with a non-symmetric $W_V$ the values differ.",
@@ -1437,7 +1478,7 @@ window.CS = [
   "examples": [
    {
     "q": "$X = I$ ($x_1 = [1,0]$, $x_2 = [0,1]$), $W_Q = W_K = I$, $W_V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$, $d = 2$, $e^{1/\\sqrt2}\\approx2$. Find $Q, K, V, S$, weights, output.",
-    "a": "$Q = K = I$, $V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$, $S = \\frac{I}{\\sqrt2}$. Weights $\\begin{bmatrix}\\frac23&\\frac13\\\\\\frac13&\\frac23\\end{bmatrix}$. $$\\text{Output} = \\begin{bmatrix}\\frac23&\\frac53\\\\\\frac13&\\frac43\\end{bmatrix}.$$"
+    "a": "$Q = XW_Q = I$, $K = I$, $$V = XW_V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix},\\qquad S = \\frac{QK^\\top}{\\sqrt2} = \\begin{bmatrix}\\frac{1}{\\sqrt2}&0\\\\0&\\frac{1}{\\sqrt2}\\end{bmatrix}.$$ Row 1: $\\text{softmax}([\\tfrac{1}{\\sqrt2}, 0]) = \\left[\\frac{e^{1/\\sqrt2}}{e^{1/\\sqrt2}+1}, \\frac{1}{e^{1/\\sqrt2}+1}\\right] \\approx \\left[\\frac{2}{3}, \\frac13\\right]$. Row 2 by symmetry $[\\frac13, \\frac23]$. Softmax depends only on differences between scores. $$\\text{Output} = \\begin{bmatrix}\\frac23&\\frac13\\\\\\frac13&\\frac23\\end{bmatrix}\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix} = \\begin{bmatrix}\\frac23&\\frac53\\\\\\frac13&\\frac43\\end{bmatrix}.$$"
    },
    {
     "q": "$X = \\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}$, $W_Q = W_K = I$, $W_V = \\begin{bmatrix}0&1\\\\2&0\\end{bmatrix}$, $d = 2$, $e^{1/\\sqrt2}\\approx2$. Output?",
@@ -1445,7 +1486,7 @@ window.CS = [
    },
    {
     "q": "3 tokens, all scores 0, causal mask. Weights?",
-    "a": "$\\begin{bmatrix}1&0&0\\\\\\frac12&\\frac12&0\\\\\\frac13&\\frac13&\\frac13\\end{bmatrix}$"
+    "a": "$$\\begin{bmatrix}1&0&0\\\\\\frac12&\\frac12&0\\\\\\frac13&\\frac13&\\frac13\\end{bmatrix}$$ Masked entries become $e^{-\\infty} = 0$; the remaining equal scores share the weight equally."
    },
    {
     "q": "$PE$ at $pos = 1$, $d = 4$.",
@@ -1557,7 +1598,7 @@ window.CS = [
      "positional encodings",
      "the softmax"
     ],
-    "e": "Slides."
+    "e": "The FFN matrices are $d\\times4d$ and $4d\\times d$: $8d^2$ parameters vs $4d^2$ for attention."
    }
   ],
   "exam": [
@@ -1598,17 +1639,17 @@ window.CS = [
    "<b>MoE</b>: total params set memory, active params set FLOPs (Mixtral 8×7B 47B/13B; DeepSeek-V3 671B/37B).",
    "<b>Memory</b>: FP32 4 B, FP16/BF16 2 B, INT8 1 B, 4-bit 0.5 B per parameter; training ≈ 16 B/param fixed (weights 4 + grads 4 + Adam 8) plus activations.",
    "<b>Fine-tuning</b>: SFT = same next-token loss on prompt/response, loss masked to the response, low LR. Catastrophic forgetting → multi-task or PEFT. <b>LoRA</b> $W = W_0 + BA$ with $r(d_i + d_o)$ params, merged → +0 ms. Soft prompts train virtual tokens only.",
-   "<b>Decoding</b>: greedy, beam, sampling, temperature ($T<1$ sharper), top-$k$, top-$p$. <b>Eval</b>: ROUGE (recall, summarization), BLEU (precision + brevity penalty, MT); MMLU, GPQA, SWE-bench, Chatbot Arena (Elo), LLM-as-judge."
+   "<b>Decoding</b>: greedy, beam, sampling, temperature ($T<1$ sharper), top-$k$, top-$p$. <b>Eval</b>: ROUGE (recall, summarization; ROUGE-L uses the longest common subsequence), BLEU (MT): geometric mean of clipped n-gram precisions for $n = 1..4$ times a brevity penalty $\\text{BP} = \\min(1, e^{1 - r/c})$; MMLU, GPQA, SWE-bench, Chatbot Arena (Elo), LLM-as-judge."
   ],
   "formulas": [
-   "$$C_{\\text{train}} \\approx 6ND,\\qquad C_{\\text{infer}} \\approx 2N\\ \\text{per token},\\qquad D_{\\text{Chinchilla}} \\approx 20N$$",
+   "$$C_{\\text{train}} \\approx 6ND$$ $$C_{\\text{infer}} \\approx 2N\\ \\text{per token}$$ $$D_{\\text{Chinchilla}} \\approx 20N$$",
    "$$\\mathcal L(N,D) = E + \\frac{A}{N^{0.34}} + \\frac{B}{D^{0.28}}$$",
-   "$$\\text{LoRA: } W = W_0 + BA,\\quad \\#\\text{params} = r(d_i + d_o)\\ \\text{vs}\\ d_i d_o$$",
-   "$$p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}\\quad (T<1 \\text{ sharper},\\ T>1 \\text{ flatter})$$",
-   "$$\\text{ROUGE-1 recall} = \\frac{\\text{overlap}}{|\\text{ref}|},\\qquad \\text{BLEU-1 precision} = \\frac{\\text{clipped overlap}}{|\\text{cand}|}$$"
+   "$$\\text{LoRA: } W = W_0 + BA$$ $$\\#\\text{params} = r(d_i + d_o)\\ \\text{vs}\\ d_i d_o$$",
+   "$$p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}$$ $$(T<1 \\text{ sharper},\\ T>1 \\text{ flatter})$$",
+   "$$\\text{ROUGE-1 recall} = \\frac{\\text{overlap}}{|\\text{ref}|}$$ $$\\text{BLEU-1 precision} = \\frac{\\text{clipped overlap}}{|\\text{cand}|}$$"
   ],
   "traps": [
-   "\"Over-training\" is not overfitting.",
+   "“Over-training” is not overfitting.",
    "The KV cache stores K and V, not Q.",
    "ROUGE is recall-oriented; BLEU is precision-oriented.",
    "MoE: all 671B parameters must fit in memory even though only 37B run per token."
@@ -1754,17 +1795,19 @@ window.CS = [
   "weight": "Exam: short answers",
   "concepts": [
    "<b>Lifecycle</b>: scope → select → adapt & align (prompting, fine-tuning, RLHF, evaluate) → integrate (deploy, RAG, tools, agents).",
-   "<b>ICL</b>: examples in the prompt, no weight update; small models need more shots; if 5–6 shots still fail, fine-tune. <b>CoT</b>: show reasoning steps; zero-shot CoT (\"let's think step by step\"); self-consistency = sample many, majority vote.",
+   "<b>ICL</b>: examples in the prompt, no weight update; small models need more shots; if 5–6 shots still fail, fine-tune. <b>CoT</b>: show reasoning steps; zero-shot CoT (“let's think step by step”); self-consistency = sample many, majority vote.",
    "<b>RAG vs fine-tune</b>: changing facts, citations, permissions → frozen weights + retrieval; new skills, format, style, reasoning → update weights (LoRA, RL).",
    "<b>RAG pipeline</b>: chunk → index (BM25 + dense) → fuse (RRF) → rerank (cross-encoder) → generate with citations. Contextual retrieval prepends a document summary to each chunk.",
    "<b>RLHF</b>: SFT → humans rank completions → reward model → optimize the policy with PPO; agent = LLM, action = token, state = context.",
    "<b>Objective</b> $\\max_\\pi \\mathbb E[r(x,y)] - \\beta\\,\\text{KL}(\\pi_\\theta\\,\\|\\,\\pi_{\\text{ref}})$: KL prevents reward hacking and mode collapse. PPO losses: policy (clipped), value (critic → advantage), entropy (diversity).",
-   "<b>Alternatives</b>: DPO (offline preference pairs, no reward model), GRPO (no critic, group-normalized rewards, DeepSeek-R1), KTO (unpaired thumbs), ORPO (no reference, no separate SFT), RLVR/RLAIF.",
+   "<b>Alternatives</b>: DPO (offline preference pairs, no reward model), GRPO (no critic; samples a group of answers per prompt and normalizes rewards within the group; still uses a KL penalty to a reference; DeepSeek-R1), KTO (unpaired thumbs), ORPO (no reference, no separate SFT), RLVR/RLAIF.",
    "<b>Agents</b>: tool use → reflection → planning → multi-agent (harder to control). PAL writes code for an interpreter; ReAct loops Thought → Action → Observation; CodeAct; LangGraph state graphs. Error analysis: traces (all steps) vs spans (one step)."
   ],
   "formulas": [
    "$$\\max_{\\pi_\\theta}\\ \\mathbb E_{x,\\,y\\sim\\pi_\\theta}\\Big[r_\\phi(x,y) - \\beta\\,\\text{KL}\\big(\\pi_\\theta(y\\mid x)\\,\\|\\,\\pi_{\\text{ref}}(y\\mid x)\\big)\\Big]$$",
-   "$$\\text{DPO implicit reward} \\propto \\log\\frac{\\pi_\\theta(y\\mid x)}{\\pi_{\\text{ref}}(y\\mid x)}$$",
+   "$$\\mathcal L_{\\text{DPO}} = -\\log\\sigma\\!\\Big(\\beta\\log\\frac{\\pi_\\theta(y_w\\mid x)}{\\pi_{\\text{ref}}(y_w\\mid x)} - \\beta\\log\\frac{\\pi_\\theta(y_l\\mid x)}{\\pi_{\\text{ref}}(y_l\\mid x)}\\Big)$$",
+   "$$\\mathcal L_{\\text{PPO}} = \\mathbb E\\big[\\min\\big(r_tA_t,\\ \\text{clip}(r_t, 1\\!-\\!\\epsilon, 1\\!+\\!\\epsilon)A_t\\big)\\big]$$ $$r_t = \\frac{\\pi_\\theta(a_t\\mid s_t)}{\\pi_{\\text{old}}(a_t\\mid s_t)}$$",
+   "$$\\text{GRPO: } A_i = \\frac{r_i - \\text{mean}(r_1,\\ldots,r_G)}{\\text{std}(r_1,\\ldots,r_G)}$$",
    "ReAct: Thought → Action[Search / Lookup / Finish] → Observation → …"
   ],
   "traps": [
@@ -1778,7 +1821,7 @@ window.CS = [
     "a": "RAG: facts change and citations are required. Fine-tune only for tone or format."
    },
    {
-    "q": "What stops the RLHF policy from writing \"the most awesome thing ever\" for every prompt?",
+    "q": "What stops the RLHF policy from writing “the most awesome thing ever” for every prompt?",
     "a": "The $\\beta\\,\\text{KL}$ penalty to the reference model (plus an entropy bonus); otherwise reward hacking."
    },
    {
@@ -1895,7 +1938,7 @@ window.CS = [
      "reflection",
      "prompt templates"
     ],
-    "e": "Ng's spectrum."
+    "e": "Many agents planning and talking to each other has the most freedom, so it is the least predictable."
    }
   ],
   "exam": []
