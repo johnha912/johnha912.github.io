@@ -2028,7 +2028,7 @@ main { flex: 1; padding-top: var(--nav-h); }
   .hero__subtitle { animation: rise 900ms 180ms var(--ease-out) both; }
   .page-home .socials { animation: rise 900ms 260ms var(--ease-out) both; }
 
-  /* Home + About: motion.js drives the entrance. html.motion-intro (set in <head>) holds the start
+  /* Home: motion.js drives the entrance. html.motion-intro (set in <head>) holds the start
      state from first paint so nothing flashes; motion.js removes it when GSAP takes over, and the
      intro-safety animation shows everything after 1.5s if GSAP never arrives. */
   .page-home :is(.hero__portrait, .hero__title span, .hero__subtitle, .socials) { animation: none; }
@@ -2041,8 +2041,6 @@ main { flex: 1; padding-top: var(--nav-h); }
   }
   /* Contact: the heading waits for its morph; the net shows the final letters. */
   .motion-intro .page-contact .morph { opacity: 0; animation: intro-safety 0s 1.5s forwards; }
-  /* About: the intro waits for its write-on (motion.js holds it inline from then on). */
-  .motion-intro .page-about .intro { opacity: 0; animation: intro-safety 0s 1.5s forwards; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
 @keyframes intro-safety { to { transform: none; opacity: 1; } }
