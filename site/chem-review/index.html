@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Intro Chemistry Review</title>
-<meta name="description" content="Private study page: Introductory Chemistry chapters 1–11, 13 and 15, with a 4-hour plan, notes, worked examples and quizzes for each chapter.">
+<title>CHEM 30A Final Review</title>
+<meta name="description" content="Private study page for the CHEM 30A cumulative final: a 4-hour plan, notes, worked examples and quizzes for each skill, plus a 50-question mock final.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 @font-face{font-family:"Google Sans";src:url("/assets/fonts/google-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
@@ -95,15 +95,15 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#home"><i>Ch</i><span>Intro Chemistry Review</span></a>
-  <a class="btn" href="#mock">Mock exam</a>
+  <a class="brand" href="#home"><i>Ch</i><span>CHEM 30A Final Review</span></a>
+  <a class="btn" href="#mock">Mock final</a>
   <button class="btn icon" id="theme" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 </div></header>
 
 <main class="wrap" id="app" tabindex="-1"></main>
 
 <div class="wrap"><footer>
-  Built from the course study guide for <i>Introductory Chemistry</i> (Alviar-Agnew &amp; Agnew), chapters 1–11, 13 and 15. Progress and quiz scores are saved only in this browser.
+  Built from the CHEM 30A course materials (final-exam study guide, practice final, midterm reviews, homework and quizzes) and the <i>Introductory Chemistry</i> study guide. Progress and quiz scores are saved only in this browser.
 </footer></div>
 
 <script src="data.js"></script>
@@ -136,30 +136,50 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
 
   var timerTick=null;
 
+  var EXAM=new Date("2026-12-09T18:30:00-08:00");
+  var CRAM=[["s12",40],["s1",35],["s3",30],["s10",35],["s11",35],["s6",30],["s8",35],["s4",30],["s7",30],["s2",20],["s14",30],["s5",20],["s13",20],["s9",15]];
+  function byId(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; }
+  function left(){
+    var ms=EXAM-Date.now(); if(ms<=0) return "The final has started. Good luck!";
+    var h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000);
+    return h+" h "+m+" min until the final (Wed Dec 9, 6:30 PM, Room 217)";
+  }
   function home(){
     var best=store("best")||{}, done=0, total=0;
     D.forEach(function(c){ if(best[c.id]!=null){ done++; total+=best[c.id]; } });
-    var h='<section class="hero"><div class="eyebrow">Comprehensive exam prep · Ch. 1–11, 13, 15</div>'+
-      '<h1>Master intro chemistry, one chapter at a time.</h1>'+
-      '<p class="lede">13 skills. Each one is a 4-hour session: learn the core ideas, rework the exam-style examples, practice from scratch, then take a 10-question quiz. Finish with a 30-question mock exam drawn from all chapters.</p>'+
-      '<div class="stats"><div class="stat"><b>13 × 4 h</b><span>52 study hours</span></div>'+
-      '<div class="stat"><b>130</b><span>quiz questions</span></div>'+
-      '<div class="stat"><b>'+done+'/13</b><span>quizzes taken</span></div>'+
+    var nq=D.reduce(function(a,c){return a+c.quiz.length+(c.exam||[]).length;},0);
+    var mins=CRAM.reduce(function(a,x){return a+x[1];},0);
+    var h='<section class="hero"><div class="eyebrow">CHEM 30A · cumulative final review</div>'+
+      '<h1>Master every skill on the final.</h1>'+
+      '<p class="lede">Built from the course Canvas: the final-exam study guide, the practice final, the midterm reviews and every homework and quiz. '+D.length+' skills, each a 4-hour session: learn the ideas, rework exam-style examples, practice from scratch, then a 10-question quiz. Finish with a 50-question mock final in the same format as the real one.</p>'+
+      '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
+      '<div class="stats"><div class="stat"><b>'+D.length+' × 4 h</b><span>full mastery plan</span></div>'+
+      '<div class="stat"><b>'+nq+'</b><span>practice questions</span></div>'+
+      '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
       (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
       '</div></section>'+
-      '<h2>How each 4-hour session works</h2><div class="plan">'+
+      '<h2>Exam-day fast track (~'+Math.round(mins/60*10)/10+' h + 2 mock exams)</h2>'+
+      '<p class="tag">There isn\'t time for 4 hours per skill before Dec 9. This order follows the practice final\'s weighting, biggest sections first. For each skill: read Key ideas + Exam traps (10 min), cover and redo 2 worked examples, take the quiz, then re-read the explanation of every miss.</p>'+
+      '<div class="plan">'+
+      '<div class="block"><div class="tm">Start</div><div><b>Diagnostic</b>Take the <a href="#mock">50-question mock final</a> with no notes. Note which sections cost you points and spend extra time there.</div></div>'+
+      CRAM.map(function(x,i){ var c=byId(x[0]); if(!c) return ""; var b=best[c.id];
+        return '<div class="block"><div class="tm">'+(i+1)+' · '+x[1]+' min</div><div><b><a href="#'+c.id+'">'+fmt(c.title)+'</a></b>'+fmt(c.weight||"")+(b!=null?' · best quiz '+b+'/10':'')+'</div></div>'; }).join("")+
+      '<div class="block"><div class="tm">Last 1 h</div><div><b>Final check</b>Retake the mock final (new questions each time). Re-read the traps for any section under 80%. Then stop, eat, and bring a pencil, an eraser and a scientific calculator.</div></div>'+
+      '</div>'+
+      '<h2>The full 4-hour session for each skill</h2><div class="plan">'+
       BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+
         ["Read the key ideas, formulas and traps. Write a one-page summary sheet from memory.",
          "Open each worked example, cover the solution, solve it yourself, then compare line by line.",
          "Redo the problem types with new numbers; aim for speed and correct sig figs.",
          "Take the 10-question quiz. Log every miss with the rule you broke; retake until 9/10+."][i]+'</div></div>';}).join("")+
-      '</div><h2>Chapters</h2><div class="grid">'+
+      '</div><h2>Skills</h2><div class="grid">'+
       D.map(function(c){ var b=best[c.id];
         return '<a class="card'+(b!=null&&b>=9?' done':'')+'" href="#'+c.id+'"><span class="num">'+c.n+'</span>'+
-        '<span class="t">'+fmt(c.title)+'</span><span class="s">'+fmt(c.tag)+'</span>'+
+        '<span class="t">'+fmt(c.title)+'</span><span class="s">'+c.ch+' · '+fmt(c.weight||"")+'</span>'+
         '<span class="sc">'+(b!=null?b+'/10':'—')+'</span></a>'; }).join("")+
-      '</div><div class="pager"><a class="btn primary" href="#mock">Take the 30-question mock exam</a></div>';
+      '</div><div class="pager"><a class="btn primary" href="#mock">Take the 50-question mock final</a></div>';
     app.innerHTML=h;
+    timerTick=setInterval(function(){ var e=document.getElementById("countdown"); if(e) e.textContent=left(); },30000);
   }
 
   function quiz(container, items, key, onDone){
@@ -172,7 +192,7 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
     var list=el("div");
     items.forEach(function(it,i){
       var box=el("div","q");
-      box.appendChild(el("div","qn","Question "+(i+1)+(it.ch?" · Ch. "+it.ch:"")));
+      box.appendChild(el("div","qn","Question "+(i+1)+(it.ch?" · Skill "+it.ch:"")));
       box.appendChild(el("div","qt",fmt(it.q)));
       var opts=el("div","opts"), exp=el("div","exp hide");
       var order=shuffle(it.o.map(function(o,k){return {o:o,ok:k===0};}));
@@ -207,7 +227,7 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
 
   function chapter(c, idx){
     var best=store("best")||{};
-    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of 13 · Chapter '+c.n+'</div><h1>'+fmt(c.title)+'</h1><p class="tag">'+fmt(c.tag)+'</p>'+
+    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+fmt(c.weight||"")+'</div><h1>'+fmt(c.title)+'</h1><p class="tag">'+fmt(c.tag)+'</p>'+
       '<nav class="tabs" aria-label="Sections"><a class="btn" href="#'+c.id+'/plan">Plan</a><a class="btn" href="#'+c.id+'/notes">Notes</a><a class="btn" href="#'+c.id+'/examples">Examples</a><a class="btn primary" href="#'+c.id+'/quiz">Quiz</a></nav></section>'+
       '<h2 id="plan">4-hour plan</h2><div class="timer"><button class="btn" type="button" id="tstart">Start 4-hour session</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div>'+
       '<div class="plan" id="blocks">'+BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+fmt(c.focus[i])+'</div></div>';}).join("")+'</div>'+
@@ -217,8 +237,8 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
       '<h2 id="examples">Worked examples</h2><p class="tag">Try each one first. Open it only to check.</p>'+
       c.examples.map(function(x,i){return '<details class="ex"><summary><b>Example '+(i+1)+'.</b> '+fmt(x.q)+'</summary><div class="ans">'+fmt(x.a)+'</div></details>';}).join("")+
       '<h2 id="quiz">Quiz · 10 questions</h2><p class="tag">Best score so far: '+(best[c.id]!=null?best[c.id]+'/10':'not taken yet')+'. Answers are shuffled every time.</p><div id="qbox"></div>'+
-      '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Ch. '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All chapters</a>')+
-      (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Ch. '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mock">Mock exam →</a>')+'</div>';
+      '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Skill '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All skills</a>')+
+      (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Skill '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mock">Mock final →</a>')+'</div>';
     app.innerHTML=h;
     quiz(document.getElementById("qbox"), c.quiz, c.id, function(score){
       var b=store("best")||{}; if(b[c.id]==null||score>b[c.id]){ b[c.id]=score; store("best",b); }
@@ -243,16 +263,23 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
     paint(); timerTick=setInterval(paint,30000);
   }
 
+  /* Same section weights as the instructor's 50-question practice final. */
+  var MIX={s1:5,s2:4,s3:5,s4:3,s5:2,s6:3,s7:4,s8:3,s9:0,s10:5,s11:5,s12:6,s13:2,s14:3};
   function pickMock(){
-    var all=[]; D.forEach(function(c){ c.quiz.forEach(function(q){ if(!q.dep) all.push({q:q.q,o:q.o,e:q.e,ch:c.n}); }); });
-    return shuffle(all).slice(0,30);
+    var out=[];
+    D.forEach(function(c){
+      var k=MIX[c.id]||0; if(!k) return;
+      var pool=shuffle((c.exam||[]).filter(function(q){return !q.dep;})).concat(shuffle(c.quiz.filter(function(q){return !q.dep;})));
+      pool.slice(0,k).forEach(function(q){ out.push({q:q.q,o:q.o,e:q.e,ch:c.n}); });
+    });
+    return shuffle(out);
   }
   function mock(){
-    var b=store("mock");
-    app.innerHTML='<section class="hero"><div class="eyebrow">All chapters</div><h1>30-question mock exam</h1>'+
-      '<p class="lede">Random questions from all 13 chapters. Every reset draws a new set. Aim for 27/30 before the real exam.'+(b!=null?' Best so far: '+b+'/30.':'')+'</p></section><div id="qbox"></div>'+
-      '<div class="pager"><a class="btn" href="#home">← All chapters</a></div>';
-    quiz(document.getElementById("qbox"), pickMock(), "mock", function(s){ var p=store("mock"); if(p==null||s>p) store("mock",s); });
+    var b=store("mock2");
+    app.innerHTML='<section class="hero"><div class="eyebrow">All skills · final format</div><h1>50-question mock final</h1>'+
+      '<p class="lede">Four choices per question, weighted like the practice final: matter 4, measurement 5, atoms 5, nomenclature 5, Lewis 5, VSEPR 5, reactions 4, mole &amp; stoichiometry 6, gases 6, solutions &amp; acids/bases 5. Each reset draws a new set, mostly from questions that are not in the skill quizzes. Aim for 45/50.'+(b!=null?' Best so far: '+b+'/50.':'')+'</p></section><div id="qbox"></div>'+
+      '<div class="pager"><a class="btn" href="#home">← All skills</a></div>';
+    quiz(document.getElementById("qbox"), pickMock(), "mock", function(s){ var p=store("mock2"); if(p==null||s>p) store("mock2",s); });
   }
 
   function route(){
