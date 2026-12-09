@@ -54,7 +54,6 @@
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
 <header class="nav" data-nav>
   <div class="container nav__inner">
     <button class="icon-btn burger" type="button" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="burger__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
@@ -90,40 +89,47 @@
 </header>
 <main id="main">
 
-<article class="brew brew--case">
-  <header class="brew-head">
-    <div class="container">
-      <div class="brew-head__text">
-        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">JOIN Order Optimization</li></ol></nav>
-        <h1 class="page-head__title">Does the database pick the right join order?</h1>
-        <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, v2, October 2026 · 8&nbsp;min&nbsp;read</p>
-        <p class="chapter__lede">I forced every join order of four TPC-H chain queries on DuckDB and Postgres 17, timed each one, and scored three planners against that ground truth.</p>
-        <div class="case-meta">
-          <p class="case-meta__credit">My solo rebuild of v1, a CS 5800 Algorithms project by Nguyen Ha and Yanglin Hu · <a href="https://github.com/johnha912/JoinOrderOptimizationDP" target="_blank" rel="noopener">v1 on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          <a class="icon-star" href="https://github.com/johnha912/join-order-bench" target="_blank" rel="noopener" aria-label="Star join-order-bench on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
-        </div>
-      </div>
-    </div>
+<article class="case">
+  <header class="case__head">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">JOIN Order Optimization</li></ol></nav>
+    <h1 class="ed-title">Does the database pick the right join order?</h1>
+    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, v2, October 2026 · 8&nbsp;min&nbsp;read</p>
   </header>
 
-  <section class="chapter chapter--band chapter--glance" aria-labelledby="glance">
-    <div class="container chapter__inner">
-      <aside class="glance glance--card">
-      <h2 class="glance__title" id="glance">At a glance</h2>
+  <figure class="case__hero">
+    <div class="case__hero-art sq">
+      <img class="img-dark" src="/assets/img/tech-join-order-dark-1200.webp" srcset="/assets/img/tech-join-order-dark-640.webp 640w, /assets/img/tech-join-order-dark-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="Scatter chart of every join order&#x27;s runtime on DuckDB and Postgres, log scale, with the DP pick, the engine optimizer and left-to-right marked (dark theme)" fetchpriority="high" decoding="async">
+      <img class="img-light" src="/assets/img/tech-join-order-light-1200.webp" srcset="/assets/img/tech-join-order-light-640.webp 640w, /assets/img/tech-join-order-light-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="Scatter chart of every join order&#x27;s runtime on DuckDB and Postgres, log scale, with the DP pick, the engine optimizer and left-to-right marked (light theme)" loading="lazy" fetchpriority="high" decoding="async">
+    </div>
+    <figcaption>
+      <p>Every join order’s runtime on DuckDB (top) and Postgres (bottom), log scale, with the DP pick, the engine optimizer and left-to-right marked.</p>
+      <p class="case__source">Source: <a href="https://github.com/johnha912/join-order-bench" target="_blank" rel="noopener">join-order-bench on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </figcaption>
+  </figure>
+
+  <section class="case__part" aria-labelledby="part-brief">
+    <h2 class="case__part-title" id="part-brief">Brief</h2>
+    <p class="case__standfirst">I forced every join order of four TPC-H chain queries on DuckDB and Postgres 17, timed each one, and scored three planners against that ground truth.</p>
+    <div class="case__credit">
+      <p>My solo rebuild of v1, a CS 5800 Algorithms project by Nguyen Ha and Yanglin Hu · <a href="https://github.com/johnha912/JoinOrderOptimizationDP" target="_blank" rel="noopener">v1 on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <a class="icon-star" href="https://github.com/johnha912/join-order-bench" target="_blank" rel="noopener" aria-label="Star join-order-bench on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">At a glance</h3>
       <dl class="stats">
         <div><dt>3 of 4</dt><dd>chains where the DP picked the fastest order on Postgres</dd></div>
         <div><dt>1.42×</dt><dd>largest win over Postgres’s own optimizer</dd></div>
         <div><dt>75</dt><dd>forced plans per engine, each row count checked</dd></div>
         <div><dt>30</dt><dd>dbt tests on 8 models, run before any number</dd></div>
       </dl>
-      </aside>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="arch">
-    <div class="container chapter__inner">
-      <h2 class="chapter__title" id="arch">One command, five stages</h2>
-      <p class="chapter__lede">Raw TPC-H lands as parquet, dbt tests every key before a single timing runs, and every forced plan must return the same row count as the engine’s own.</p>
+  <section class="case__part" aria-labelledby="part-method">
+    <h2 class="case__part-title" id="part-method">Method</h2>
+    <div class="case__sec">
+      <h3 class="case__title">One command, five stages</h3>
+      <p>Raw TPC-H lands as parquet, dbt tests every key before a single timing runs, and every forced plan must return the same row count as the engine’s own.</p>
       <ol class="flow" aria-label="The five stages">
         <li>tpchgen-cli<span>parquet → data/raw</span></li>
         <li class="is-key">dbt build<span>8 models, 30 tests</span></li>
@@ -132,12 +138,9 @@
         <li>results CSV<span>charts on this page</span></li>
       </ol>
     </div>
-  </section>
-
-  <section class="chapter chapter--band" aria-labelledby="how">
-    <div class="container chapter__inner">
-      <h2 class="chapter__title" id="how">Taking the optimizer’s hands off the wheel</h2>
-      <p class="chapter__lede">To time a join order the engine did not choose, each engine is told to run the JOIN nesting exactly as written: DuckDB with its join-order optimizer disabled, Postgres with join_collapse_limit set to 1.</p>
+    <div class="case__sec">
+      <h3 class="case__title">Taking the optimizer’s hands off the wheel</h3>
+      <p>To time a join order the engine did not choose, each engine is told to run the JOIN nesting exactly as written: DuckDB with its join-order optimizer disabled, Postgres with join_collapse_limit set to 1.</p>
       <figure class="code">
         <figcaption class="code__bar"><span>src/joinbench/bench.py</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
         <pre tabindex="0"><code><span class="tk-k">class</span> <span class="tk-f">DuckDB</span>:
@@ -156,10 +159,11 @@
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="results">
-    <div class="container chapter__inner">
-      <h2 class="chapter__title" id="results">On Postgres, the textbook DP won</h2>
-      <p class="chapter__lede">On TPC-H at scale factor 1, each planner’s runtime as a multiple of the fastest join order found by brute force. 1.00× is perfect. Median of 5 warm runs.</p>
+  <section class="case__part" aria-labelledby="part-outcome">
+    <h2 class="case__part-title" id="part-outcome">Outcome</h2>
+    <div class="case__sec">
+      <h3 class="case__title">On Postgres, the textbook DP won</h3>
+      <p>On TPC-H at scale factor 1, each planner’s runtime as a multiple of the fastest join order found by brute force. 1.00× is perfect. Median of 5 warm runs.</p>
       <div class="table-scroll" role="region" aria-label="Results by engine and chain, scrolls sideways" tabindex="0">
         <table class="results">
           <caption class="visually-hidden">Runtime of each planner relative to the fastest join order, by engine and chain</caption>
@@ -177,7 +181,7 @@
         </table>
       </div>
       <p class="results__note"><span class="is-phone">Swipe the table sideways for every column. </span>Green marks the best planner per row. The DP was fed exact filtered row counts, so on Postgres this is an upper bound on what better statistics would buy.</p>
-      <figure class="chart-figure sq" aria-labelledby="spread-title">
+      <figure class="chart-figure" aria-labelledby="spread-title">
         <figcaption>
           <p class="chart-figure__title" id="spread-title">Every join order, measured</p>
           <p class="chart-figure__sub">One gray dot per join order: 42 for a six-table chain. Hover or tap a point for its plan and runtime.</p>
@@ -192,15 +196,13 @@
             <tbody><tr><th scope="row">DuckDB · brass_parts_europe_1995</th><td>42</td><td>29.9</td><td>52.7</td></tr><tr><th scope="row">DuckDB · asia_suppliers_1994</th><td>14</td><td>30.7</td><td>45.0</td></tr><tr><th scope="row">DuckDB · min_cost_supplier</th><td>14</td><td>5.4</td><td>8.8</td></tr><tr><th scope="row">DuckDB · returned_items</th><td>5</td><td>25.7</td><td>43.3</td></tr><tr><th scope="row">Postgres · brass_parts_europe_1995</th><td>42</td><td>482.6</td><td>803.3</td></tr><tr><th scope="row">Postgres · asia_suppliers_1994</th><td>14</td><td>508.6</td><td>1068.1</td></tr><tr><th scope="row">Postgres · min_cost_supplier</th><td>14</td><td>74.4</td><td>161.6</td></tr><tr><th scope="row">Postgres · returned_items</th><td>5</td><td>510.6</td><td>529.0</td></tr></tbody>
           </table>
         </details>
+        <p class="chart-figure__source">Source: join-order-bench results CSVs</p>
       </figure>
     </div>
-  </section>
-
-  <section class="chapter chapter--warm" aria-labelledby="learned">
-    <div class="container chapter__inner">
-      <h2 class="chapter__title" id="learned">The cost model is the weak link</h2>
-      <p class="chapter__lede">On DuckDB the DP counts intermediate rows only and ignores scan and hash-build cost, so on the 6-table chain it picks an order 1.41× slower than the best. The model ranks join orders well on Postgres and poorly on DuckDB’s two largest chains.</p>
-      <figure class="chart-figure sq" aria-labelledby="model-title">
+    <div class="case__sec">
+      <h3 class="case__title">The cost model is the weak link</h3>
+      <p>On DuckDB the DP counts intermediate rows only and ignores scan and hash-build cost, so on the 6-table chain it picks an order 1.41× slower than the best. The model ranks join orders well on Postgres and poorly on DuckDB’s two largest chains.</p>
+      <figure class="chart-figure" aria-labelledby="model-title">
         <figcaption>
           <p class="chart-figure__title" id="model-title">Does the cost model predict runtime?</p>
           <p class="chart-figure__sub">Model cost is the sum of intermediate rows the DP minimizes. Spearman ρ near 1 means the model ranks join orders the way the stopwatch does.</p>
@@ -215,22 +217,21 @@
             <tbody><tr><th scope="row">DuckDB</th><td>0.34</td><td>0.13</td><td>0.78</td><td>0.90</td></tr><tr><th scope="row">Postgres</th><td>0.73</td><td>0.96</td><td>0.96</td><td>0.60</td></tr></tbody>
           </table>
         </details>
+        <p class="chart-figure__source">Source: join-order-bench results CSVs</p>
       </figure>
-      <p class="chapter__lede">Row estimates are within 1% on most sub-chains and 2× too low on returned_items: TPC-H only flags line items as returned when they were received before mid-1995, so the return flag is correlated with the order-date filter, and the model assumes filters are independent.</p>
-      <figure class="chart-figure sq" aria-labelledby="cards-title">
+      <p>Row estimates are within 1% on most sub-chains and 2× too low on returned_items: TPC-H only flags line items as returned when they were received before mid-1995, so the return flag is correlated with the order-date filter, and the model assumes filters are independent.</p>
+      <figure class="chart-figure" aria-labelledby="cards-title">
         <figcaption>
           <p class="chart-figure__title" id="cards-title">Row estimates vs reality</p>
           <p class="chart-figure__sub">Points off the diagonal are where the independence assumption breaks.</p>
         </figcaption>
         <div class="chart jb-chart jb-chart--cards" data-jb-chart="cards" role="img" aria-label="Scatter chart, log scale: estimated against actual rows for every sub-chain, with a dotted perfect-estimate diagonal. Most points sit on the diagonal; the returned_items sub-chains sit about 2 times below it."></div>
         <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart.</p></noscript>
+        <p class="chart-figure__source">Source: join-order-bench results CSVs</p>
       </figure>
     </div>
-  </section>
-
-  <section class="chapter chapter--end" aria-labelledby="run">
-    <div class="container chapter__inner">
-      <h2 class="chapter__title" id="run">Three commands</h2>
+    <div class="case__sec">
+      <h3 class="case__title">Three commands</h3>
       <figure class="code">
         <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
         <pre tabindex="0"><code>uv sync --all-extras
@@ -238,7 +239,7 @@ docker compose up -d   <span class="tk-c"># optional: Postgres 17</span>
 uv run joinbench all --sf 1 --postgres</code></pre>
         <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
       </figure>
-      <p class="chapter__next">CI runs lint, tests and the whole pipeline end to end at SF 0.01 against a Postgres service.</p>
+      <p>CI runs lint, tests and the whole pipeline end to end at SF 0.01 against a Postgres service.</p>
     </div>
   </section>
 </article>
