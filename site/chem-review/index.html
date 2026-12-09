@@ -244,7 +244,7 @@ footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px so
   }
 
   function pickMock(){
-    var all=[]; D.forEach(function(c){ c.quiz.forEach(function(q){ all.push({q:q.q,o:q.o,e:q.e,ch:c.n}); }); });
+    var all=[]; D.forEach(function(c){ c.quiz.forEach(function(q){ if(!q.dep) all.push({q:q.q,o:q.o,e:q.e,ch:c.n}); }); });
     return shuffle(all).slice(0,30);
   }
   function mock(){

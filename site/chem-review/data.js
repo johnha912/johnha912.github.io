@@ -303,7 +303,7 @@ window.CHEM = [
   ],
   quiz: [
     { q: "Net ionic equation for Fe(NO_3)_3(aq) + Na_2CO_3(aq)?", o: ["2 Fe^{3+}(aq) + 3 CO_3^{2−}(aq) → Fe_2(CO_3)_3(s)", "Na^{+}(aq) + NO_3^{−}(aq) → NaNO_3(s)", "Fe^{3+}(aq) + CO_3^{2−}(aq) → FeCO_3(s)", "No reaction"], e: "Iron(III) carbonate is insoluble; Na^{+} and NO_3^{−} are spectators." },
-    { q: "In that reaction, the spectator ions are:", o: ["Na^{+} and NO_3^{−}", "Fe^{3+} and CO_3^{2−}", "Na^{+} and CO_3^{2−}", "Fe^{3+} and NO_3^{−}"], e: "They appear unchanged on both sides." },
+    { dep: 1, q: "n that reaction, the spectator ions are:", o: ["Na^{+} and NO_3^{−}", "Fe^{3+} and CO_3^{2−}", "Na^{+} and CO_3^{2−}", "Fe^{3+} and NO_3^{−}"], e: "They appear unchanged on both sides." },
     { q: "Net ionic equation for acetic acid + sodium hydroxide?", o: ["HC_2H_3O_2(aq) + OH^{−}(aq) → C_2H_3O_2^{−}(aq) + H_2O(l)", "H^{+}(aq) + OH^{−}(aq) → H_2O(l)", "Na^{+}(aq) + C_2H_3O_2^{−}(aq) → NaC_2H_3O_2(s)", "No reaction"], e: "Acetic acid is weak, so it stays un-split." },
     { q: "Which compound is insoluble in water?", o: ["AgCl", "KNO_3", "Na_2SO_4", "NH_4Cl"], e: "Chlorides are soluble except with Ag^{+}, Hg_2^{2+}, Pb^{2+}." },
     { q: "Which is a strong electrolyte?", o: ["HNO_3", "HF", "NH_3", "C_2H_5OH"], e: "HNO_3 is one of the 6 strong acids. HF and NH_3 are weak; ethanol is a nonelectrolyte." },
@@ -311,7 +311,7 @@ window.CHEM = [
     { q: "In 2 MnO_4^{−} + 5 H_2O_2 + 6 H^{+} → 2 Mn^{2+} + 5 O_2 + 8 H_2O, the reducing agent is:", o: ["H_2O_2", "MnO_4^{−}", "H^{+}", "Mn^{2+}"], e: "O in H_2O_2 goes −1 → 0 (oxidized), so H_2O_2 is the reducing agent." },
     { q: "Net ionic equation for NaHCO_3(aq) + HCl(aq)?", o: ["HCO_3^{−}(aq) + H^{+}(aq) → H_2O(l) + CO_2(g)", "Na^{+}(aq) + Cl^{−}(aq) → NaCl(s)", "HCO_3^{−}(aq) + H^{+}(aq) → H_2CO_3(s)", "No reaction"], e: "H_2CO_3 decomposes to water and CO_2 gas; Na^{+} and Cl^{−} are spectators." },
     { q: "What happens when KNO_3(aq) and NaCl(aq) are mixed?", o: ["No reaction", "KCl precipitates", "NaNO_3 precipitates", "A gas forms"], e: "All possible products are soluble." },
-    { q: "Balance: __Al(s) + __Cl_2(g) → __AlCl_3(s). Sum of the smallest whole-number coefficients?", o: ["7", "3", "5", "9"], e: "2 Al + 3 Cl_2 → 2 AlCl_3: 2 + 3 + 2 = 7." }
+    { q: "Balance: ☐ Al(s) + ☐ Cl_2(g) → ☐ AlCl_3(s). Sum of the smallest whole-number coefficients?", o: ["7", "3", "5", "9"], e: "2 Al + 3 Cl_2 → 2 AlCl_3: 2 + 3 + 2 = 7." }
   ]
 },
 {
@@ -343,15 +343,15 @@ window.CHEM = [
   ],
   quiz: [
     { q: "28.0 g N_2 reacts with 8.00 g H_2: N_2 + 3 H_2 → 2 NH_3. The limiting reactant is:", o: ["N_2", "H_2", "NH_3", "Neither"], e: "N_2 gives 34.04 g NH_3; H_2 would give 45.05 g. Smaller product → N_2." },
-    { q: "Theoretical yield of NH_3 in that reaction?", o: ["34.0 g", "45.1 g", "36.0 g", "27.5 g"], e: "28.0/28.02 × 2 × 17.03 = 34.0 g." },
-    { q: "If 27.5 g NH_3 is actually isolated, the percent yield is:", o: ["80.8%", "61.0%", "76.4%", "124%"], e: "27.5/34.04 × 100 = 80.8%." },
-    { q: "How many grams of H_2 remain unreacted?", o: ["1.96 g", "6.04 g", "0.00 g", "2.98 g"], e: "H_2 used = 28.0/28.02 × 3 × 2.016 = 6.04 g; 8.00 − 6.04 = 1.96 g." },
+    { dep: 1, q: "heoretical yield of NH_3 in that reaction?", o: ["34.0 g", "45.1 g", "36.0 g", "27.5 g"], e: "28.0/28.02 × 2 × 17.03 = 34.0 g." },
+    { dep: 1, q: "f 27.5 g NH_3 is actually isolated, the percent yield is:", o: ["80.8%", "61.0%", "76.4%", "124%"], e: "27.5/34.04 × 100 = 80.8%." },
+    { dep: 1, q: "ow many grams of H_2 remain unreacted?", o: ["1.96 g", "6.04 g", "0.00 g", "2.98 g"], e: "H_2 used = 28.0/28.02 × 3 × 2.016 = 6.04 g; 8.00 − 6.04 = 1.96 g." },
     { q: "2 Al + 3 Cl_2 → 2 AlCl_3 runs at 84.0% yield. Grams of Cl_2 needed to isolate 65.0 g AlCl_3 (133.34 g/mol)?", o: ["61.7 g", "51.8 g", "34.6 g", "41.1 g"], e: "Theoretical 77.38 g → 0.5803 mol AlCl_3 × 3/2 × 70.90 = 61.7 g." },
     { q: "2 C_4H_{10} + 13 O_2 → 8 CO_2 + 10 H_2O, ΔH = −5314 kJ. Heat released by 14.5 g butane (58.12 g/mol)?", o: ["663 kJ", "1326 kJ", "5314 kJ", "332 kJ"], e: "0.2495 mol × 5314/2 = 663 kJ." },
     { q: "15.0 g C_2H_6 is mixed with 45.0 g O_2: 2 C_2H_6 + 7 O_2 → 4 CO_2 + 6 H_2O. Limiting reactant?", o: ["O_2", "C_2H_6", "CO_2", "Both run out together"], e: "O_2 gives 35.36 g CO_2 vs 43.91 g from C_2H_6." },
-    { q: "Theoretical mass of CO_2 from that mixture?", o: ["35.4 g", "43.9 g", "60.0 g", "22.0 g"], e: "45.0/32.00 × 4/7 × 44.01 = 35.4 g." },
+    { dep: 1, q: "heoretical mass of CO_2 from that mixture?", o: ["35.4 g", "43.9 g", "60.0 g", "22.0 g"], e: "45.0/32.00 × 4/7 × 44.01 = 35.4 g." },
     { q: "Balanced-equation coefficients directly represent ratios of:", o: ["Moles", "Grams", "Densities", "Volumes of solids"], e: "Always convert grams to moles before using coefficients." },
-    { q: "With ΔH = −2857 kJ (as written above), how much heat is released when the 45.0 g O_2 is consumed?", o: ["574 kJ", "2857 kJ", "4018 kJ", "1425 kJ"], e: "1.406 mol O_2 × 2857/7 = 574 kJ." }
+    { dep: 1, q: "ith ΔH = −2857 kJ (as written above), how much heat is released when the 45.0 g O_2 is consumed?", o: ["574 kJ", "2857 kJ", "4018 kJ", "1425 kJ"], e: "1.406 mol O_2 × 2857/7 = 574 kJ." }
   ]
 },
 {
@@ -475,7 +475,7 @@ window.CHEM = [
     { q: "A balloon holds 42.0 L at 22.0 °C and 755 mmHg. At −38.0 °C and 190. mmHg its volume is:", o: ["133 L", "167 L", "10.6 L", "−72.6 L"], e: "Use Kelvin: V_2 = 755 × 42.0 × 235.15 / (190. × 295.15)." },
     { q: "4.82 g of a gas fills 2.50 L at 35.0 °C and 1.12 atm. Molar mass?", o: ["43.5 g/mol", "4.94 g/mol", "1.93 g/mol", "24.6 g/mol"], e: "M = mRT/(PV) with T = 308.15 K." },
     { q: "0.400 mol O_2 and 1.20 mol N_2 are in 10.0 L at 27.0 °C. Total pressure?", o: ["3.94 atm", "0.354 atm", "2.95 atm", "1.31 atm"], e: "P = 1.60 × 0.08206 × 300.15 / 10.0." },
-    { q: "Partial pressure of O_2 in that tank?", o: ["0.985 atm", "2.95 atm", "0.400 atm", "3.94 atm"], e: "X = 0.400/1.60 = 0.250; 0.250 × 3.94." },
+    { dep: 1, q: "artial pressure of O_2 in that tank?", o: ["0.985 atm", "2.95 atm", "0.400 atm", "3.94 atm"], e: "X = 0.400/1.60 = 0.250; 0.250 × 3.94." },
     { q: "156 mL of H_2 is collected over water at 25.0 °C, 752.0 mmHg (P_{H2O} = 23.8 mmHg) from Zn + 2 HCl. Mass of Zn consumed?", o: ["0.399 g", "0.412 g", "0.00611 g", "26.1 g"], e: "Dry P = 728.2 mmHg → n = 0.006109 mol × 65.38 g/mol." },
     { q: "12.0 g CaCO_3 (100.09) reacts with excess HCl. Volume of CO_2 at 27.0 °C and 1.25 atm?", o: ["2.36 L", "2.69 L", "0.215 L", "29.5 L"], e: "n = 0.1199 mol; V = nRT/P." },
     { q: "1.25 atm equals:", o: ["950. mmHg", "608 mmHg", "101 mmHg", "1.25 mmHg"], e: "1.25 × 760 = 950." },
@@ -562,7 +562,7 @@ window.CHEM = [
   ],
   quiz: [
     { q: "N_2 + 3 H_2 ⇌ 2 NH_3; at equilibrium [N_2] = 0.50 M, [H_2] = 0.40 M, [NH_3] = 0.20 M. K_{eq}?", o: ["1.3", "0.80", "0.031", "6.3"], e: "0.20^{2} / (0.50 × 0.40^{3}) = 1.25." },
-    { q: "For that exothermic reaction (ΔH = −92.4 kJ), raising the temperature:", o: ["Shifts left and decreases K", "Shifts right and increases K", "Shifts left; K unchanged", "Has no effect"], e: "Heat is a product; adding heat pushes left and lowers K." },
+    { dep: 1, q: "or that exothermic reaction (ΔH = −92.4 kJ), raising the temperature:", o: ["Shifts left and decreases K", "Shifts right and increases K", "Shifts left; K unchanged", "Has no effect"], e: "Heat is a product; adding heat pushes left and lowers K." },
     { q: "Molar solubility of Ag_2CrO_4 (K_{sp} = 1.1 × 10^{-12})?", o: ["6.5 × 10^{-5} M", "1.0 × 10^{-6} M", "1.0 × 10^{-4} M", "2.8 × 10^{-13} M"], e: "K_{sp} = 4s^{3}." },
     { q: "CaF_2 has K_{sp} = 3.9 × 10^{-11}. Equilibrium [F^{−}]?", o: ["4.3 × 10^{-4} M", "2.1 × 10^{-4} M", "6.2 × 10^{-6} M", "8.8 × 10^{-6} M"], e: "s = 2.1 × 10^{-4} M; [F^{−}] = 2s." },
     { q: "K_{eq} expression for CaCO_3(s) ⇌ CaO(s) + CO_2(g)?", o: ["[CO_2]", "[CaO][CO_2]/[CaCO_3]", "1/[CO_2]", "[CaO]/[CaCO_3]"], e: "Pure solids are omitted." },
