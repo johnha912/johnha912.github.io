@@ -273,7 +273,8 @@
       .filter((k) => /^[xy]axis\d*$/.test(k)).map((k) => `${k}:${el._fullLayout[k].range}`).join("|");
     const drawn = view();
     btn.hidden = true;
-    btn.onclick = () => { btn.hidden = true; redraw(); };
+    // Keep keyboard focus on the chart when the button hides itself.
+    btn.onclick = () => { wrap.tabIndex = -1; wrap.focus({ preventScroll: true }); btn.hidden = true; redraw(); };
     el.removeAllListeners?.("plotly_relayout");
     el.on?.("plotly_relayout", () => { btn.hidden = view() === drawn; });
   };

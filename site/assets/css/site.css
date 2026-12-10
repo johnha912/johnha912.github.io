@@ -1541,7 +1541,7 @@ main { flex: 1; padding-top: var(--nav-h); }
 .code { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-elev); overflow: hidden; }
 .code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; padding: 0 6px 0 var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint); }
 .code__copy { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: var(--r-xs); background: transparent; color: var(--text-faint); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast); }
-.code__copy::before { content: ""; position: absolute; inset: -6px; }
+.code__copy::before { content: ""; position: absolute; inset: -7px; }
 .code__copy svg { width: 16px; height: 16px; }
 .code__copy .i-check { display: none; }
 .code__copy:hover { color: var(--text); background: var(--surface-hover); border-color: var(--border); }
@@ -1593,8 +1593,9 @@ main { flex: 1; padding-top: var(--nav-h); }
 
 /* Zoomable charts: "Reset view" appears at the chart's top right once the reader zooms or pans (site.js chartReset). */
 .chart-wrap { position: relative; }
+.chart-wrap:focus { outline: none; }
 .chart-reset { position: absolute; top: var(--space-4); right: 0; z-index: 2; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--bg-elev); color: var(--text); font: inherit; font-size: var(--fs-xs); font-weight: 500; cursor: pointer; transition: background-color var(--dur-fast); }
-.chart-reset::before { content: ""; position: absolute; inset: -4px; }
+.chart-reset::before { content: ""; position: absolute; inset: -5px; }
 .chart-reset:hover { background: var(--surface-hover); }
 .chart-reset svg { width: 14px; height: 14px; }
 .chart-reset[hidden] { display: none; }
