@@ -1484,7 +1484,7 @@ main { flex: 1; padding-top: var(--nav-h); }
 .case__hero { width: min(100% - 2 * var(--gutter), var(--content)); margin: var(--space-6) auto 0; }
 .case__hero-art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-md); background: var(--bg-elev); }
 .case__hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.case__hero figcaption { max-width: var(--measure); margin-top: var(--space-3); font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-muted); }
+.case__hero figcaption { max-width: var(--measure); margin: var(--space-3) auto 0; text-align: center; text-wrap: pretty; font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-muted); }
 .case__source { font-size: var(--fs-xs); color: var(--text-faint); }
 @media (min-width: 48rem) { .case__hero-art { border-radius: var(--r-lg); } }
 @media (min-width: 60rem) { .case__hero { margin-top: var(--space-8); } }
