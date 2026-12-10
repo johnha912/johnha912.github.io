@@ -1599,6 +1599,82 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chart-reset svg { width: 14px; height: 14px; }
 .chart-reset[hidden] { display: none; }
 
+/* datafromzero case study: the home page intro, rebuilt (owner request 2026-12-10). CSS keyframes from first paint
+   (html.dfz-intro is set in the head unless reduced motion), timed like datafromzero's own home page; dfz-hero.js adds
+   the spreadsheet selection box on the same clock and replays on tap. No GSAP. Without the class: the final frame. */
+.dfz-hero { --dfz-bg: #000; --dfz-fg: #f4f4f4; --dfz-dot: #2c2c2c; container-type: size; background: var(--dfz-bg); color: var(--dfz-fg); }
+[data-theme="light"] .dfz-hero { --dfz-bg: #fff; --dfz-fg: #111113; --dfz-dot: #d6d6d9; }
+.dfz-art { position: absolute; inset: 0; display: grid; place-items: center; }
+.dfz-dots { position: absolute; inset: -4%; background-image: radial-gradient(circle at center, var(--dfz-dot) 1.3px, transparent 1.8px); background-size: calc(100% / 18) 9cqh; background-position: center; }
+.dfz-lockup { position: relative; display: flex; align-items: center; gap: 2.6cqw; }
+.dfz-logo { display: block; width: 11cqw; height: auto; overflow: visible; }
+.dfz-logo .trace { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 1; opacity: 0; }
+.dfz-logo .disc { fill: currentColor; }
+.dfz-logo .void { fill: var(--dfz-bg); }
+.dfz-logo .bands { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+.dfz-logo .disc, .dfz-logo .void { transform-origin: 50px 50px; }
+.dfz-wm { position: relative; margin: 0; white-space: nowrap; font-size: 6.4cqw; font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.dfz-wm .hw { display: inline-block; vertical-align: top; overflow-x: visible; overflow-y: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.dfz-wm .hw > span, .dfz-wm .tail { display: inline-block; }
+.dfz-wm .roll { display: inline-block; height: 1em; clip-path: inset(0 -0.6em); }
+.dfz-wm .reel { position: relative; display: block; }
+.dfz-wm .reel::after { content: "λ\a Σ\a 3\a 2\a 1"; position: absolute; top: 1.15em; left: 0; line-height: 1.3; white-space: pre; }
+.dfz-sel { position: absolute; left: 0; top: 0; border: 2px solid var(--dfz-fg); pointer-events: none; visibility: hidden; }
+.dfz-sel b { position: absolute; right: -5px; bottom: -5px; width: 8px; height: 8px; background: var(--dfz-fg); outline: 2px solid var(--dfz-bg); }
+html:not(.dfz-intro) .dfz-replay-hint,
+html:not(.dfz-intro) .dfz-replay { display: none; }
+.dfz-replay { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dfz-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@container (max-width: 480px) {
+  .dfz-lockup { flex-direction: column; gap: 3.5cqw; }
+  .dfz-logo { width: 17cqw; }
+  .dfz-wm { font-size: 10cqw; }
+  .dfz-dots { background-size: calc(100% / 9) 12cqh; }
+}
+@property --dfz-r { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+@media (prefers-reduced-motion: no-preference) {
+  .dfz-intro .dfz-dots { -webkit-mask-image: radial-gradient(circle farthest-corner at 50% 50%, #000 calc(var(--dfz-r) - 28%), transparent var(--dfz-r)); mask-image: radial-gradient(circle farthest-corner at 50% 50%, #000 calc(var(--dfz-r) - 28%), transparent var(--dfz-r)); animation: dfz-ripple 2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .dfz-intro .dfz-logo .trace { animation: dfz-draw 1.1s cubic-bezier(0.45, 0, 0.55, 1) 0.2s both, dfz-trace-op 1.55s linear 0.2s both; }
+  .dfz-intro .dfz-logo .disc { animation: dfz-pop 1s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both; }
+  .dfz-intro .dfz-logo .void { animation: dfz-void 1s cubic-bezier(0.16, 1, 0.3, 1) 1.45s both; }
+  .dfz-intro .dfz-logo .bands path { stroke-dasharray: 1; animation: dfz-band 0.6s cubic-bezier(0.5, 1, 0.89, 1) calc(2.1s + var(--b, 0) * 0.12s) both; }
+  .dfz-intro .dfz-logo .bands path:nth-child(2) { --b: 1; }
+  .dfz-intro .dfz-logo .bands path:nth-child(3) { --b: 2; }
+  .dfz-intro .dfz-wm .hw > span { animation: dfz-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(0.9s + var(--i) * 0.08s) both; }
+  .dfz-intro .dfz-wm .reel { animation: dfz-reel 1.1s cubic-bezier(0.65, 0, 0.35, 1) 2.2s both; }
+  .dfz-intro .dfz-wm .tail { animation: dfz-tail 1.1s cubic-bezier(0.65, 0, 0.35, 1) 2.2s both; }
+  .dfz-hero.is-restart *, .dfz-hero.is-restart *::after { animation: none !important; }
+}
+@keyframes dfz-ripple { from { --dfz-r: 0%; } }
+@keyframes dfz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dfz-trace-op { 0%, 80.6% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dfz-pop { from { transform: scale(0); } }
+@keyframes dfz-void { from { transform: scale(0.7, 0); } }
+@keyframes dfz-band { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dfz-rise { from { transform: translateY(115%) skewY(6deg); } }
+@keyframes dfz-reel { from { transform: translateY(-6.5em); } }
+@keyframes dfz-tail { from { transform: translateX(var(--dfz-tail, 0.1em)); } }
+
+/* Insight blocks (datafromzero case study): a numbered eyebrow, the finding, then "What I did" on an accent rule. */
+.case__sec > .insight__no { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); text-align: center; }
+.case__sec > .insight__no + .case__title { margin-top: var(--space-2); }
+.case__sec > .insight__move { padding: var(--space-4) var(--space-5); border-left: 2px solid var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--surface); font-size: var(--fs-base); line-height: var(--lh-copy); }
+.insight__move span { display: block; margin-bottom: var(--space-1); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.case__sec > p + .insight__move { margin-top: var(--space-5); }
+
+/* Strengths and trade-offs: two ruled columns from 48rem, stacked on phones. */
+.case__sec > .proscons { max-width: var(--prose-wide); display: grid; gap: var(--space-6); }
+@media (min-width: 48rem) { .case__sec > .proscons { grid-template-columns: 1fr 1fr; gap: var(--space-7); } }
+.proscons__col { padding-top: var(--space-4); border-top: 2px solid var(--border-strong); }
+.proscons__col.is-pro { border-top-color: var(--accent); }
+.proscons h4 { font-size: var(--fs-base); font-weight: 600; }
+.proscons ul { margin: var(--space-3) 0 0; padding-left: 1.2em; }
+.case__list { padding-left: 1.2em; }
+.case__title + .case__list { margin-top: var(--space-5); }
+.proscons li, .case__list li { margin-top: var(--space-2); font-size: var(--fs-base); line-height: var(--lh-copy); color: var(--text); }
+.case__list li { font-size: var(--fs-article); line-height: var(--lh-body); }
+.proscons li::marker, .case__list li::marker { color: var(--text-faint); }
+
 /* ==========================================================================
    MUSIC: one object card per mix (cover inset, title + SoundCloud icon link inside); note + button close the page
    ========================================================================== */

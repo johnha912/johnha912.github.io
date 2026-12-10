@@ -24,15 +24,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5CQP78SJK"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A free roadmap from spreadsheets to data jobs | Nguyen “John” Ha</title>
-<meta name="description" content="A case study: datafromzero, my free and open roadmap for people who only know spreadsheets. Four foundation stages and four career tracks, 208 lessons, version 1.0.0 archived on Zenodo with a DOI, and a mobile Lighthouse gate on every build.">
+<title>What stops a spreadsheet user from learning data? | Nguyen “John” Ha</title>
+<meta name="description" content="A case study told like a market research report: what I found about people who only know spreadsheets and want to learn data, and how those findings shaped datafromzero, my free roadmap. Six insights, the trade-offs, limitations and future work.">
 <link rel="canonical" href="https://johnha.info/tech/datafromzero/">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nguyen “John” Ha">
-<meta property="og:title" content="A free roadmap from spreadsheets to data jobs | Nguyen “John” Ha">
-<meta property="og:description" content="A case study: datafromzero, my free and open roadmap for people who only know spreadsheets. Four foundation stages and four career tracks, 208 lessons, version 1.0.0 archived on Zenodo with a DOI, and a mobile Lighthouse gate on every build.">
+<meta property="og:title" content="What stops a spreadsheet user from learning data? | Nguyen “John” Ha">
+<meta property="og:description" content="A case study told like a market research report: what I found about people who only know spreadsheets and want to learn data, and how those findings shaped datafromzero, my free roadmap. Six insights, the trade-offs, limitations and future work.">
 <meta property="og:url" content="https://johnha.info/tech/datafromzero/">
 <meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -48,9 +48,10 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="/assets/js/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A free roadmap from spreadsheets to data jobs","description":"A case study: datafromzero, my free and open roadmap for people who only know spreadsheets. Four foundation stages and four career tracks, 208 lessons, version 1.0.0 archived on Zenodo with a DOI, and a mobile Lighthouse gate on every build.","image":["https://johnha.info/assets/img/tech-datafromzero-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-10","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/datafromzero/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnha.info/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://johnha.info/tech/"},{"@type":"ListItem","position":3,"name":"A free roadmap from spreadsheets to data jobs","item":"https://johnha.info/tech/datafromzero/"}]}</script>
-<script src="/assets/js/case-charts.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What stops a spreadsheet user from learning data?","description":"A case study told like a market research report: what I found about people who only know spreadsheets and want to learn data, and how those findings shaped datafromzero, my free roadmap. Six insights, the trade-offs, limitations and future work.","image":["https://johnha.info/assets/img/tech-datafromzero-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-10","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/datafromzero/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnha.info/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://johnha.info/tech/"},{"@type":"ListItem","position":3,"name":"What stops a spreadsheet user from learning data?","item":"https://johnha.info/tech/datafromzero/"}]}</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("dfz-intro")}catch(e){}</script>
+<script src="/assets/js/dfz-hero.js" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,125 +92,104 @@
 
 <article class="case">
   <header class="case__head">
-    <h1 class="ed-title">A free roadmap from spreadsheets to data jobs</h1>
-    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, v1.0.0, November 2026 · 5&nbsp;min&nbsp;read</p>
+    <h1 class="ed-title">What stops a spreadsheet user from learning data?</h1>
+    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, personal project · 6&nbsp;min&nbsp;read</p>
   </header>
 
   <figure class="case__hero">
-    <div class="case__hero-art sq">
-      <img src="/assets/img/tech-datafromzero-1200.webp" srcset="/assets/img/tech-datafromzero-640.webp 640w, /assets/img/tech-datafromzero-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="The datafromzero home page: the heading From A1 to AI beside a database icon" fetchpriority="high">
+    <div class="case__hero-art sq dfz-hero" data-dfz-hero>
+      <div class="dfz-art" role="img" aria-label="The datafromzero logo draws itself beside the tagline From A1 to AI. A spreadsheet-style selection box lands on A1, then the 1 rolls into an I and the box slides to AI.">
+        <div class="dfz-dots"></div>
+        <div class="dfz-lockup" aria-hidden="true"><svg class="dfz-logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="trace" cx="50" cy="50" r="46" pathLength="1" transform="rotate(-90 50 50)"/><circle class="disc" cx="50" cy="50" r="46"/><path class="void" d="M29 31C29 17 71 17 71 31V69C71 83 29 83 29 69Z"/><g class="bands"><path pathLength="1" d="M29 31C29 45 71 45 71 31"/><path pathLength="1" d="M29 45C29 59 71 59 71 45"/><path pathLength="1" d="M29 59C29 73 71 73 71 59"/></g></svg><p class="dfz-wm"><span class="hw"><span style="--i:0">From</span></span> <span class="hw a1"><span style="--i:1">A1</span></span> <span class="hw"><span style="--i:2">to</span></span> <span class="hw"><span style="--i:3"><span class="ai">A<span class="roll"><span class="reel">I</span></span></span><span class="tail">.</span></span></span><span class="dfz-sel"><b></b></span></p></div>
+      </div>
+      <button type="button" class="dfz-replay" data-dfz-replay aria-label="Replay the intro animation"></button>
     </div>
     <figcaption>
-      <p>The datafromzero home page. A1 is the first cell of a spreadsheet, and that is where the roadmap starts.</p>
+      <p>The intro of the datafromzero home page, rebuilt for this page. A1 is the first cell of a spreadsheet, and that’s where the route starts.<span class="dfz-replay-hint"> Tap it to play again.</span></p>
       <p class="case__source">Source: <a href="https://datafromzero.github.io/" target="_blank" rel="noopener">datafromzero.github.io<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </figcaption>
   </figure>
 
   <section class="case__part" aria-labelledby="part-brief">
     <h2 class="case__part-title" id="part-brief">Brief</h2>
-    <p class="case__standfirst">I built datafromzero for people who know spreadsheets and nothing else yet. It’s free, it’s open, and it runs to 208 lessons across four foundation stages and four career tracks.</p>
+    <p class="case__standfirst">I came to data from business school and market research, so I treated datafromzero like a research project first. Who is the learner, what do they already know, and what keeps them from getting started?</p>
     <div class="case__credit">
-      <p>My personal project, built together with AI agents · Content CC BY 4.0, code MIT · <a href="https://datafromzero.github.io/" target="_blank" rel="noopener">Open the site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>My personal project, built together with AI agents · Free and open, CC BY 4.0 · <a href="https://datafromzero.github.io/" target="_blank" rel="noopener">Open the site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <a class="icon-star" href="https://github.com/datafromzero/datafromzero.github.io" target="_blank" rel="noopener" aria-label="Star datafromzero on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
     </div>
     <div class="case__sec">
       <h3 class="case__title">At a glance</h3>
       <dl class="stats">
-        <div><dt>208</dt><dd>lessons published, counted on November 25, 2026</dd></div>
-        <div><dt>8</dt><dd>stages and tracks, from Excel to ML and AI</dd></div>
-        <div><dt>≥ 90</dt><dd>mobile Lighthouse performance, enforced on every build</dd></div>
-        <div><dt>1.0.0</dt><dd>first release, archived on Zenodo with a DOI</dd></div>
+        <div><dt>$0</dt><dd>to read, practice and finish the whole route, with no account</dd></div>
+        <div><dt>1</dt><dd>fixed route from a spreadsheet to a data career</dd></div>
+        <div><dt>60%</dt><dd>of web page views in Vietnam, my home market, come from phones</dd></div>
+        <div><dt>96</dt><dd>mobile speed score of the home page, where other learning sites scored 10 to 65</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="case__part" aria-labelledby="part-method">
-    <h2 class="case__part-title" id="part-method">Method</h2>
+  <section class="case__part" aria-labelledby="part-research">
+    <h2 class="case__part-title" id="part-research">Research</h2>
     <div class="case__sec">
-      <h3 class="case__title">Four foundations, then a career</h3>
-      <p>Most of the people I write for know Microsoft Office and read on their phones. So the roadmap opens in Excel and Sheets and brings in one new tool at a time. Once you finish the four foundations, you choose a track.</p>
-      <ol class="flow" aria-label="The route">
-        <li>Excel and Sheets<span>22 lessons</span></li>
-        <li>SQL<span>39 lessons</span></li>
-        <li>Python<span>28 lessons</span></li>
-        <li>Advanced core<span>44 lessons</span></li>
-        <li class="is-key">Career track<span>pick one of four</span></li>
-      </ol>
+      <h3 class="case__title">How I looked at the market</h3>
+      <p>I started with desk research in mid-November 2026. I read the public course pages, syllabi and prices of the big data-learning platforms, job-posting samples, browser and network data for Vietnam, and ran a mobile speed test on 12 learning sites under a throttled mid-range phone profile. A week later I added a read of 106 entry-level job postings across four data careers.</p>
+      <p>Six findings shaped what I built.</p>
     </div>
-    <div class="case__sec">
-      <h3 class="case__title">Every lesson carries its own contract</h3>
-      <p>Each lesson has to list its objectives, prerequisites, time, level, review date and sources in its front matter. Leave one out and the build fails. CI also checks the prerequisite graph, so no lesson leans on something the reader hasn’t met yet. The SQL join lesson below even lists an Excel lesson as a prerequisite.</p>
-      <figure class="code">
-        <figcaption class="code__bar"><span>src/content/docs/sql/inner-join.mdx</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
-        <pre tabindex="0"><code>---
-<span class="tk-c"># trimmed: short_title, description, order and two prerequisites left out</span>
-<span class="tk-k">id</span>: <span class="tk-s">sql-inner-join</span>
-<span class="tk-k">title</span>: <span class="tk-s">'INNER JOIN: pairing rows on a key'</span>
-<span class="tk-k">stage</span>: <span class="tk-s">sql</span>
-<span class="tk-k">level</span>: <span class="tk-s">beginner</span>
-<span class="tk-k">duration</span>: <span class="tk-s">45</span>
-<span class="tk-k">objectives</span>:
-  - <span class="tk-s">Explain a join as pairing rows that share a key</span>
-  - <span class="tk-s">Write an INNER JOIN with table aliases</span>
-  - <span class="tk-s">Predict the output row count before running</span>
-  - <span class="tk-s">Detect and explain a row count that grew after a join</span>
-<span class="tk-k">prerequisites</span>:
-  - <span class="tk-s">sql-relational-model</span>
-  - <span class="tk-s">sql-group-by-having</span>
-  - <span class="tk-s">excel-xlookup</span>   <span class="tk-c"># a lesson can build on Excel</span>
-<span class="tk-k">datasets</span>:
-  - <span class="tk-s">cafe-sales</span>
-<span class="tk-k">reviewed</span>: <span class="tk-s">2026-11-19</span>
-<span class="tk-k">sources</span>:
-  - <span class="tk-k">title</span>: <span class="tk-s">'DuckDB documentation: Joins'</span>
-    <span class="tk-k">url</span>: <span class="tk-s">https://duckdb.org/docs/stable/sql/query_syntax/from#joins</span>
-<span class="tk-k">status</span>: <span class="tk-s">published</span>
----</code></pre>
-        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
-      </figure>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 01</p>
+      <h3 class="case__title">Free and deep never come together</h3>
+      <p>The paid platforms give away a first chapter or a first module and lock the rest. The free options are shallow, no longer updated, or maps that send you off to someone else’s paywall. Nobody offered a complete route, free, from the first lesson to a project you could show an employer.</p>
+      <p class="insight__move"><span>What I did</span>Everything is free in full. You don’t need an account to read any of it, and the lessons are CC BY 4.0, so a teacher can reuse them.</p>
     </div>
-    <div class="case__sec">
-      <h3 class="case__title">Fast on a phone, by rule</h3>
-      <p>The site runs on Astro and Starlight and deploys to GitHub Pages. Lesson pages carry no JavaScript of their own, only the framework’s. Lighthouse runs on mobile during every build, and a score under 90 for performance or 95 for accessibility fails it. Solutions sit in a plain disclosure under each exercise, so they still open with JavaScript turned off.</p>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 02</p>
+      <h3 class="case__title">Beginners want to know what comes first</h3>
+      <p>The question I saw beginners ask most was simply “what do I learn first?” The trap they named most was tutorial hell: weeks of jumping between courses with no order and no checkpoints.</p>
+      <p class="insight__move"><span>What I did</span>I picked one route and committed to it: Excel and Sheets, then SQL, then Python, then a shared core, then one of four careers. Every lesson lists what it builds on, and a button at the end takes you to the next lesson you haven’t finished.</p>
+    </div>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 03</p>
+      <h3 class="case__title">Entry-level jobs ask for Excel and SQL first</h3>
+      <p>In every job-posting sample I read, Excel and SQL took the top two spots, and Python came third for analyst roles. In one sample of 328 postings, 81% asked for Excel and 60% for SQL.</p>
+      <p class="insight__move"><span>What I did</span>The route starts where business people already are, in a spreadsheet, and treats SQL as one complete block before any Python. SQL runs right inside the lesson, with nothing to install.</p>
+    </div>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 04</p>
+      <h3 class="case__title">Statistics goes missing where beginners start</h3>
+      <p>The most popular beginner analyst certificate I looked at has no statistics course at all. Where statistics does show up, it sits behind a calculus course or in an advanced program.</p>
+      <p class="insight__move"><span>What I did</span>Statistics sits on the main route, in the shared core after Python, so every career inherits it instead of skipping it.</p>
+    </div>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 05</p>
+      <h3 class="case__title">The learner is on a phone</h3>
+      <p>In Vietnam, 60% of page views come from phones, and about 38% of mobile visits run iOS. In my lab speed test, the learning sites that loaded scored between 10 and 65 out of 100 on a throttled phone, and three sites never painted anything in six tries.</p>
+      <p class="insight__move"><span>What I did</span>I treated speed as a feature. Lesson pages carry almost no JavaScript, the build fails if mobile performance drops below 90, and Safari on iPhone is part of every test pass. The home page scored 96 and weighs 131 KB.</p>
+    </div>
+    <div class="case__sec insight">
+      <p class="insight__no">Insight 06</p>
+      <h3 class="case__title">Employers look at finished projects</h3>
+      <p>Hiring research kept landing on the same bar: three to five finished projects beat a stack of certificates, or two to three deep ones for data engineering. The postings added something new for 2026: juniors are asked to use AI assistants and to check what they produce.</p>
+      <p class="insight__move"><span>What I did</span>Each career ends in projects, and the Data Engineer track builds one pipeline repo a checkpoint at a time. You finish with work you can show. The completion page says openly that it isn’t a certificate.</p>
     </div>
   </section>
 
   <section class="case__part" aria-labelledby="part-outcome">
     <h2 class="case__part-title" id="part-outcome">Outcome</h2>
     <div class="case__sec">
-      <h3 class="case__title">208 lessons published</h3>
-      <p>The advanced core is the biggest stage, at 44 lessons. Among the tracks, Data Engineer is the biggest, at 31.</p>
-      <figure class="chart-figure" aria-labelledby="lessons-title">
-        <figcaption>
-          <p class="chart-figure__title" id="lessons-title">Lessons per stage and track</p>
-          <p class="chart-figure__sub">Counted from the live roadmap on November 25, 2026. Hover or tap a bar for its count.</p>
-        </figcaption>
-        <div class="chart cc-chart cc-chart--lessons" data-cc-chart="lessons" role="img" aria-label="Horizontal bar chart of lessons per stage: Excel and Sheets 22, SQL 39, Python 28, advanced core 44, then the career tracks: Data Analyst 18, Data Engineer 31, Data Scientist 16, ML / AI Engineer 10. The same numbers are in the table below."></div>
-        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table below.</p></noscript>
-        <details class="chart-table">
-          <summary>Show the data as a table</summary>
-          <table>
-            <caption class="visually-hidden">Lessons per stage and track</caption>
-            <thead><tr><th scope="col">Stage or track</th><th scope="col">Lessons</th><th scope="col">Kind</th></tr></thead>
-            <tbody><tr><th scope="row">Excel and Sheets</th><td>22</td><td>Foundation</td></tr><tr><th scope="row">SQL</th><td>39</td><td>Foundation</td></tr><tr><th scope="row">Python</th><td>28</td><td>Foundation</td></tr><tr><th scope="row">Advanced core</th><td>44</td><td>Foundation</td></tr><tr><th scope="row">Data Analyst</th><td>18</td><td>Career track</td></tr><tr><th scope="row">Data Engineer</th><td>31</td><td>Career track</td></tr><tr><th scope="row">Data Scientist</th><td>16</td><td>Career track</td></tr><tr><th scope="row">ML / AI Engineer</th><td>10</td><td>Career track</td></tr></tbody>
-          </table>
-        </details>
-        <p class="chart-figure__source">Source: datafromzero.github.io/start/</p>
-      </figure>
-      <p>I released version 1.0.0 on November 25, 2026 and archived it on Zenodo, so anyone can cite a lesson with the DOI 10.5281/zenodo.24523881.</p>
+      <h3 class="case__title">What changed while I built it</h3>
+      <p>A few plans didn’t survive contact with the work. I started with five careers and cut it to four, folding analytics engineering into Data Engineer and Data Analyst, because four is an easier choice for a beginner. I first planned to send learners elsewhere to run code; in November I put a SQL editor inside the lessons instead. And each career page now says up front how long the route takes, what you finish with and why there’s no certificate.</p>
     </div>
     <div class="case__sec">
-      <h3 class="case__title">The Data Engineer track builds one repo</h3>
-      <p>In the Data Engineer track you build one repo, <a href="https://github.com/datafromzero/de-pipeline-starter" target="_blank" rel="noopener">de-pipeline-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, a checkpoint at a time.</p>
-      <ol class="flow" aria-label="The Data Engineer checkpoints">
-        <li>Ingestion<span>API and files</span></li>
-        <li>Loads<span>incremental, idempotent</span></li>
-        <li class="is-key">Quality gates<span>checks on the data</span></li>
-        <li>Orchestration<span>Airflow</span></li>
-        <li>Models<span>dbt</span></li>
-        <li>Scale<span>Spark</span></li>
-      </ol>
-      <p>The ML / AI Engineer track works the same way with <a href="https://github.com/datafromzero/ml-starter" target="_blank" rel="noopener">ml-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+      <h3 class="case__title">Strengths and trade-offs</h3>
+      <div class="proscons"><div class="proscons__col is-pro"><h4>Strengths</h4><ul><li>Free in full, under an open license, and citable with a DOI.</li><li>One order, with a clear next lesson every time.</li><li>Fast on budget phones and slow networks.</li><li>Plain English, a glossary one tap away, and optional “Why it works” boxes for readers who want the reasoning.</li></ul></div><div class="proscons__col is-con"><h4>Trade-offs</h4><ul><li>No certificate and no mentor, so motivation is on the learner.</li><li>One author, so new lessons arrive at one person’s pace.</li><li>Only SQL runs in the page; Python and Excel practice opens in Colab and Google Sheets.</li><li>English only for now.</li></ul></div></div>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Limitations</h3>
+      <p>This is desk research. It reads public pages, job-posting samples and lab speed tests from a few days in November 2026, so it describes the market rather than my own readers. The posting samples are small and shift from year to year, and the speed scores come from a lab run on one machine, not from real visitors’ phones.</p>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Future work</h3>
+      <ul class="case__list"><li>Bring back the Vietnamese edition, which is paused for now.</li><li>Publish the Data Scientist lesson on the math behind the models (NumPy, from vectors to least squares), which is still a draft.</li><li>Run Python and Excel practice inside the page too. Lessons are already written so an in-page runner can be added without rewriting them.</li></ul>
     </div>
   </section>
 </article>
