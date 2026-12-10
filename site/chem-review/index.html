@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CHEM 30A Final Review</title>
+<meta name="description" content="Private study page for the CHEM 30A cumulative final: a 4-hour plan, notes, worked examples and quizzes for each skill, plus a 50-question mock final.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+@font-face{font-family:"Google Sans";src:url("/assets/fonts/google-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Google Sans Code";src:url("/assets/fonts/google-sans-code-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0a0b;--elev:#121215;--surface:rgb(255 255 255/.035);--surface-2:rgb(255 255 255/.065);--border:rgb(255 255 255/.09);--border-strong:rgb(255 255 255/.16);--text:#f4f4f5;--muted:#a8a8b1;--faint:#8a8a93;--accent:#34d399;--accent-ink:#0a0a0b;--accent-soft:rgb(52 211 153/.12);--warn:#e9a35b;--warn-soft:rgb(233 163 91/.12);--bad:#f87171;--bad-soft:rgb(248 113 113/.12);--glass:rgb(14 14 17/.72)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f5f3;--elev:#fff;--surface:rgb(0 0 0/.025);--surface-2:rgb(0 0 0/.045);--border:rgb(0 0 0/.08);--border-strong:rgb(0 0 0/.14);--text:#111113;--muted:#4f4f57;--faint:#66666e;--accent:#047857;--accent-ink:#fff;--accent-soft:rgb(4 120 87/.09);--warn:#a3561a;--warn-soft:rgb(163 86 26/.09);--bad:#b91c1c;--bad-soft:rgb(185 28 28/.08);--glass:rgb(246 245 243/.8)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 "Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+sub,sup{font-size:.72em;line-height:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.bar{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+header.bar .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{font-weight:700;text-decoration:none;color:var(--text);margin-right:auto;display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-size:.8rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;text-decoration:none;color:var(--text);font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.btn.icon{width:44px;padding:0}
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+h2{font-size:clamp(1.35rem,3.6vw,1.7rem);letter-spacing:-.01em;margin:36px 0 12px;line-height:1.2}
+h3{font-size:1.05rem;margin:0 0 8px}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.stat{padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:120px}
+.stat b{display:block;font-size:1.4rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+@media(min-width:40rem){.grid{grid-template-columns:1fr 1fr}}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;color:var(--text);min-height:72px}
+.card:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.card .num{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);font-weight:700}
+.card.done .num{background:var(--accent);color:var(--accent-ink)}
+.card .t{font-weight:700;line-height:1.3}
+.card .s{grid-column:2;color:var(--muted);font-size:.86rem;line-height:1.35}
+.card .sc{grid-row:1/span 2;grid-column:3;font-family:"Google Sans Code",ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+.panel{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:18px 18px 14px;margin:14px 0}
+.panel.trap{background:var(--warn-soft);border-color:color-mix(in oklab,var(--warn) 35%,transparent)}
+.panel.trap h3{color:var(--warn)}
+.panel.formula{background:var(--accent-soft);border-color:color-mix(in oklab,var(--accent) 30%,transparent)}
+ul.clean{margin:0;padding-left:1.1em}
+ul.clean li{margin:6px 0}
+.formula li{font-family:"Google Sans Code",ui-monospace,monospace;font-size:.92rem}
+.plan{display:grid;gap:8px;margin:12px 0}
+.block{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.block.now{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.block .tm{font-family:"Google Sans Code",ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+.block b{display:block}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 4px}
+.timer .clock{font-family:"Google Sans Code",ui-monospace,monospace;font-size:1.05rem}
+details.ex{border:1px solid var(--border);border-radius:14px;background:var(--surface);margin:10px 0}
+details.ex summary{cursor:pointer;padding:14px 16px;list-style:none;min-height:44px}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::before{content:"▸ ";color:var(--accent)}
+details.ex[open] summary::before{content:"▾ "}
+details.ex .ans{padding:0 16px 14px;border-top:1px dashed var(--border);padding-top:12px;color:var(--text)}
+details.ex .ans::before{content:"Solution — ";font-weight:700;color:var(--accent)}
+.q{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:16px;margin:12px 0}
+.q .qn{font-size:.8rem;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.q .qt{margin:4px 0 12px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--elev);cursor:pointer;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.right::after{content:"  ✓";color:var(--accent);font-weight:700}
+.opt.wrong::after{content:"  ✗";color:var(--bad);font-weight:700}
+.exp{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.exp b{color:var(--text)}
+.score{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:10px 14px;border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border-strong);margin:16px 0}
+.result{padding:16px;border-radius:16px;border:1px solid var(--accent);background:var(--accent-soft);margin:12px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
+.tag{color:var(--muted);margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.tabs a{min-height:44px}
+footer{color:var(--faint);font-size:.85rem;padding:32px 0 48px;border-top:1px solid var(--border);margin-top:40px}
+.hide{display:none!important}
+@media(max-width:30rem){.block{grid-template-columns:1fr;gap:2px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home"><i>Ch</i><span>CHEM 30A Final Review</span></a>
+  <a class="btn" href="#mocks">Mock finals</a>
+  <button class="btn icon" id="theme" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+
+<main class="wrap" id="app" tabindex="-1"></main>
+
+<div class="wrap"><footer>
+  Built from the CHEM 30A course materials (final-exam study guide, practice final, midterm reviews, homework and quizzes) and the <i>Introductory Chemistry</i> study guide. Progress and quiz scores are saved only in this browser.
+</footer></div>
+
+<script src="data.js"></script>
+<script src="exams.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.CHEM, app = document.getElementById("app");
+  var BLOCKS = [
+    {t:"0:00–0:50", h:"Learn", m:50},
+    {t:"0:50–2:00", h:"Worked examples", m:70},
+    {t:"2:00–3:10", h:"Practice from scratch", m:70},
+    {t:"3:10–4:00", h:"Quiz + error log", m:50}
+  ];
+
+  function fmt(s){
+    return String(s)
+      .replace(/\^\{([^}]*)\}/g,"<sup>$1</sup>")
+      .replace(/_\{([^}]*)\}/g,"<sub>$1</sub>")
+      .replace(/_(\d+)/g,"<sub>$1</sub>");
+  }
+  function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem("chem-review:"+k)); localStorage.setItem("chem-review:"+k,JSON.stringify(v)); }catch(e){ return null; } }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+  /* theme */
+  document.getElementById("theme").addEventListener("click",function(){
+    var n=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=n; try{localStorage.setItem("theme",n)}catch(e){}
+  });
+
+  var timerTick=null;
+
+  var EXAM=new Date("2026-12-09T18:30:00-08:00");
+  var CRAM=[["s12",40],["s1",35],["s3",30],["s10",35],["s11",35],["s6",30],["s8",35],["s4",30],["s7",30],["s2",20],["s14",30],["s5",20],["s13",20],["s9",15]];
+  function byId(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; }
+  function left(){
+    var ms=EXAM-Date.now(); if(ms<=0) return "The final has started. Good luck!";
+    var h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000);
+    return h+" h "+m+" min until the final (Wed Dec 9, 6:30 PM, Room 217)";
+  }
+  function home(){
+    var best=store("best")||{}, done=0, total=0;
+    D.forEach(function(c){ if(best[c.id]!=null){ done++; total+=best[c.id]; } });
+    var nq=D.reduce(function(a,c){return a+c.quiz.length+(c.exam||[]).length;},0);
+    var mins=CRAM.reduce(function(a,x){return a+x[1];},0);
+    var h='<section class="hero"><div class="eyebrow">CHEM 30A · cumulative final review</div>'+
+      '<h1>Master every skill on the final.</h1>'+
+      '<p class="lede">Built from the course Canvas: the final-exam study guide, the practice final, the midterm reviews and every homework and quiz. '+D.length+' skills, each a 4-hour session: learn the ideas, rework exam-style examples, practice from scratch, then a 10-question quiz. Finish with five 50-question mock finals in the same format as the real one.</p>'+
+      '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
+      '<div class="stats"><div class="stat"><b>'+D.length+' × 4 h</b><span>full mastery plan</span></div>'+
+      '<div class="stat"><b>'+nq+'</b><span>practice questions</span></div>'+
+      '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
+      (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
+      '</div></section>'+
+      '<div class="pager" style="justify-content:flex-start"><a class="btn primary" href="#mocks">Take a mock final</a></div>'+'<h2>Exam-day fast track (~'+Math.round(mins/60*10)/10+' h + 2 mock exams)</h2>'+
+      '<p class="tag">There isn\'t time for 4 hours per skill before Dec 9. This order follows the practice final\'s weighting, biggest sections first. For each skill: read Key ideas + Exam traps (10 min), cover and redo 2 worked examples, take the quiz, then re-read the explanation of every miss.</p>'+
+      '<div class="plan">'+
+      '<div class="block"><div class="tm">Start</div><div><b>Diagnostic</b>Take the <a href="#mock">50-question mock final</a> with no notes. Note which sections cost you points and spend extra time there.</div></div>'+
+      CRAM.map(function(x,i){ var c=byId(x[0]); if(!c) return ""; var b=best[c.id];
+        return '<div class="block"><div class="tm">'+(i+1)+' · '+x[1]+' min</div><div><b><a href="#'+c.id+'">'+fmt(c.title)+'</a></b>'+fmt(c.weight||"")+(b!=null?' · best quiz '+b+'/10':'')+'</div></div>'; }).join("")+
+      '<div class="block"><div class="tm">Last 1 h</div><div><b>Final check</b>Take a different mock final (there are five). Re-read the traps for any section under 80%. Then stop, eat, and bring a pencil, an eraser and a scientific calculator.</div></div>'+
+      '</div>'+
+      '<h2>The full 4-hour session for each skill</h2><div class="plan">'+
+      BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+
+        ["Read the key ideas, formulas and traps. Write a one-page summary sheet from memory.",
+         "Open each worked example, cover the solution, solve it yourself, then compare line by line.",
+         "Redo the problem types with new numbers; aim for speed and correct sig figs.",
+         "Take the 10-question quiz. Log every miss with the rule you broke; retake until 9/10+."][i]+'</div></div>';}).join("")+
+      '</div><h2>Skills</h2><div class="grid">'+
+      D.map(function(c){ var b=best[c.id];
+        return '<a class="card'+(b!=null&&b>=9?' done':'')+'" href="#'+c.id+'"><span class="num">'+c.n+'</span>'+
+        '<span class="t">'+fmt(c.title)+'</span><span class="s">'+c.ch+' · '+fmt(c.weight||"")+'</span>'+
+        '<span class="sc">'+(b!=null?b+'/10':'—')+'</span></a>'; }).join("")+
+      '</div><div class="pager"><a class="btn primary" href="#mocks">5 mock finals (50 questions each)</a></div>';
+    app.innerHTML=h;
+    timerTick=setInterval(function(){ var e=document.getElementById("countdown"); if(e) e.textContent=left(); },30000);
+  }
+
+  function quiz(container, items, key, onDone){
+    container.innerHTML="";
+    var answered=0, right=0, n=items.length;
+    var bar=el("div","score");
+    var label=el("span","",""); var reset=el("button","btn","Reset &amp; shuffle"); reset.type="button";
+    bar.appendChild(label); bar.appendChild(reset);
+    function upd(){ label.innerHTML="<b>"+right+"</b> correct · "+answered+"/"+n+" answered"; }
+    var list=el("div");
+    items.forEach(function(it,i){
+      var box=el("div","q");
+      box.appendChild(el("div","qn","Question "+(i+1)+(it.ch?" · Skill "+it.ch:"")));
+      box.appendChild(el("div","qt",fmt(it.q)));
+      var opts=el("div","opts"), exp=el("div","exp hide");
+      var order=shuffle(it.o.map(function(o,k){return {o:o,ok:k===0};}));
+      var btns=[];
+      order.forEach(function(x){
+        var b=el("button","opt",fmt(x.o)); b.type="button"; btns.push([b,x.ok]);
+        b.addEventListener("click",function(){
+          btns.forEach(function(p){ p[0].disabled=true; if(p[1]) p[0].classList.add("right"); });
+          if(!x.ok) b.classList.add("wrong"); else right++;
+          answered++;
+          exp.innerHTML="<b>"+(x.ok?"Correct.":"Not quite.")+"</b> "+fmt(it.e);
+          exp.classList.remove("hide"); upd();
+          if(answered===n) finish();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(exp); list.appendChild(box);
+    });
+    var res=el("div","result hide");
+    function finish(){
+      var pct=Math.round(right/n*100);
+      res.innerHTML="<h3>Score: "+right+"/"+n+" ("+pct+"%)</h3><p style='margin:0'>"+
+        (pct>=90?"Exam-ready on this material. Review your misses once more, then move on.":
+         pct>=70?"Close. Re-read the traps, redo the worked examples you missed, and retake.":
+         "Go back through the notes and worked examples, then retake after a short break.")+"</p>";
+      res.classList.remove("hide");
+      if(onDone) onDone(right);
+    }
+    reset.addEventListener("click",function(){ quiz(container, key==="mock"?pickMock():shuffle(items), key, onDone); container.scrollIntoView({block:"start"}); });
+    container.appendChild(list); container.appendChild(res); container.appendChild(bar); upd();
+  }
+
+  function chapter(c, idx){
+    var best=store("best")||{};
+    var h='<section class="hero"><div class="eyebrow">Skill '+(idx+1)+' of '+D.length+' · '+c.ch+' · '+fmt(c.weight||"")+'</div><h1>'+fmt(c.title)+'</h1><p class="tag">'+fmt(c.tag)+'</p>'+
+      '<nav class="tabs" aria-label="Sections"><a class="btn" href="#'+c.id+'/plan">Plan</a><a class="btn" href="#'+c.id+'/notes">Notes</a><a class="btn" href="#'+c.id+'/examples">Examples</a><a class="btn primary" href="#'+c.id+'/quiz">Quiz</a></nav></section>'+
+      '<h2 id="plan">4-hour plan</h2><div class="timer"><button class="btn" type="button" id="tstart">Start 4-hour session</button><button class="btn hide" type="button" id="treset">Reset timer</button><span class="clock" id="tclock"></span></div>'+
+      '<div class="plan" id="blocks">'+BLOCKS.map(function(b,i){return '<div class="block"><div class="tm">'+b.t+'</div><div><b>'+b.h+'</b>'+fmt(c.focus[i])+'</div></div>';}).join("")+'</div>'+
+      '<h2 id="notes">Key ideas</h2><div class="panel"><ul class="clean">'+c.concepts.map(function(x){return "<li>"+fmt(x)+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel formula"><h3>Formulas &amp; facts to memorize</h3><ul class="clean">'+c.formulas.map(function(x){return "<li>"+fmt(x)+"</li>";}).join("")+'</ul></div>'+
+      '<div class="panel trap"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+fmt(x)+"</li>";}).join("")+'</ul></div>'+
+      '<h2 id="examples">Worked examples</h2><p class="tag">Try each one first. Open it only to check.</p>'+
+      c.examples.map(function(x,i){return '<details class="ex"><summary><b>Example '+(i+1)+'.</b> '+fmt(x.q)+'</summary><div class="ans">'+fmt(x.a)+'</div></details>';}).join("")+
+      '<h2 id="quiz">Quiz · 10 questions</h2><p class="tag">Best score so far: '+(best[c.id]!=null?best[c.id]+'/10':'not taken yet')+'. Answers are shuffled every time.</p><div id="qbox"></div>'+
+      '<div class="pager">'+(idx>0?'<a class="btn" href="#'+D[idx-1].id+'">← Skill '+D[idx-1].n+'</a>':'<a class="btn" href="#home">← All skills</a>')+
+      (idx<D.length-1?'<a class="btn primary" href="#'+D[idx+1].id+'">Skill '+D[idx+1].n+' →</a>':'<a class="btn primary" href="#mock">Mock final →</a>')+'</div>';
+    app.innerHTML=h;
+    quiz(document.getElementById("qbox"), c.quiz, c.id, function(score){
+      var b=store("best")||{}; if(b[c.id]==null||score>b[c.id]){ b[c.id]=score; store("best",b); }
+    });
+    timer(c.id);
+  }
+
+  function timer(id){
+    var start=document.getElementById("tstart"), reset=document.getElementById("treset"), clock=document.getElementById("tclock");
+    var blocks=document.querySelectorAll("#blocks .block");
+    function paint(){
+      var t=store("timer-"+id); blocks.forEach(function(b){b.classList.remove("now");});
+      if(!t){ start.classList.remove("hide"); reset.classList.add("hide"); clock.textContent=""; return; }
+      start.classList.add("hide"); reset.classList.remove("hide");
+      var mins=Math.floor((Date.now()-t)/60000);
+      if(mins>=240){ clock.textContent="4 hours done. Take the quiz if you haven't."; return; }
+      var acc=0; for(var i=0;i<BLOCKS.length;i++){ acc+=BLOCKS[i].m; if(mins<acc){ blocks[i].classList.add("now"); break; } }
+      var left=240-mins; clock.textContent=Math.floor(mins/60)+"h "+(mins%60)+"m in · "+Math.floor(left/60)+"h "+(left%60)+"m left";
+    }
+    start.addEventListener("click",function(){ store("timer-"+id,Date.now()); paint(); });
+    reset.addEventListener("click",function(){ try{localStorage.removeItem("chem-review:timer-"+id)}catch(e){} paint(); });
+    paint(); timerTick=setInterval(paint,30000);
+  }
+
+  /* Same section weights as the instructor's 50-question practice final. */
+  var MIX={s1:5,s2:4,s3:5,s4:3,s5:2,s6:3,s7:4,s8:3,s9:0,s10:5,s11:5,s12:6,s13:2,s14:3};
+  function pickMock(){
+    var out=[];
+    D.forEach(function(c){
+      var k=MIX[c.id]||0; if(!k) return;
+      var pool=shuffle((c.exam||[]).filter(function(q){return !q.dep;})).concat(shuffle(c.quiz.filter(function(q){return !q.dep;})));
+      pool.slice(0,k).forEach(function(q){ out.push({q:q.q,o:q.o,e:q.e,ch:c.n}); });
+    });
+    return shuffle(out);
+  }
+  function mocks(){
+    var all=[{id:"mock",title:"Mock Final 1",note:"Random draw from the skill question bank; new questions on every reset."}].concat(window.EXAMS||[]);
+    app.innerHTML='<section class="hero"><div class="eyebrow">Final format · 50 questions each</div><h1>Mock finals</h1>'+
+      '<p class="lede">Five full-length practice finals, each weighted like the instructor\'s practice final: matter 4, measurement 5, atoms 5, nomenclature 5, Lewis 5, VSEPR 5, reactions 4, mole &amp; stoichiometry 6, gases 6, solutions &amp; acids/bases 5. Take them timed (about 90 minutes) and without notes. Aim for 45/50.</p></section>'+
+      '<div class="grid">'+all.map(function(m,i){ var b=store("best-"+m.id);
+        return '<a class="card'+(b!=null&&b>=45?' done':'')+'" href="#'+m.id+'"><span class="num">'+(i+1)+'</span><span class="t">'+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/50':'—')+'</span></a>'; }).join("")+
+      '</div><div class="pager"><a class="btn" href="#home">← All skills</a></div>';
+  }
+  function exam(m, idx){
+    var b=store("best-"+m.id), list=[{id:"mock"}].concat(window.EXAMS||[]), nxt=list[idx+1];
+    app.innerHTML='<section class="hero"><div class="eyebrow">Mock final '+(idx+1)+' of '+list.length+' · 50 questions</div><h1>'+(m.title||"Mock Final 1")+'</h1>'+
+      '<p class="lede">'+(m.note||"")+' Take it timed (about 90 minutes) and without notes.'+(b!=null?' Best so far: '+b+'/50.':'')+'</p></section><div id="qbox"></div>'+
+      '<div class="pager"><a class="btn" href="#mocks">← All mock finals</a>'+(nxt?'<a class="btn primary" href="#'+nxt.id+'">Mock Final '+(idx+2)+' →</a>':'')+'</div>';
+    var items=m.items?shuffle(m.items.map(function(q){ var c=byId(q.sec); return {q:q.q,o:q.o,e:q.e,ch:c?c.n:""}; })):pickMock();
+    quiz(document.getElementById("qbox"), items, m.id, function(s){ var p=store("best-"+m.id); if(p==null||s>p) store("best-"+m.id,s); });
+  }
+
+  function route(){
+    var h=location.hash.slice(1), parts=h.split("/"), id=parts[0];
+    var idx=D.findIndex(function(c){return c.id===id;});
+    if(app.dataset.view!==id && timerTick){ clearInterval(timerTick); timerTick=null; }
+    if(idx>=0){
+      if(app.dataset.view!==id){ chapter(D[idx],idx); app.dataset.view=id; }
+      var t=parts[1]&&document.getElementById(parts[1]); (t||app).scrollIntoView({block:"start"});
+      if(!t) window.scrollTo(0,0);
+    } else if(id==="mocks"){ mocks(); app.dataset.view="mocks"; window.scrollTo(0,0); }
+    else if(id==="mock"){ exam({id:"mock",title:"Mock Final 1",note:"Random draw from the skill question bank; every reset gives a new set."},0); app.dataset.view="mock"; window.scrollTo(0,0); }
+    else if(/^m\d$/.test(id) && (window.EXAMS||[]).some(function(m){return m.id===id;})){ var ex=window.EXAMS, k=ex.findIndex(function(m){return m.id===id;}); exam(ex[k],k+1); app.dataset.view=id; window.scrollTo(0,0); }
+    else { home(); app.dataset.view="home"; window.scrollTo(0,0); }
+  }
+  window.addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
