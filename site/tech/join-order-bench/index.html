@@ -142,7 +142,7 @@
       <h3 class="case__title">Taking the optimizer’s hands off the wheel</h3>
       <p>To time a join order the engine did not choose, each engine is told to run the JOIN nesting exactly as written: DuckDB with its join-order optimizer disabled, Postgres with join_collapse_limit set to 1.</p>
       <figure class="code">
-        <figcaption class="code__bar"><span>src/joinbench/bench.py</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
+        <figcaption class="code__bar"><span>src/joinbench/bench.py</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code><span class="tk-k">class</span> <span class="tk-f">DuckDB</span>:
     <span class="tk-k">def</span> <span class="tk-f">force_order</span>(self, on):
         self.con.execute(<span class="tk-s">"SET disabled_optimizers = 'join_order'"</span> <span class="tk-k">if</span> on
@@ -233,7 +233,7 @@
     <div class="case__sec">
       <h3 class="case__title">Three commands</h3>
       <figure class="code">
-        <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy>Copy</button></figcaption>
+        <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>uv sync --all-extras
 docker compose up -d   <span class="tk-c"># optional: Postgres 17</span>
 uv run joinbench all --sf 1 --postgres</code></pre>
@@ -245,7 +245,6 @@ uv run joinbench all --sf 1 --postgres</code></pre>
 </article>
 </main>
 
-<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-code-copy]");if(!b)return;var f=b.closest(".code"),s=f.querySelector("[data-code-copy-status]"),t=f.querySelector("pre").textContent;if(!navigator.clipboard){s.textContent="Copy is not available here; select the text instead.";return}navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";s.textContent="Copied to clipboard";setTimeout(function(){b.textContent="Copy";s.textContent=""},2000)},function(){s.textContent="Copy failed; select the text instead."})});</script>
 
 <footer class="footer">
   <div class="container footer__inner">

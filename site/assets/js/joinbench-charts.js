@@ -156,13 +156,14 @@
   let data = null, plotly = null;
   const drawn = new Set();
 
-  function render(el) {
+  // fresh: Reset view redraws from scratch, so every axis returns to the drawn ranges.
+  function render(el, fresh) {
     const t = THEMES[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
     const phone = el.clientWidth < PHONE;
     const { traces, layout } = BUILDERS[el.dataset.jbChart](data, t, phone);
-    window.Plotly[drawn.has(el) ? "react" : "newPlot"](el, traces, layout, {
+    window.Plotly[drawn.has(el) && !fresh ? "react" : "newPlot"](el, traces, layout, {
       displayModeBar: false, responsive: true, scrollZoom: false, doubleClick: phone ? false : "reset",
-    });
+    }).then(() => window.chartReset?.(el, () => render(el, true)));
     el.dataset.layout = phone ? "phone" : "desktop";
     drawn.add(el);
   }

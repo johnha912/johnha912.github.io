@@ -1442,7 +1442,7 @@ main { flex: 1; padding-top: var(--nav-h); }
 .project__more:active { transform: none; }
 .project__more[target] svg { transform: rotate(-45deg); }
 .project__more:focus-visible { outline-offset: 3px; }
-.icon-star { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text); transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.icon-star { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text); transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
 .icon-star svg { width: 20px; height: 20px; }
 .icon-star:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .project:has(:focus-visible) .project__title { text-decoration: underline 2px var(--accent); text-underline-offset: 0.18em; }
@@ -1532,15 +1532,22 @@ main { flex: 1; padding-top: var(--nav-h); }
 .flow li.is-key { border-top-color: var(--text); }
 .flow li span { display: block; margin-top: var(--space-1); font-family: var(--font-sans); font-weight: 400; color: var(--text-muted); }
 @media (min-width: 48rem) {
-  .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--space-4); }
+  .flow { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-4); }
   .flow li { padding-bottom: 0; }
 }
 
-/* Code: a bar with the file name and Copy, then a pre that scrolls inside its own box. Monochrome syntax. */
+/* Code: a slim header (file name left, icon-only copy right, like GitHub and Quarto), then a pre that scrolls
+   inside its own box. Monochrome syntax. The 32px copy button keeps a 44px hit area through ::before. */
 .code { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-elev); overflow: hidden; }
-.code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint); }
-.code__copy { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: background-color var(--dur-fast); }
-.code__copy:hover { background: var(--surface-hover); }
+.code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; padding: 0 6px 0 var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint); }
+.code__copy { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: var(--r-xs); background: transparent; color: var(--text-faint); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast); }
+.code__copy::before { content: ""; position: absolute; inset: -6px; }
+.code__copy svg { width: 16px; height: 16px; }
+.code__copy .i-check { display: none; }
+.code__copy:hover { color: var(--text); background: var(--surface-hover); border-color: var(--border); }
+.code__copy.is-copied { color: var(--accent); border-color: var(--border); }
+.code__copy.is-copied .i-copy { display: none; }
+.code__copy.is-copied .i-check { display: block; }
 .code pre { margin: 0; padding: var(--space-4); overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-sm); line-height: var(--lh-body); tab-size: 4; color: var(--text); }
 .code pre code { font: inherit; }
 .tk-k { color: var(--text); font-weight: 600; }
@@ -1555,6 +1562,9 @@ main { flex: 1; padding-top: var(--nav-h); }
 .results :is(th, td):nth-child(-n + 2) { text-align: left; }
 .results thead th { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; color: var(--text-faint); }
 .results tbody tr:last-child td { border-bottom: 0; }
+.results--one :is(th, td):nth-child(2) { text-align: right; }
+.results--wrap td:nth-child(2) { min-width: 12rem; white-space: normal; }
+.case__sec > .results__note { font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-faint); }
 .results td.is-best { color: var(--accent); font-weight: var(--fw-heavy); }
 .results__note { font-size: var(--fs-sm); line-height: var(--lh-copy); color: var(--text-faint); }
 .is-phone { display: inline; }
@@ -1567,11 +1577,27 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chart-figure .jb-chart--spread { min-height: 700px; }
 .chart-figure .jb-chart--model { min-height: 1040px; }
 .chart-figure .jb-chart--cards { min-height: 400px; }
+.chart-figure .cc-chart--lessons { min-height: 380px; }
+.chart-figure .cc-chart--falseKeeps { min-height: 340px; }
+.chart-figure .cc-chart--holdout { min-height: 380px; }
+.chart-figure .cc-chart--boundary { min-height: 420px; }
 @container (min-width: 640px) {
+  .chart-figure .cc-chart--lessons { min-height: 400px; }
+  .chart-figure .cc-chart--falseKeeps { min-height: 380px; }
+  .chart-figure .cc-chart--holdout { min-height: 440px; }
+  .chart-figure .cc-chart--boundary { min-height: 480px; }
   .chart-figure .jb-chart--spread { min-height: 720px; }
   .chart-figure .jb-chart--model { min-height: 640px; }
   .chart-figure .jb-chart--cards { min-height: 460px; }
 }
+
+/* Zoomable charts: "Reset view" appears at the chart's top right once the reader zooms or pans (site.js chartReset). */
+.chart-wrap { position: relative; }
+.chart-reset { position: absolute; top: var(--space-4); right: 0; z-index: 2; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--bg-elev); color: var(--text); font: inherit; font-size: var(--fs-xs); font-weight: 500; cursor: pointer; transition: background-color var(--dur-fast); }
+.chart-reset::before { content: ""; position: absolute; inset: -4px; }
+.chart-reset:hover { background: var(--surface-hover); }
+.chart-reset svg { width: 14px; height: 14px; }
+.chart-reset[hidden] { display: none; }
 
 /* ==========================================================================
    MUSIC: one object card per mix (cover inset, title + SoundCloud icon link inside); note + button close the page
