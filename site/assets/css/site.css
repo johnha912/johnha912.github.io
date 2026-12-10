@@ -1120,7 +1120,7 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chart-figure { container-type: inline-size; }
 .chart { min-height: 380px; margin-top: var(--space-4); }
 @container (min-width: 520px) { .chart { min-height: 460px; } }
-.chart-figure__source { margin-top: var(--space-4); font-size: var(--fs-xs); color: var(--text-faint) !important; }
+.chart-figure__source { margin-top: var(--space-4); text-align: center; font-size: var(--fs-xs); color: var(--text-faint) !important; }
 .chart-table { margin-top: var(--space-4); font-size: var(--fs-sm); }
 .chart-table summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--text-muted); font-weight: 500; }
 .chart-table summary:hover { color: var(--text); }
