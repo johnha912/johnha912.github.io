@@ -101,14 +101,14 @@
       <img src="/assets/img/tech-datafromzero-1200.webp" srcset="/assets/img/tech-datafromzero-640.webp 640w, /assets/img/tech-datafromzero-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="The datafromzero home page: the heading From A1 to AI beside a database icon" fetchpriority="high">
     </div>
     <figcaption>
-      <p>The datafromzero home page. Its tagline, <em>From A1 to AI</em>, is the whole route: from the first spreadsheet cell to machine learning.</p>
+      <p>The datafromzero home page. A1 is the first cell of a spreadsheet, and that is where the roadmap starts.</p>
       <p class="case__source">Source: <a href="https://datafromzero.github.io/" target="_blank" rel="noopener">datafromzero.github.io<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </figcaption>
   </figure>
 
   <section class="case__part" aria-labelledby="part-brief">
     <h2 class="case__part-title" id="part-brief">Brief</h2>
-    <p class="case__standfirst">I wrote datafromzero, a free and open roadmap for people who only know spreadsheets: four foundation stages, then four career tracks, 208 lessons in all.</p>
+    <p class="case__standfirst">I built datafromzero for people who know spreadsheets and nothing else yet. It’s free, it’s open, and it runs to 208 lessons across four foundation stages and four career tracks.</p>
     <div class="case__credit">
       <p>My personal project, built together with AI agents · Content CC BY 4.0, code MIT · <a href="https://datafromzero.github.io/" target="_blank" rel="noopener">Open the site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <a class="icon-star" href="https://github.com/datafromzero/datafromzero.github.io" target="_blank" rel="noopener" aria-label="Star datafromzero on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
@@ -128,7 +128,7 @@
     <h2 class="case__part-title" id="part-method">Method</h2>
     <div class="case__sec">
       <h3 class="case__title">Four foundations, then a career</h3>
-      <p>The reader knows Microsoft Office and most likely reads on a phone, so the route starts in Excel and Sheets and adds one tool at a time. After the four foundation stages, the reader picks a career track.</p>
+      <p>Most of the people I write for know Microsoft Office and read on their phones. So the roadmap opens in Excel and Sheets and brings in one new tool at a time. Once you finish the four foundations, you choose a track.</p>
       <ol class="flow" aria-label="The route">
         <li>Excel and Sheets<span>22 lessons</span></li>
         <li>SQL<span>39 lessons</span></li>
@@ -139,7 +139,7 @@
     </div>
     <div class="case__sec">
       <h3 class="case__title">Every lesson carries its own contract</h3>
-      <p>A lesson’s front matter must name its objectives, prerequisites, time, level, review date and sources. The build rejects a lesson with one missing, and CI checks the prerequisite graph, so a lesson can only build on what came before, Excel included.</p>
+      <p>Each lesson has to list its objectives, prerequisites, time, level, review date and sources in its front matter. Leave one out and the build fails. CI also checks the prerequisite graph, so no lesson leans on something the reader hasn’t met yet. The SQL join lesson below even lists an Excel lesson as a prerequisite.</p>
       <figure class="code">
         <figcaption class="code__bar"><span>src/content/docs/sql/inner-join.mdx</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>---
@@ -170,7 +170,7 @@
     </div>
     <div class="case__sec">
       <h3 class="case__title">Fast on a phone, by rule</h3>
-      <p>The site is built with Astro and Starlight and deployed to GitHub Pages. Lesson pages ship no JavaScript beyond the framework’s own, and a mobile Lighthouse run fails the build below 90 for performance or 95 for accessibility. Each exercise hides its solution in a native disclosure, so it works with JavaScript off.</p>
+      <p>The site runs on Astro and Starlight and deploys to GitHub Pages. Lesson pages carry no JavaScript of their own, only the framework’s. Lighthouse runs on mobile during every build, and a score under 90 for performance or 95 for accessibility fails it. Solutions sit in a plain disclosure under each exercise, so they still open with JavaScript turned off.</p>
     </div>
   </section>
 
@@ -178,7 +178,7 @@
     <h2 class="case__part-title" id="part-outcome">Outcome</h2>
     <div class="case__sec">
       <h3 class="case__title">208 lessons at version 1.0.0</h3>
-      <p>The advanced core is the largest stage; the Data Engineer track is the largest career track.</p>
+      <p>The advanced core is the biggest stage, at 44 lessons. Among the tracks, Data Engineer is the biggest, at 31.</p>
       <figure class="chart-figure" aria-labelledby="lessons-title">
         <figcaption>
           <p class="chart-figure__title" id="lessons-title">Lessons per stage and track</p>
@@ -196,11 +196,11 @@
         </details>
         <p class="chart-figure__source">Source: datafromzero.github.io/start/</p>
       </figure>
-      <p>Version 1.0.0 was released on November 25, 2026 and archived on Zenodo, so a lesson can be cited by its DOI, 10.5281/zenodo.24523881.</p>
+      <p>I released version 1.0.0 on November 25, 2026 and archived it on Zenodo, so anyone can cite a lesson with the DOI 10.5281/zenodo.24523881.</p>
     </div>
     <div class="case__sec">
       <h3 class="case__title">The Data Engineer track builds one repo</h3>
-      <p>The track grows one pipeline repo, <a href="https://github.com/datafromzero/de-pipeline-starter" target="_blank" rel="noopener">de-pipeline-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, checkpoint by checkpoint.</p>
+      <p>In the Data Engineer track you build one repo, <a href="https://github.com/datafromzero/de-pipeline-starter" target="_blank" rel="noopener">de-pipeline-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, a checkpoint at a time.</p>
       <ol class="flow" aria-label="The Data Engineer checkpoints">
         <li>Ingestion<span>API and files</span></li>
         <li>Loads<span>incremental, idempotent</span></li>
@@ -209,7 +209,7 @@
         <li>Models<span>dbt</span></li>
         <li>Scale<span>Spark</span></li>
       </ol>
-      <p>An ML starter, <a href="https://github.com/datafromzero/ml-starter" target="_blank" rel="noopener">ml-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, does the same for the ML / AI Engineer track.</p>
+      <p>The ML / AI Engineer track works the same way with <a href="https://github.com/datafromzero/ml-starter" target="_blank" rel="noopener">ml-starter <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
     </div>
   </section>
 </article>

@@ -102,16 +102,16 @@
       <img class="img-light" src="/assets/img/tech-keeploop-light-1200.webp" srcset="/assets/img/tech-keeploop-light-640.webp 640w, /assets/img/tech-keeploop-light-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="keeploop banner: Propose. Build. Audit. Keep only what is proven better. (light theme)" fetchpriority="high">
     </div>
     <figcaption>
-      <p>Propose, build, audit: keeploop keeps only the changes that are proven better.</p>
+      <p>The keeploop banner. Three roles do the work, and a number decides what stays.</p>
       <p class="case__source">Source: <a href="https://github.com/johnha912/keeploop" target="_blank" rel="noopener">keeploop on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </figcaption>
   </figure>
 
   <section class="case__part" aria-labelledby="part-brief">
     <h2 class="case__part-title" id="part-brief">Brief</h2>
-    <p class="case__standfirst">An AI agent saying “done” is not a measurement. keeploop keeps a change only if it beats the best score by more than the evaluation’s own measured noise; everything else is reverted, and the reason becomes a lesson.</p>
+    <p class="case__standfirst">AI coding agents are quick to say “done.” keeploop asks for a number instead. A change stays only if it beats the best score by more than the evaluation’s own noise; anything else gets reverted, and the reason is saved as a lesson.</p>
     <div class="case__credit">
-      <p>My open-source Python tool, built on Andrej Karpathy’s autoresearch idea · MIT license · <a href="https://pypi.org/project/keeploop/" target="_blank" rel="noopener">On PyPI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>My open-source Python tool, grown from Andrej Karpathy’s autoresearch idea · MIT license · <a href="https://pypi.org/project/keeploop/" target="_blank" rel="noopener">On PyPI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <a class="icon-star" href="https://github.com/johnha912/keeploop" target="_blank" rel="noopener" aria-label="Star keeploop on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
     </div>
     <div class="case__sec">
@@ -128,8 +128,8 @@
   <section class="case__part" aria-labelledby="part-method">
     <h2 class="case__part-title" id="part-method">Method</h2>
     <div class="case__sec">
-      <h3 class="case__title">One change, one number, one verdict</h3>
-      <p>The AI you already use plays every role. An Analyst writes one hypothesis card with a rule that would reject it, an Engineer makes exactly that change, code gates and the user’s evaluate.py check it, and an Auditor reads the real diff in a fresh context. Only <code>kl keep</code> commits.</p>
+      <h3 class="case__title">One change at a time</h3>
+      <p>No model runs inside keeploop. The AI you already use takes each role in turn. An Analyst writes a hypothesis card, including the result that would prove it wrong. An Engineer makes that one change. Code gates and your own evaluate.py check it, and an Auditor reads the actual diff in a fresh context. Only <code>kl keep</code> can commit.</p>
       <ol class="flow" aria-label="One cycle">
         <li>Analyst<span>writes one card</span></li>
         <li>Engineer<span>makes the change</span></li>
@@ -140,8 +140,8 @@
     </div>
     <div class="case__sec">
       <h3 class="case__title">Noise is the bar</h3>
-      <p>The same change can score differently twice. keeploop measures that noise from baseline runs before the loop starts, and a change must beat the best score by more than two standard deviations. Then the lower of its score and one confirm re-run must still clear the bar.</p>
-      <p>Works with Claude Code, Codex, Cursor and Gemini CLI. Try the loop offline, with no AI and no key, in a few seconds:</p>
+      <p>Run the same evaluation twice and you can get two different scores. So before the loop starts, keeploop scores the baseline a few times and measures the spread. A change has to beat the best score by more than two standard deviations, then do it again on a confirm re-run, where the lower of the two scores is the one that counts.</p>
+      <p>It works with Claude Code, Codex, Cursor and Gemini CLI. To watch the loop without any AI or API key, run the offline demo:</p>
       <figure class="code">
         <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>git clone https://github.com/johnha912/keeploop.git &amp;&amp; cd keeploop
@@ -156,15 +156,15 @@ cycle 4: crash  metric=None  best=0.992000  tokens=3510  lesson=L-001
 run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metric: 1.000000</code></pre>
         <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
       </figure>
-      <p>The mock is a scripted stand-in for a real AI: it shows how the loop works, not how good a model is. Every keep is a real git commit.</p>
+      <p>The demo swaps the AI for a scripted mock, so it shows the mechanics rather than how capable any model is. Each keep is still a real git commit.</p>
     </div>
   </section>
 
   <section class="case__part" aria-labelledby="part-outcome">
     <h2 class="case__part-title" id="part-outcome">Outcome</h2>
     <div class="case__sec">
-      <h3 class="case__title">Fewer false keeps, at a price</h3>
-      <p>A naive keep-if-better loop and keeploop ran the same 20 proposals against the same noisy evaluation, a random 1,000 of 10,000 cases per call, on 25 seeds fixed before the run. A 5,000-case holdout the loop never saw scored the result.</p>
+      <h3 class="case__title">Fewer lucky keeps, a few missed gains</h3>
+      <p>To test the keep rule, I ran keeploop and a plain keep-if-better loop on the same 20 proposals. The evaluation was noisy on purpose: each call scored a random 1,000 of 10,000 cases. I fixed 25 seeds before running anything, then scored the end result on a 5,000-case holdout that neither loop ever saw.</p>
       <div class="table-scroll" role="region" aria-label="Naive loop against keeploop, mean over 25 seeds, scrolls sideways" tabindex="0">
         <table class="results results--one">
           <caption class="visually-hidden">Naive loop against keeploop, mean over 25 seeds</caption>
@@ -178,11 +178,11 @@ run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metr
           </tbody>
         </table>
       </div>
-      <p class="results__note"><span class="is-phone">Swipe the table sideways if it is cut off. </span>Green marks the better side per row. keeploop discards some true gains that land inside the noise.</p>
+      <p class="results__note"><span class="is-phone">Swipe the table sideways if it is cut off. </span>Green marks the better result in each row. keeploop pays for its caution: some genuine gains land inside the noise and get thrown away.</p>
       <figure class="chart-figure" aria-labelledby="keeps-title">
         <figcaption>
           <p class="chart-figure__title" id="keeps-title">Changes kept with no true gain, seed by seed</p>
-          <p class="chart-figure__sub">One dot per loop and seed. On 16 of 25 seeds keeploop kept none.</p>
+          <p class="chart-figure__sub">One dot per loop and seed. keeploop kept none on 16 of the 25 seeds.</p>
         </figcaption>
         <div class="chart cc-chart cc-chart--falseKeeps" data-cc-chart="falseKeeps" role="img" aria-label="Dot chart over 25 seeds: the naive loop kept between 1 and 4 changes with no true gain on every seed; keeploop kept none on 16 seeds and at most 3. The same numbers are in the table below."></div>
         <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table below.</p></noscript>
@@ -199,17 +199,17 @@ run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metr
       <figure class="chart-figure" aria-labelledby="holdout-title">
         <figcaption>
           <p class="chart-figure__title" id="holdout-title">Holdout gain, naive against keeploop</p>
-          <p class="chart-figure__sub">Each dot is one seed. Above the dotted line, keeploop ended with the bigger gain on data it never saw.</p>
+          <p class="chart-figure__sub">Each dot is one seed. Dots above the dotted line are seeds where keeploop gained more on data it never saw.</p>
         </figcaption>
         <div class="chart cc-chart cc-chart--holdout" data-cc-chart="holdout" role="img" aria-label="Scatter chart of holdout gain per seed, naive loop on the x axis and keeploop on the y axis, with a dotted equal-gain line. 15 seeds sit above the line, 1 on it and 9 below it."></div>
         <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table below.</p></noscript>
         <p class="chart-figure__source">Source: keeploop docs/proof/sweep.tsv</p>
       </figure>
-      <p>Seed by seed, keeploop’s holdout gain was higher on 15 of 25 seeds, equal on 1 and lower on 9, including seed 1, the run fixed as the headline before the sweep.</p>
+      <p>keeploop finished with the bigger holdout gain on 15 of the 25 seeds, tied on 1 and came out behind on 9. Seed 1, the run I picked as the headline before the sweep, is one of those nine.</p>
     </div>
     <div class="case__sec">
       <h3 class="case__title">When not to use it</h3>
-      <p>When there is no automatic score, when the score takes days to arrive, when the work is not in git, or when every change needs an expert’s sign-off.</p>
+      <p>Skip it when nothing can score the work automatically, when a score takes days to come back, when the work isn’t in git, or when every change needs an expert to sign off.</p>
     </div>
   </section>
 </article>

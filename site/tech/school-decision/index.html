@@ -101,16 +101,16 @@
       <img src="/assets/img/tech-school-decision-1200.webp" srcset="/assets/img/tech-school-decision-640.webp 640w, /assets/img/tech-school-decision-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="Scatter chart: startup ecosystem rank against crime rate, with San Jose, Austin, Los Angeles and San Diego in the safe, top-startup corner" fetchpriority="high">
     </div>
     <figcaption>
-      <p>Startup rank against crime rate for every city with both. Four cities land in the safe, top-startup corner.</p>
+      <p>Startup rank against crime rate for every city that has both. Four cities land in the corner that is safe and good for startups.</p>
       <p class="case__source">Source: <a href="https://github.com/johnha912/mini-wrangling-for-school-decision" target="_blank" rel="noopener">mini-wrangling-for-school-decision on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </figcaption>
   </figure>
 
   <section class="case__part" aria-labelledby="part-brief">
     <h2 class="case__part-title" id="part-brief">Brief</h2>
-    <p class="case__standfirst">Robert has finished military service and wants an IT or MIS program in a safe city with a strong startup scene. I joined crime, university and startup-ranking data to cut 7,804 universities to 23 candidates in 4 cities.</p>
+    <p class="case__standfirst">The scenario: Robert has left the military and wants to study IT or MIS somewhere safe, urban and good for startups. I combined crime, university and startup-ranking data and narrowed 7,804 universities to 23 candidates in four cities.</p>
     <div class="case__credit">
-      <p>A self-initiated personal project, not coursework. I chose the scenario, datasets and criteria and wrote the original analysis; Claude Code refactored it into a package, CLI, charts, app, tests and CI.</p>
+      <p>A personal project I took on myself, not coursework. I picked the scenario, datasets and criteria and wrote the first analysis; Claude Code then helped turn it into a package with a CLI, charts, an app, tests and CI.</p>
       <a class="icon-star" href="https://github.com/johnha912/mini-wrangling-for-school-decision" target="_blank" rel="noopener" aria-label="Star Mini Wrangling on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
     </div>
     <div class="case__sec">
@@ -128,7 +128,7 @@
     <h2 class="case__part-title" id="part-method">Method</h2>
     <div class="case__sec">
       <h3 class="case__title">Five rules, all from the data</h3>
-      <p>Every threshold is a percentile computed with <code>quantile()</code>, never a hard-coded number, so a rule can change from one command-line option or one slider in the Dash app.</p>
+      <p>None of the thresholds are typed in by hand. Each one is a percentile worked out with <code>quantile()</code>, so you can change a rule from the command line or with a slider in the Dash app.</p>
       <div class="table-scroll" role="region" aria-label="The decision rules, scrolls sideways" tabindex="0">
         <table class="results results--wrap">
           <caption class="visually-hidden">The decision rules</caption>
@@ -151,8 +151,8 @@
       </ol>
     </div>
     <div class="case__sec">
-      <h3 class="case__title">A score that means what it says</h3>
-      <p>Both scores sit on a 0 to 1 scale, so the weights mean what they say. Every school in a city shares the city’s score, so within a city schools are ordered by their share of CS / IT degrees.</p>
+      <h3 class="case__title">One score per city</h3>
+      <p>Safety and startup strength are each scaled from 0 to 1 before they are weighted, so a 0.4 weight really is 40 percent. Every school in a city gets that city’s score, so inside a city I rank schools by the share of their degrees that are in CS or IT.</p>
       <figure class="code">
         <figcaption class="code__bar"><span>composite score</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>composite     = 0.4 × safety_score + 0.6 × startup_score
@@ -160,6 +160,7 @@ safety_score  = 1 − (city’s crime-rate percentile among all cities)
 startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
         <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
       </figure>
+      <p>Trying stricter rules takes one command:</p>
       <figure class="code">
         <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>python -m school_decision --safety-percentile 0.25 --startup-percentile 0.5 --safety-weight 0.7</code></pre>
@@ -172,7 +173,7 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
     <h2 class="case__part-title" id="part-outcome">Outcome</h2>
     <div class="case__sec">
       <h3 class="case__title">Four cities pass every rule</h3>
-      <p>Of the 33 cities with both a crime rate and a startup rank, four sit in the safe, top-startup corner. 1,682 urban universities offer a CS / IT bachelor’s; 23 of them are in those four cities.</p>
+      <p>33 cities have both a crime rate and a startup rank, and four of them make it into the safe, top-startup corner. Of the 1,682 urban universities with a CS or IT bachelor’s, 23 are in those four cities.</p>
       <figure class="chart-figure" aria-labelledby="boundary-title">
         <figcaption>
           <p class="chart-figure__title" id="boundary-title">Safety against startup rank</p>
@@ -202,12 +203,12 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
           </tbody>
         </table>
       </div>
-      <p>Austin, San Jose and Los Angeles stay on the list whenever the safety rule is at the median or looser. San Diego is the only city that survives a stricter 25th-percentile rule.</p>
+      <p>Tightening the safety rule shows how solid each pick is. Austin, San Jose and Los Angeles hold on as long as the cutoff is the median or looser. Only San Diego survives a 25th-percentile cutoff.</p>
     </div>
     <div class="case__sec">
       <h3 class="case__title">Fixing the original script</h3>
-      <p>My first version returned 60 rows, with duplicates. It treated a missing property-crime rate as zero, which made Denver and Houston look safe, and joined on city name alone. The rewrite drops incomplete rows, joins on city and state, and de-duplicates on the university ID.</p>
-      <p>Two limits remain: universities match a metro’s main city only, so suburban schools drop out, and the university data is a 2013 College Scorecard snapshot, so a school’s current status needs checking before anyone applies.</p>
+      <p>My first script returned 60 rows, some of them duplicates. It counted a missing property-crime rate as zero, which made Denver and Houston look safe, and it matched cities by name only. The rewrite drops incomplete rows, matches on city and state, and removes duplicate universities by their ID.</p>
+      <p>Two gaps are still there. Only a metro’s main city is matched, so suburban campuses fall out. And the university data is a 2013 College Scorecard snapshot, so check that a school is still running before you apply.</p>
     </div>
   </section>
 </article>
