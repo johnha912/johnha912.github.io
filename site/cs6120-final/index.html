@@ -197,7 +197,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 <script>
 (function(){
   "use strict";
-  var D = window.CS, EX = window.EXAMS || [], START = window.START || "", app = document.getElementById("app"), NS = "cs6120-final:";
+  var D = window.CS, EX = window.EXAMS || [], MK = EX.filter(function(m){return !m.sample;}), START = window.START || "", app = document.getElementById("app"), NS = "cs6120-final:";
   var BLOCKS = [
     {t:"0:00–0:50", h:"Learn", m:50},
     {t:"0:50–2:00", h:"Worked examples", m:70},
@@ -211,9 +211,9 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     ["Fri Dec 11", [["s6","",120],["s9","",120],["s8","",60],["s3","",45],["s7","",60]]],
     ["Sat Dec 12", [["s10","",60],["s11","",45],["#w2","Mock Exam 2, timed",180],["#misses","Grade it, then retry your misses",60]]],
     ["Sun Dec 13", [["#w3","Mock Exam 3, timed",180],["","Grade it; full 4-hour session on the weakest skill if time allows",120],["#formulas","Formula sheet + every Exam traps box",60]]],
-    ["Mon Dec 14 (morning)", [["#w4","Mock Exam 4 or 5: only the problems for your weakest skills",120],["#misses","Retry your misses one last time",30],["","Eat, rest, arrive early",0]]]
+    ["Mon Dec 14 (morning)", [["#sample","Redo the instructor\'s sample quizzes (closest to the real exam)",120],["#w4","Mock Exam 4 or 5: weakest skills only, if time allows",60],["#misses","Retry your misses one last time",30],["","Eat, rest, arrive early",0]]]
   ];
-  var PANIC = [["#start","Start here: the step templates only",45],["s1","",90],["s4","",60],["s5","",60],["s6","",60],["s9","",60],["#w1","Mock Exam 1, timed",180],["#formulas","Formula sheet + traps",30]];
+  var PANIC = [["#start","Start here: the step templates only",45],["s1","",90],["s4","",60],["s5","",60],["s6","",60],["s9","",60],["#sample","Instructor\x27s sample quizzes, timed",180],["#formulas","Formula sheet + traps",30]];
   var KEY = {};
   D.forEach(function(c){ c.quiz.concat(c.exam||[]).forEach(function(q,i){ q.key=c.id+"-"+i; KEY[q.key]={q:q.q,o:q.o,e:q.e,ch:c.n,key:q.key}; }); });
   function missItems(){ var m=store("miss")||{}; return shuffle(Object.keys(m).filter(function(k){return KEY[k];}).map(function(k){return KEY[k];})); }
@@ -269,11 +269,11 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     var h='<section class="hero"><div class="eyebrow">CS6120 Natural Language Processing · Fall 2026 final</div>'+
       '<h1>Master every skill on the final.</h1>'+
       '<p class="lede">'+D.length+' skills from the slides, recordings, assignments and labs, plus five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
-      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
+      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#sample">Instructor\'s sample quizzes</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
       '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
       '<div class="stats"><div class="stat"><b>'+D.length+'</b><span>skills</span></div>'+
       '<div class="stat"><b>'+nq+'</b><span>quiz questions</span></div>'+
-      '<div class="stat"><b>'+EX.length+'</b><span>written mock exams</span></div>'+
+      '<div class="stat"><b>'+MK.length+'</b><span>written mock exams</span></div>'+
       '<div class="stat"><b>'+done+'/'+D.length+'</b><span>quizzes taken</span></div>'+
       (done?'<div class="stat"><b>'+Math.round(total/done*10)+'%</b><span>average best score</span></div>':'')+
       '</div></section>'+
@@ -396,9 +396,9 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 
   function mocks(){
     app.innerHTML='<section class="hero"><div class="eyebrow">Written format · show all work · 180 minutes each</div><h1>Mock exams</h1>'+
-      '<p class="lede">Five original exams in the format of the instructor\'s quiz packet: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part. Full = correct method and result; Half = correct method with a slip, or a correct result without the key step; Zero = wrong method or blank. After grading, the score-by-skill table tells you what to review.</p></section>'+
+      '<p class="lede">The instructor\'s own sample (Quizzes 1–6, marked ★), then five original exams in the same format: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part. Full = correct method and result; Half = correct method with a slip, or a correct result without the key step; Zero = wrong method or blank. After grading, the score-by-skill table tells you what to review.</p></section>'+
       '<div class="grid">'+EX.map(function(m,i){ var b=store("best-"+m.id);
-        return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+(i+1)+'</span><span class="t">'+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
+        return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+(m.sample?'★':MK.indexOf(m)+1)+'</span><span class="t">'+(m.sample?'<span class="tag">Sample from the instructor</span><br>':'')+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
       '<a class="card" href="#mix"><span class="num">+</span><span class="t">Quick-fire drill</span><span class="s">33 multiple-choice questions drawn from all skills; new set on every reset.</span><span class="sc">'+(store("best-mix")!=null?store("best-mix")+'/33':'—')+'</span></a>'+
       '<a class="card" href="#misses"><span class="num">↺</span><span class="t">Retry my misses</span><span class="s">Every quiz question you got wrong and have not yet answered correctly.</span><span class="sc">'+missItems().length+'</span></a>'+
       '</div><div class="pager"><a class="btn" href="#home">← All skills</a></div>';
@@ -406,8 +406,8 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 
   function written(m, idx){
     var key="grade-"+m.id, g=store(key)||{};
-    var h='<section class="hero"><div class="eyebrow">Mock exam '+(idx+1)+' of '+EX.length+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
-      '<p class="lede">'+m.note+' Closed book, no calculator, show all work. Budget about '+(Math.round(m.minutes/m.total*10)/10)+' minutes per point. Open a solution only after you have written your own answer.</p>'+
+    var h='<section class="hero"><div class="eyebrow">'+(m.sample?'Sample from the instructor':'Mock exam '+(MK.indexOf(m)+1)+' of '+MK.length)+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
+      '<p class="lede">'+(m.sample?'<span class="panel trap" style="display:block;margin:0 0 10px;padding:10px 14px"><b>Instructor\'s sample.</b> Questions from the instructor\'s “CS6120 Quizzes 1–6 Exam Preparation” packet. The solutions are unofficial.</span>':'')+m.note+' Closed book, no calculator, show all work. Budget about '+(Math.round(m.minutes/m.total*10)/10)+' minutes per point. Open a solution only after you have written your own answer.</p>'+
       '<div class="pager noprint" style="justify-content:flex-start;margin:12px 0 0"><button class="btn" type="button" id="pq">Print questions</button><button class="btn" type="button" id="pk">Print with solutions</button></div></section>'+
       TIMERHTML("Start "+m.minutes+"-minute timer","stick");
     m.problems.forEach(function(p,pi){
@@ -507,7 +507,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
           SECS.map(function(s){ return '<a href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+
           c.examples.map(function(x,i){ return '<a href="#'+c.id+'/ex-'+(i+1)+'"><span class="clamp">Example '+(i+1)+': '+x.q+'</span></a>'; }).join("")+
           '</div></details>'; }).join("")+
-      '<h4>Mock exams</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", i+1); }).join("")+
+      '<h4>Mock exams</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", m.sample?"★":MK.indexOf(m)+1); }).join("")+
       '<p class="empty">Tip: press <span class="kbd">/</span> anywhere to search.</p>';
   }
   function esc(s){ return s.replace(/[&<>]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[ch];}); }
