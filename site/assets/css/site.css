@@ -1478,7 +1478,6 @@ main { flex: 1; padding-top: var(--nav-h); }
 .case a:not([class]):is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 
 .case__head { width: min(100% - 2 * var(--gutter), var(--prose)); margin-inline: auto; padding-top: var(--space-7); text-align: center; }
-.case__head .breadcrumb { justify-content: center; }
 .case__head .byline { margin-top: var(--space-4); }
 @media (min-width: 60rem) { .case__head { padding-top: var(--space-9); } }
 
