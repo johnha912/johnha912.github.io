@@ -66,6 +66,9 @@
     { t: "datafromzero", u: "/tech/#datafromzero", s: "Tech", k: "roadmap learn data excel sql python data engineer astro" },
     { t: "keeploop", u: "/tech/#keeploop", s: "Tech", k: "ai coding assistant claude code codex cursor gemini evaluation metric keep revert pypi pipx python" },
     { t: "Mini Wrangling for a School Decision", u: "/tech/#school-decision", s: "Tech", k: "pandas data wrangling pipeline crime universities startup veteran dash" },
+    { t: "A free roadmap from spreadsheets to data jobs", u: "/tech/datafromzero/", s: "Tech", k: "case study datafromzero roadmap lessons excel sql python astro starlight lighthouse zenodo doi data engineer" },
+    { t: "Can a number keep an AI coding agent honest?", u: "/tech/keeploop/", s: "Tech", k: "case study keeploop noise keep gate holdout seeds autoresearch evaluation" },
+    { t: "Where should a veteran study IT?", u: "/tech/school-decision/", s: "Tech", k: "case study mini wrangling pandas crime startup rank universities shortlist decision" },
     { t: "Coffee Blog", u: "/coffee-blog/", s: "Coffee", k: "coffee lover brew guides recipes" },
     { t: "Pour Over / Flash Brew", u: "/coffee-blog/pour-over-flash-brew/", s: "Coffee", k: "v60 japanese iced coffee bloom pour" },
     { t: "AeroPress", u: "/coffee-blog/aeropress/", s: "Coffee", k: "inverted immersion pressure" },
@@ -227,6 +230,54 @@
       frame.focus();
     });
   });
+
+  /* ---------- Code blocks: icon-only copy; the icon turns into a check for two seconds ---------- */
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-code-copy]");
+    if (!btn) return;
+    const fig = btn.closest(".code"), status = fig.querySelector("[data-code-copy-status]");
+    const say = (m) => { if (status) status.textContent = m; };
+    if (!navigator.clipboard) return say("Copy is not available here; select the text instead.");
+    navigator.clipboard.writeText(fig.querySelector("pre").textContent).then(() => {
+      btn.classList.add("is-copied");
+      btn.setAttribute("aria-label", "Copied");
+      say("Copied to clipboard");
+      clearTimeout(btn.copyTimer);
+      btn.copyTimer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        btn.setAttribute("aria-label", "Copy code");
+        say("");
+      }, 2000);
+    }, () => say("Copy failed; select the text instead."));
+  });
+
+  /* ---------- Zoomable Plotly charts: "Reset view" shows once the view differs from the drawn one ----------
+     Chart scripts call chartReset(el, redraw) after every draw; newPlot drops listeners, so this re-binds. */
+  window.chartReset = (el, redraw) => {
+    let wrap = el.parentElement;
+    if (!wrap.classList.contains("chart-wrap")) {
+      wrap = document.createElement("div");
+      wrap.className = "chart-wrap";
+      el.before(wrap);
+      wrap.append(el);
+    }
+    let btn = wrap.querySelector(".chart-reset");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chart-reset";
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset view';
+      wrap.append(btn);
+    }
+    const view = () => Object.keys(el._fullLayout || {})
+      .filter((k) => /^[xy]axis\d*$/.test(k)).map((k) => `${k}:${el._fullLayout[k].range}`).join("|");
+    const drawn = view();
+    btn.hidden = true;
+    // Keep keyboard focus on the chart when the button hides itself.
+    btn.onclick = () => { wrap.tabIndex = -1; wrap.focus({ preventScroll: true }); btn.hidden = true; redraw(); };
+    el.removeAllListeners?.("plotly_relayout");
+    el.on?.("plotly_relayout", () => { btn.hidden = view() === drawn; });
+  };
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });

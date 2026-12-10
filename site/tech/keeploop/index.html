@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) with Consent Mode v2: no analytics cookies until the visitor opts in -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    var consent = JSON.parse(localStorage.getItem('cookie-consent') || 'null');
+    if (consent && consent.v === 1 && consent.analytics && Date.now() - consent.ts < 31536000000) {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-F5CQP78SJK');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F5CQP78SJK"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can a number keep an AI coding agent honest? | Nguyen “John” Ha</title>
+<meta name="description" content="A case study: keeploop, my open-source Python tool that keeps an AI agent’s change only if it beats the best score by more than the evaluation’s own noise. Over 25 seeds it kept 0.44 changes with no true gain per run, against 2.76 for a naive loop.">
+<link rel="canonical" href="https://johnha.info/tech/keeploop/">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nguyen “John” Ha">
+<meta property="og:title" content="Can a number keep an AI coding agent honest? | Nguyen “John” Ha">
+<meta property="og:description" content="A case study: keeploop, my open-source Python tool that keeps an AI agent’s change only if it beats the best score by more than the evaluation’s own noise. Over 25 seeds it kept 0.44 changes with no true gain per run, against 2.76 for a naive loop.">
+<meta property="og:url" content="https://johnha.info/tech/keeploop/">
+<meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nguyen “John” Ha, MSCS at Northeastern University with a data engineering focus">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/ai-income-lab/*"}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can a number keep an AI coding agent honest?","description":"A case study: keeploop, my open-source Python tool that keeps an AI agent’s change only if it beats the best score by more than the evaluation’s own noise. Over 25 seeds it kept 0.44 changes with no true gain per run, against 2.76 for a naive loop.","image":["https://johnha.info/assets/img/tech-keeploop-dark-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-10","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/keeploop/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnha.info/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://johnha.info/tech/"},{"@type":"ListItem","position":3,"name":"Can a number keep an AI coding agent honest?","item":"https://johnha.info/tech/keeploop/"}]}</script>
+<script src="/assets/js/case-charts.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <button class="icon-btn burger" type="button" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="burger__bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="brand" href="/">
+      <span class="brand__logo" aria-hidden="true"><span class="brand__mark"></span></span>
+      <span class="brand__name">Nguyen “John” Ha</span>
+    </a>
+    <nav class="nav__links" id="site-menu" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/tech/">Tech</a></li>
+        <li class="has-menu">
+          <a href="/coffee-blog/">Coffee Blog</a>
+          <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="coffee-menu"><span class="visually-hidden">Show brew guides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="submenu" id="coffee-menu">
+            <li><a href="/coffee-blog/pour-over-flash-brew/">Pour Over / Flash Brew</a></li>
+            <li><a href="/coffee-blog/aeropress/">AeroPress</a></li>
+            <li><a href="/coffee-blog/espresso/">Espresso</a></li>
+            <li><a href="/coffee-blog/vietnamese-phin/">Vietnamese Phin</a></li>
+          </ul>
+        </li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="https://www.instagram.com/johnha.ns/" target="_blank" rel="noopener">Photography<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search this site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark mode" data-theme-toggle><span class="theme-switch__thumb" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="case">
+  <header class="case__head">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">keeploop</li></ol></nav>
+    <h1 class="ed-title">Can a number keep an AI coding agent honest?</h1>
+    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, v0.3.5, December 2026 · 6&nbsp;min&nbsp;read</p>
+  </header>
+
+  <figure class="case__hero">
+    <div class="case__hero-art sq">
+      <img class="img-dark" src="/assets/img/tech-keeploop-dark-1200.webp" srcset="/assets/img/tech-keeploop-dark-640.webp 640w, /assets/img/tech-keeploop-dark-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="keeploop banner: Propose. Build. Audit. Keep only what is proven better. (dark theme)" fetchpriority="high">
+      <img class="img-light" src="/assets/img/tech-keeploop-light-1200.webp" srcset="/assets/img/tech-keeploop-light-640.webp 640w, /assets/img/tech-keeploop-light-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, calc(100vw - 2rem)" width="1200" height="750" alt="keeploop banner: Propose. Build. Audit. Keep only what is proven better. (light theme)" fetchpriority="high">
+    </div>
+    <figcaption>
+      <p>The keeploop banner. Three roles do the work, and a number decides what stays.</p>
+      <p class="case__source">Source: <a href="https://github.com/johnha912/keeploop" target="_blank" rel="noopener">keeploop on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </figcaption>
+  </figure>
+
+  <section class="case__part" aria-labelledby="part-brief">
+    <h2 class="case__part-title" id="part-brief">Brief</h2>
+    <p class="case__standfirst">AI coding agents are quick to say “done.” keeploop asks for a number instead. A change stays only if it beats the best score by more than the evaluation’s own noise; anything else gets reverted, and the reason is saved as a lesson.</p>
+    <div class="case__credit">
+      <p>My open-source Python tool, grown from Andrej Karpathy’s autoresearch idea · MIT license · <a href="https://pypi.org/project/keeploop/" target="_blank" rel="noopener">On PyPI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <a class="icon-star" href="https://github.com/johnha912/keeploop" target="_blank" rel="noopener" aria-label="Star keeploop on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">At a glance</h3>
+      <dl class="stats">
+        <div><dt>0.44</dt><dd>changes kept with no true gain per run, against 2.76 for a naive loop</dd></div>
+        <div><dt>best + 2σ</dt><dd>the bar a change must clear before it is committed</dd></div>
+        <div><dt>0</dt><dd>dependencies, no telemetry, no API keys</dd></div>
+        <div><dt>2</dt><dd>commands a cycle in a coding agent: kl next, kl try</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="case__part" aria-labelledby="part-method">
+    <h2 class="case__part-title" id="part-method">Method</h2>
+    <div class="case__sec">
+      <h3 class="case__title">One change at a time</h3>
+      <p>No model runs inside keeploop. The AI you already use takes each role in turn. An Analyst writes a hypothesis card, including the result that would prove it wrong. An Engineer makes that one change. Code gates and your own evaluate.py check it, and an Auditor reads the actual diff in a fresh context. Only <code>kl keep</code> can commit.</p>
+      <ol class="flow" aria-label="One cycle">
+        <li>Analyst<span>writes one card</span></li>
+        <li>Engineer<span>makes the change</span></li>
+        <li>Code gates<span>fence, secrets, size</span></li>
+        <li>evaluate.py<span>prints one number</span></li>
+        <li class="is-key">Keep gate<span>best + 2σ, or reset</span></li>
+      </ol>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Noise is the bar</h3>
+      <p>Run the same evaluation twice and you can get two different scores. So before the loop starts, keeploop scores the baseline a few times and measures the spread. A change has to beat the best score by more than two standard deviations, then do it again on a confirm re-run, where the lower of the two scores is the one that counts.</p>
+      <p>It works with Claude Code, Codex, Cursor and Gemini CLI. To watch the loop without any AI or API key, run the offline demo:</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>git clone https://github.com/johnha912/keeploop.git &amp;&amp; cd keeploop
+python prepare.py
+python run.py --mock --iterations 5</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+      <figure class="code">
+        <figcaption class="code__bar"><span>output</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>cycle 3: discard  metric=0.942  best=0.992000  tokens=2820
+cycle 4: crash  metric=None  best=0.992000  tokens=3510  lesson=L-001
+run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metric: 1.000000</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+      <p>The demo swaps the AI for a scripted mock, so it shows the mechanics rather than how capable any model is. Each keep is still a real git commit.</p>
+    </div>
+  </section>
+
+  <section class="case__part" aria-labelledby="part-outcome">
+    <h2 class="case__part-title" id="part-outcome">Outcome</h2>
+    <div class="case__sec">
+      <h3 class="case__title">Fewer lucky keeps, a few missed gains</h3>
+      <p>To test the keep rule, I ran keeploop and a plain keep-if-better loop on the same 20 proposals. The evaluation was noisy on purpose: each call scored a random 1,000 of 10,000 cases. I fixed 25 seeds before running anything, then scored the end result on a 5,000-case holdout that neither loop ever saw.</p>
+      <div class="table-scroll" role="region" aria-label="Naive loop against keeploop, mean over 25 seeds, scrolls sideways" tabindex="0">
+        <table class="results results--one">
+          <caption class="visually-hidden">Naive loop against keeploop, mean over 25 seeds</caption>
+          <thead><tr><th scope="col">Mean over 25 seeds</th><th scope="col">Naive</th><th scope="col">keeploop</th></tr></thead>
+          <tbody>
+          <tr><td>Changes kept with no true gain</td><td>2.76</td><td class="is-best">0.44</td></tr>
+          <tr><td>Loop’s own score over the holdout</td><td>+0.017</td><td class="is-best">+0.005</td></tr>
+          <tr><td>Changes discarded despite a true gain</td><td class="is-best">1.28</td><td>2.64</td></tr>
+          <tr><td>Holdout gain, median</td><td>+0.130</td><td class="is-best">+0.135</td></tr>
+          <tr><td>Holdout gain, mean</td><td class="is-best">+0.129</td><td>+0.107</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results__note"><span class="is-phone">Swipe the table sideways if it is cut off. </span>Green marks the better result in each row. keeploop pays for its caution: some genuine gains land inside the noise and get thrown away.</p>
+      <figure class="chart-figure" aria-labelledby="keeps-title">
+        <figcaption>
+          <p class="chart-figure__title" id="keeps-title">Changes kept with no true gain, seed by seed</p>
+          <p class="chart-figure__sub">One dot per loop and seed. keeploop kept none on 17 of the 25 seeds.</p>
+        </figcaption>
+        <div class="chart cc-chart cc-chart--falseKeeps" data-cc-chart="falseKeeps" role="img" aria-label="Dot chart over 25 seeds: the naive loop kept between 1 and 4 changes with no true gain on every seed; keeploop kept none on 17 seeds and at most 3. The same numbers are in the table below."></div>
+        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table below.</p></noscript>
+        <details class="chart-table">
+          <summary>Show the data as a table</summary>
+          <table>
+            <caption class="visually-hidden">Per-seed results</caption>
+            <thead><tr><th scope="col">Seed</th><th scope="col">Naive, no-gain keeps</th><th scope="col">keeploop, no-gain keeps</th><th scope="col">Naive holdout gain</th><th scope="col">keeploop holdout gain</th></tr></thead>
+            <tbody><tr><th scope="row">1</th><td>2</td><td>0</td><td>+0.1352</td><td>+0.0020</td></tr><tr><th scope="row">2</th><td>4</td><td>1</td><td>+0.1206</td><td>+0.1352</td></tr><tr><th scope="row">3</th><td>4</td><td>3</td><td>+0.1346</td><td>+0.1300</td></tr><tr><th scope="row">4</th><td>4</td><td>0</td><td>+0.1270</td><td>+0.1430</td></tr><tr><th scope="row">5</th><td>3</td><td>0</td><td>+0.1316</td><td>+0.1352</td></tr><tr><th scope="row">6</th><td>2</td><td>0</td><td>+0.1394</td><td>+0.0480</td></tr><tr><th scope="row">7</th><td>1</td><td>0</td><td>+0.1292</td><td>+0.1430</td></tr><tr><th scope="row">8</th><td>4</td><td>2</td><td>+0.1270</td><td>+0.1430</td></tr><tr><th scope="row">9</th><td>1</td><td>0</td><td>+0.1312</td><td>+0.1430</td></tr><tr><th scope="row">10</th><td>2</td><td>1</td><td>+0.1292</td><td>+0.1300</td></tr><tr><th scope="row">11</th><td>4</td><td>0</td><td>+0.1206</td><td>+0.1430</td></tr><tr><th scope="row">12</th><td>3</td><td>1</td><td>+0.1282</td><td>+0.1312</td></tr><tr><th scope="row">13</th><td>2</td><td>1</td><td>+0.1312</td><td>+0.1346</td></tr><tr><th scope="row">14</th><td>2</td><td>0</td><td>+0.1362</td><td>+0.0480</td></tr><tr><th scope="row">15</th><td>3</td><td>0</td><td>+0.1346</td><td>+0.1352</td></tr><tr><th scope="row">16</th><td>3</td><td>0</td><td>+0.0846</td><td>+0.1352</td></tr><tr><th scope="row">17</th><td>1</td><td>0</td><td>+0.1430</td><td>+0.0480</td></tr><tr><th scope="row">18</th><td>1</td><td>1</td><td>+0.1352</td><td>+0.1352</td></tr><tr><th scope="row">19</th><td>4</td><td>1</td><td>+0.1258</td><td>+0.0412</td></tr><tr><th scope="row">20</th><td>3</td><td>0</td><td>+0.1300</td><td>+0.1452</td></tr><tr><th scope="row">21</th><td>4</td><td>0</td><td>+0.1238</td><td>+0.0000</td></tr><tr><th scope="row">22</th><td>3</td><td>0</td><td>+0.1292</td><td>+0.1352</td></tr><tr><th scope="row">23</th><td>4</td><td>0</td><td>+0.1316</td><td>+0.0888</td></tr><tr><th scope="row">24</th><td>1</td><td>0</td><td>+0.1410</td><td>+0.0576</td></tr><tr><th scope="row">25</th><td>4</td><td>0</td><td>+0.1198</td><td>+0.1430</td></tr></tbody>
+          </table>
+        </details>
+        <p class="chart-figure__source">Source: keeploop docs/proof/sweep.tsv</p>
+      </figure>
+      <figure class="chart-figure" aria-labelledby="holdout-title">
+        <figcaption>
+          <p class="chart-figure__title" id="holdout-title">Holdout gain, naive against keeploop</p>
+          <p class="chart-figure__sub">Each dot is one seed. Dots above the dotted line are seeds where keeploop gained more on data it never saw.</p>
+        </figcaption>
+        <div class="chart cc-chart cc-chart--holdout" data-cc-chart="holdout" role="img" aria-label="Scatter chart of holdout gain per seed, naive loop on the x axis and keeploop on the y axis, with a dotted equal-gain line. 15 seeds sit above the line, 1 on it and 9 below it."></div>
+        <noscript><p class="chart-figure__sub">Turn on JavaScript to see the interactive chart; the same numbers are in the table under the chart above.</p></noscript>
+        <p class="chart-figure__source">Source: keeploop docs/proof/sweep.tsv</p>
+      </figure>
+      <p>keeploop finished with the bigger holdout gain on 15 of the 25 seeds, tied on 1 and came out behind on 9. Seed 1, the run I picked as the headline before the sweep, is one of those nine.</p>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">When not to use it</h3>
+      <p>Skip it when nothing can score the work automatically, when a score takes days to come back, when the work isn’t in git, or when every change needs an expert to sign off.</p>
+    </div>
+  </section>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
+    <p>© <span data-year>2026</span> Nguyen 'John' Ha</p>
+    <ul class="footer__links">
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><button type="button" data-consent-open>Cookie settings</button></li>
+    </ul>
+  </div>
+</footer>
+
+<section class="consent" data-consent hidden aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <div class="consent__card sq">
+    <div class="consent__head">
+      <span class="consent__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.6A9 9 0 1 1 11.4 3a3.5 3.5 0 0 0 4.4 4.4 3.5 3.5 0 0 0 5.2 5.2z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="15" r=".8" fill="currentColor" stroke="none"/></svg></span>
+      <div>
+        <h2 class="consent__title" id="consent-title">Your privacy choices</h2>
+        <p class="consent__desc" id="consent-desc">I use Google Analytics cookies to see which pages are read and improve the site. No ads, and your data is never sold. You can change your choice any time. <a href="/privacy/">Privacy policy</a></p>
+      </div>
+    </div>
+    <div class="consent__prefs" data-consent-prefs hidden>
+      <div class="consent__opt">
+        <span><strong>Strictly necessary</strong><small>Remembers your theme and this cookie choice on your device. Always on.</small></span>
+        <input type="checkbox" class="switch" checked disabled aria-label="Strictly necessary storage, always on">
+      </div>
+      <label class="consent__opt">
+        <span><strong>Analytics</strong><small>Google Analytics 4: pages viewed, referring site, device type, and approximate location.</small></span>
+        <input type="checkbox" class="switch" role="switch" data-consent-analytics>
+      </label>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="consent__link" data-consent-customize aria-expanded="false">Customize</button>
+      <button type="button" class="btn btn--primary" data-consent-reject>Reject all</button>
+      <button type="button" class="btn btn--ghost" data-consent-save hidden>Save choices</button>
+      <button type="button" class="btn btn--primary" data-consent-accept>Accept all</button>
+    </div>
+  </div>
+</section>
+
+<dialog class="search" data-search aria-label="Search this site">
+  <div class="search__bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="search__input" type="search" placeholder="Search pages, projects, brew guides…" aria-label="Search" aria-controls="search-results" autocomplete="off" spellcheck="false">
+    <kbd class="kbd">Esc</kbd>
+  </div>
+  <ul class="search__results" id="search-results" role="listbox" data-search-results></ul>
+</dialog>
+</body>
+</html>
