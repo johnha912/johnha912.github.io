@@ -538,8 +538,14 @@ main { flex: 1; padding-top: var(--nav-h); }
 @media (min-width: 60rem) {
   .burger { display: none; }
   .brand__name { font-size: var(--fs-base); }
+  /* Option D (owner 2026-12-11): brand left, quiet links centered, actions right. The grid keeps
+     the links centered when there is room and never lets them overlap the brand when there isn't. */
+  .nav__inner { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .nav__inner > .brand { justify-self: start; }
+  .nav__inner > .nav__actions { justify-self: end; margin-left: 0; }
   .nav__links { display: block; }
   .nav__links > ul { display: flex; align-items: center; gap: var(--space-1); }
+  .nav__links a[aria-current="page"] { background: none; font-weight: 600; }
   .has-menu { position: relative; display: flex; align-items: center; }
   .has-menu > a { padding-right: var(--space-1); }
   /* The chevron stays 26px wide in the layout; its hit area reaches 44px over the link's own
