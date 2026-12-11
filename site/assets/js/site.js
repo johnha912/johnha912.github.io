@@ -66,7 +66,7 @@
     { t: "datafromzero", u: "/tech/#datafromzero", s: "Tech", k: "roadmap learn data excel sql python data engineer astro" },
     { t: "keeploop", u: "/tech/#keeploop", s: "Tech", k: "ai coding assistant claude code codex cursor gemini evaluation metric keep revert pypi pipx python" },
     { t: "Mini Wrangling for a School Decision", u: "/tech/#school-decision", s: "Tech", k: "pandas data wrangling pipeline crime universities startup veteran dash" },
-    { t: "What stops a spreadsheet user from learning data?", u: "/tech/datafromzero/", s: "Tech", k: "case study datafromzero market research insights beginners roadmap excel sql phone speed free open learning limitations future work" },
+    { t: "What stops a spreadsheet user from learning data?", u: "/tech/datafromzero/", s: "Tech", k: "case study datafromzero market research insights report exhibits sources vietnam mobile page speed lighthouse job postings sql python ai beginners roadmap limitations future work" },
     { t: "Can a number keep an AI coding agent honest?", u: "/tech/keeploop/", s: "Tech", k: "case study keeploop noise keep gate holdout seeds autoresearch evaluation" },
     { t: "Where should a veteran study IT?", u: "/tech/school-decision/", s: "Tech", k: "case study mini wrangling pandas crime startup rank universities shortlist decision" },
     { t: "Coffee Blog", u: "/coffee-blog/", s: "Coffee", k: "coffee lover brew guides recipes" },
