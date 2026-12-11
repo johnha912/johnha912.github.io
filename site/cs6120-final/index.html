@@ -68,9 +68,10 @@ details.ex summary::-webkit-details-marker{display:none}
 details.ex summary::before{content:"▸ ";color:var(--accent)}
 details.ex[open] summary::before{content:"▾ "}
 details.ex .ans{padding:0 16px 14px;border-top:1px dashed var(--border);padding-top:12px;color:var(--text)}
-details.vid .vidbox{padding:0 16px 14px}
-details.vid .vidnote{margin:10px 0 0;color:var(--muted);font-size:.92rem}
-details.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
+.vid{margin:18px 0 4px;padding:14px 16px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.vid h4{margin:0 0 4px;font-size:1.05rem}
+.vid .vidnote{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
 details.ex .ans::before{content:"Solution — ";font-weight:700;color:var(--accent)}
 .q{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:16px;margin:12px 0}
 .q .qn{font-size:.8rem;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -194,8 +195,8 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="data.js"></script>
-<script src="exams.js"></script>
+<script src="data.js?v=20261211"></script>
+<script src="exams.js?v=20261211"></script>
 <script src="start.js"></script>
 <script>
 (function(){
@@ -423,9 +424,9 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
           '<div class="grade" role="group" aria-label="Grade part '+String.fromCharCode(97+ki)+'" data-id="'+id+'" data-pts="'+pt.pts+'">'+
           [["Full",1],["Half",0.5],["Zero",0]].map(function(o){ return '<button type="button" data-v="'+o[1]+'" aria-pressed="'+(v===o[1])+'">'+o[0]+'</button>'; }).join("")+'</div></div>';
       });
-      if(p.video) h+='<details class="ex vid noprint"><summary>Video walkthrough · '+p.video.min+' min · watch after you try it (shows every solution)</summary>'+
-        '<div class="vidbox"><video controls preload="none" playsinline width="1280" height="720" poster="'+p.video.poster+'" src="'+p.video.src+'" aria-label="Video walkthrough: '+p.title+'"></video>'+
-        '<p class="vidnote">Beginner-friendly English walkthrough with captions: why each step works, the traps, and which skill to review.</p></div></details>';
+      if(p.video) h+='<section class="vid noprint" aria-label="Video walkthrough: '+p.title+'"><h4>▶ Video walkthrough · '+p.video.min+' min</h4>'+
+        '<p class="vidnote">Try the quiz first: the video shows every solution. English, with captions: why each step works, the traps, and which skill to review.</p>'+
+        '<video controls preload="none" playsinline width="1280" height="720" poster="'+p.video.poster+'" src="'+p.video.src+'"></video></section>';
       h+='</div>';
     });
     h+='<div id="wbreak"></div><div class="score"><span id="wscore"></span><button class="btn" type="button" id="wclear">Clear grades</button></div>'+
