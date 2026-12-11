@@ -346,8 +346,9 @@ main { flex: 1; padding-top: var(--nav-h); }
     transform 320ms var(--ease-spring);
 }
 .brand__mark {
-  width: 34px;
-  height: 34px;
+  /* The mask is padded and centered on the avatar's circle, so it fills the whole 40px logo. */
+  width: 40px;
+  height: 40px;
   background: currentColor;
   -webkit-mask: url("/assets/img/logo-mark-96.png") center / contain no-repeat;
   mask: url("/assets/img/logo-mark-96.png") center / contain no-repeat;
