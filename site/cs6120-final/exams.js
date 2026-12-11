@@ -11,6 +11,7 @@ window.EXAMS = [
     "sec": "s1",
     "title": "Quiz 1 · Multi-class logistic regression",
     "pts": 30,
+    "video": {"src": "video/quiz1.mp4", "poster": "video/quiz1-poster.jpg", "min": "7½"},
     "q": "Softmax classification: input $x\\in\\mathbb R^d$, $K$ classes, weight matrix $W$, no bias. $z = Wx$, $$\\hat y_k = \\frac{\\exp(z_k)}{\\sum_{j=1}^K\\exp(z_j)} = P(y = k\\mid x; W).$$ The true label is a one-hot vector $y\\in\\{0,1\\}^K$ and the loss for one example is $\\mathcal L(W) = -\\sum_{k=1}^K y_k\\log\\hat y_k$. Helpful: $\\frac{\\partial\\,\\text{softmax}(a_i)}{\\partial a_k} = s_i(1-s_i)$ if $i = k$, and $-s_is_k$ if $i\\ne k$.",
     "parts": [
      {
@@ -39,6 +40,7 @@ window.EXAMS = [
     "sec": "s4",
     "title": "Quiz 2 · Minimum edit distance and autocorrect",
     "pts": 24,
+    "video": {"src": "video/quiz2.mp4", "poster": "video/quiz2-poster.jpg", "min": "7½"},
     "q": "Source “intention”, target “execution”. Costs: insertion 1, deletion 1, substitution 2. $D(i,j)$ is the minimum edit distance between the first $i$ characters of intention and the first $j$ characters of execution.",
     "parts": [
      {
@@ -62,6 +64,7 @@ window.EXAMS = [
     "sec": "s5",
     "title": "Quiz 3 · Probabilistic language modeling",
     "pts": 30,
+    "video": {"src": "video/quiz3.mp4", "poster": "video/quiz3-poster.jpg", "min": "7½"},
     "q": "Maximum likelihood unless stated otherwise.",
     "parts": [
      {
@@ -85,6 +88,7 @@ window.EXAMS = [
     "sec": "s6",
     "title": "Quiz 4 · The probabilistic foundations of word2vec",
     "pts": 25,
+    "video": {"src": "video/quiz4.mp4", "poster": "video/quiz4-poster.jpg", "min": "7½"},
     "q": "Skip-gram with negative sampling (Mikolov et al. 2013), center word $w$, context word $c$: $$J(\\theta) = \\log\\sigma(v_c^\\top v_w) + \\sum_{n=1}^{k}\\log\\sigma(-v_n^\\top v_w).$$ The packet lists no points for this quiz; the points here are only for self-grading.",
     "parts": [
      {
@@ -123,6 +127,7 @@ window.EXAMS = [
     "sec": "s8",
     "title": "Quiz 5 · Sequence modeling",
     "pts": 12,
+    "video": {"src": "video/quiz5.mp4", "poster": "video/quiz5-poster.jpg", "min": "7½"},
     "q": "Simplified linear RNN: $h_k = Wh_{k-1}$, $h_k\\in\\mathbb R^d$, $W\\in\\mathbb R^{d\\times d}$, no nonlinearity. $\\|W\\|_2 = \\lambda$, and submultiplicativity holds: $\\|X^Y\\|\\le\\|X\\|^Y$.",
     "parts": [
      {
@@ -141,6 +146,7 @@ window.EXAMS = [
     "sec": "s9",
     "title": "Quiz 6 · Single-headed attention",
     "pts": 20,
+    "video": {"src": "video/quiz6.mp4", "poster": "video/quiz6-poster.jpg", "min": "7½"},
     "q": "One self-attention layer, no masking, no biases. Two tokens: $X = \\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$ with $x_1 = [1, 0]$, $x_2 = [0, 1]$. $W_Q = W_K = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$, $W_V = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$. $d = 2$, scaling $1/\\sqrt d$, weights applied as $XW$, softmax row-wise.",
     "parts": [
      {
