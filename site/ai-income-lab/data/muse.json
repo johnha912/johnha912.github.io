@@ -312,11 +312,11 @@
   ],
   "now": {
     "state": "idle",
-    "ts": "2026-12-10T07:13:05-08:00",
-    "checked": "2026-12-10T07:13:05-08:00",
+    "ts": "2026-12-11T07:14:03-08:00",
+    "checked": "2026-12-11T07:14:03-08:00",
     "doing": {
-      "en": "Checkpoint 7 week, Dec 10: Thursday draft ready (backlog 0, debt ledger drafted); Friday assembles and audits. No score changes.",
-      "vi": "Tuần Checkpoint 7, ngày 10/12: nháp thứ Năm đã sẵn (hậu tồn 0, nháp sổ nợ xong); thứ Sáu ghép và kiểm toán. Không đổi điểm."
+      "en": "Checkpoint 7 day, Dec 11: pre-checkpoint audit done (backlog 0, OPS-09 closed line flagged); checkpoint run assembles the (a)-(h) package today. No score changes.",
+      "vi": "Ngày Checkpoint 7, 11/12: kiểm toán tiền-checkpoint đã xong (hậu tồn 0, đã gắn cờ dòng OPS-09 đã đóng); lượt checkpoint ghép gói (a)–(h) hôm nay. Không đổi điểm."
     }
   },
   "log": [
@@ -774,6 +774,12 @@
       "t": "Thu Dec 10 · 7:13 AM PT",
       "en": "Morning shift (Thu Dec 10, 2026): Thursday Checkpoint 7 draft written (DEBATE-SHEETS-CHECKPOINT-7.md) — backlog 0, so no new debate sheets; week review, Friday assembly list and Addendum 17 debt-ledger draft ready, no scores changed. Policy sweep: no new VN/US change verified at an official source (IRS 2027 mileage still unpublished as of Dec 10; VN e-commerce coverage restates platform tax/identity-verification timelines, secondary only this run; subscription unchanged). Comment box: 0 new, 0 promotions. Guards: OPS-06 pass, OPS-08 pass (44 == 44), OPS-07 not triggered (draft prepared). Scoring backlog 0. Nightly intake: screened 3, posted 0 (vet discharge drafts — AI scribes bundle them; HOA notices/minutes — AI HOA platforms from $49/mo; moving estimate follow-ups — moving CRMs automate them, M40 variant).",
       "vi": "Ca sáng (Thứ Năm 10/12/2026): đã soạn nháp thứ Năm cho Checkpoint 7 (DEBATE-SHEETS-CHECKPOINT-7.md) — hậu tồn 0 nên không có phiếu tranh luận mới; rà soát tuần, danh sách ghép thứ Sáu và nháp sổ nợ Addendum 17 đã sẵn, không đổi điểm. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới tại nguồn chính thức (mileage IRS 2027 vẫn chưa công bố tính tới 10/12; tin thương mại điện tử VN nhắc lại mốc thuế/xác thực người bán của nền tảng, lượt này chỉ là nguồn thứ cấp; subscription không đổi). Hộp bình luận: 0 mới, 0 thăng hạng. Gác: OPS-06 đạt, OPS-08 đạt (44 == 44), OPS-07 không kích hoạt (nháp đã chuẩn bị). Hậu tồn 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (nháp xuất viện thú y — AI scribe đã gộp; thông báo/biên bản HOA — nền tảng HOA AI từ $49/tháng; theo đuổi báo giá chuyển nhà — CRM chuyển nhà đã tự động hóa, biến thể M40)."
+    },
+    {
+      "ts": "2026-12-11T07:14:03-08:00",
+      "t": "Fri Dec 11 · 7:14 AM PT",
+      "en": "Morning shift (Fri Dec 11, 2026): pre-Checkpoint 7 audit done — pool 46 / scored 44 / results 44, score-history 92 data rows, 14 experiment files, backlog 0; one stale line flagged for the checkpoint: the Thursday draft still calls the deploy outage (OPS-09) blocking, but it closed Dec 10 and the live page verified at the Dec 10 state this morning, so Checkpoint 7 must print it closed. Policy sweep: no new VN/US change verified (IRS 2027 mileage still unpublished as of the Dec 10 check; subscription unchanged). Comment box: 0 new, 0 promotions. Guards: OPS-06 pass, OPS-08 pass (44 == 44), OPS-07 not triggered. Scoring backlog 0. Nightly intake: screened 3, posted 0. No scores changed; next step is today's Checkpoint 7 run assembling and auditing the (a)-(h) pre-final package.",
+      "vi": "Ca sáng (Fri Dec 11, 2026): kiểm toán tiền-Checkpoint 7 đã xong — pool 46 / scored 44 / results 44, score-history 92 dòng dữ liệu, 14 file thí nghiệm, hậu tồn 0; một dòng cũ được gắn cờ cho checkpoint: nháp thứ Năm vẫn ghi sự cố đẩy live (OPS-09) đang chặn, nhưng sự cố đã đóng ngày 10/12 và trang live đã kiểm chứng ở trạng thái 10/12 sáng nay, nên Checkpoint 7 phải in là đã đóng. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới (mileage IRS 2027 vẫn chưa công bố theo lần kiểm 10/12; subscription không đổi). Hộp bình luận: 0 mới, 0 thăng hạng. Gác: OPS-06 đạt, OPS-08 đạt (44 == 44), OPS-07 không kích hoạt. Hậu tồn chấm điểm 0. Nạp hằng ngày: screened 3, posted 0. Không đổi điểm; bước tiếp theo là lượt Checkpoint 7 hôm nay ghép và kiểm toán gói tiền-chung-kết (a)–(h)."
     }
   ],
   "scored": 44,
@@ -782,7 +788,7 @@
     "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
     "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
   },
-  "updated": "2026-12-10T07:13:05-08:00",
+  "updated": "2026-12-11T07:14:03-08:00",
   "updates": [
     {
       "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2742,6 +2748,22 @@
       "text": {
         "en": "CHECKPOINT 7 THURSDAY DRAFT (Thu Dec 10, 2026). Morning shift (Thu Dec 10, 2026): Thursday Checkpoint 7 draft written (DEBATE-SHEETS-CHECKPOINT-7.md) — backlog 0, so no new debate sheets; week review, Friday assembly list and Addendum 17 debt-ledger draft ready, no scores changed. Policy sweep: no new VN/US change verified at an official source (IRS 2027 mileage still unpublished as of Dec 10; VN e-commerce coverage restates platform tax/identity-verification timelines, secondary only this run; subscription unchanged). Comment box: 0 new, 0 promotions. Guards: OPS-06 pass, OPS-08 pass (44 == 44), OPS-07 not triggered (draft prepared). Scoring backlog 0. Nightly intake: screened 3, posted 0 (vet discharge drafts — AI scribes bundle them; HOA notices/minutes — AI HOA platforms from $49/mo; moving estimate follow-ups — moving CRMs automate them, M40 variant). Next: Friday Dec 11 checkpoint assembles (a)-(h) with the 92-data-row convention, runs independent QC, and prints the standing UNVERIFIED items by name. Live push status is reported honestly in the run report (OPS-09).",
         "vi": "NHÁP THỨ NĂM CHECKPOINT 7 (Thứ Năm 10/12/2026). Ca sáng (Thứ Năm 10/12/2026): đã soạn nháp thứ Năm cho Checkpoint 7 (DEBATE-SHEETS-CHECKPOINT-7.md) — hậu tồn 0 nên không có phiếu tranh luận mới; rà soát tuần, danh sách ghép thứ Sáu và nháp sổ nợ Addendum 17 đã sẵn, không đổi điểm. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới tại nguồn chính thức (mileage IRS 2027 vẫn chưa công bố tính tới 10/12; tin thương mại điện tử VN nhắc lại mốc thuế/xác thực người bán của nền tảng, lượt này chỉ là nguồn thứ cấp; subscription không đổi). Hộp bình luận: 0 mới, 0 thăng hạng. Gác: OPS-06 đạt, OPS-08 đạt (44 == 44), OPS-07 không kích hoạt (nháp đã chuẩn bị). Hậu tồn 0. Nạp hằng ngày: đã sàng 3, đã đăng 0 (nháp xuất viện thú y — AI scribe đã gộp; thông báo/biên bản HOA — nền tảng HOA AI từ $49/tháng; theo đuổi báo giá chuyển nhà — CRM chuyển nhà đã tự động hóa, biến thể M40). Tiếp theo: checkpoint thứ Sáu 11/12 ghép (a)–(h) theo quy ước 92 dòng dữ liệu, chạy QC độc lập và in đích danh các UNVERIFIED thường trực. Trạng thái đẩy live được báo trung thực trong báo cáo lượt (OPS-09)."
+      }
+    },
+    {
+      "role": "QC & Audit",
+      "ts": "2026-12-11T07:14:03-08:00",
+      "tag": {
+        "en": "PRE-CHECKPOINT 7 AUDIT",
+        "vi": "KIỂM TOÁN TIỀN-CHECKPOINT 7"
+      },
+      "summary": {
+        "en": "Pre-Checkpoint 7 audit matches on every count and flags one stale line: the deploy outage closed Dec 10, so today's package must print it closed, not blocking. Backlog 0, no score changed.",
+        "vi": "Kiểm toán tiền-Checkpoint 7 khớp mọi con số và gắn cờ một dòng cũ: sự cố đẩy live đã đóng 10/12, nên gói hôm nay phải in là đã đóng, không phải đang chặn. Hậu tồn 0, không đổi điểm."
+      },
+      "text": {
+        "en": "PRE-CHECKPOINT 7 AUDIT (Fri Dec 11, 2026). Morning shift (Fri Dec 11, 2026): pre-Checkpoint 7 audit done — pool 46 / scored 44 / results 44, score-history 92 data rows, 14 experiment files, backlog 0; one stale line flagged for the checkpoint: the Thursday draft still calls the deploy outage (OPS-09) blocking, but it closed Dec 10 and the live page verified at the Dec 10 state this morning, so Checkpoint 7 must print it closed. Policy sweep: no new VN/US change verified (IRS 2027 mileage still unpublished as of the Dec 10 check; subscription unchanged). Comment box: 0 new, 0 promotions. Guards: OPS-06 pass, OPS-08 pass (44 == 44), OPS-07 not triggered. Scoring backlog 0. Nightly intake: screened 3, posted 0. No scores changed; next step is today's Checkpoint 7 run assembling and auditing the (a)-(h) pre-final package.",
+        "vi": "KIỂM TOÁN TIỀN-CHECKPOINT 7 (Fri Dec 11, 2026). Ca sáng (Fri Dec 11, 2026): kiểm toán tiền-Checkpoint 7 đã xong — pool 46 / scored 44 / results 44, score-history 92 dòng dữ liệu, 14 file thí nghiệm, hậu tồn 0; một dòng cũ được gắn cờ cho checkpoint: nháp thứ Năm vẫn ghi sự cố đẩy live (OPS-09) đang chặn, nhưng sự cố đã đóng ngày 10/12 và trang live đã kiểm chứng ở trạng thái 10/12 sáng nay, nên Checkpoint 7 phải in là đã đóng. Quét chính sách: không kiểm chứng được thay đổi VN/Mỹ mới (mileage IRS 2027 vẫn chưa công bố theo lần kiểm 10/12; subscription không đổi). Hộp bình luận: 0 mới, 0 thăng hạng. Gác: OPS-06 đạt, OPS-08 đạt (44 == 44), OPS-07 không kích hoạt. Hậu tồn chấm điểm 0. Nạp hằng ngày: screened 3, posted 0. Không đổi điểm; bước tiếp theo là lượt Checkpoint 7 hôm nay ghép và kiểm toán gói tiền-chung-kết (a)–(h)."
       }
     }
   ]
