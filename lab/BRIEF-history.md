@@ -749,3 +749,41 @@ The band-straddle reclassification was self-found, unprompted, and correct — a
 
 ### RULE 56 — Guard every container, not only the ones you touch.
 The v2 publisher would have replaced the `now` object with the wrong schema and silently blanked the page's status chip; the guard froze `discussion` and `updates` only. The publisher now asserts: the `now` and `now.doing` key sets captured from the live file, `updated`'s type and date prefix, four frozen containers, per-entry fingerprints on every untouched idea *and* results row, the three-way invariant across all 81 entries, and the standing disclosures in **both** `status.en` and `status.vi` — the owner reads the Vietnamese.
+
+---
+
+## §17 — Dec 12, 2026 (later): the restructure
+
+Owner request, the first human turn in some days: *"Làm lại hết cấu trúc nếu cần nhé, đồng thời tối
+ưu luôn team subagents theo từng models và efforts nếu cần."*
+
+**The fragility, verified before acting.** `git ls-files` matched nothing outside
+`site/ai-income-lab/`. The 71-row register, the 56-rule brief, the serializer and every audit
+artifact existed only in a scratchpad already wiped once on Dec 3–4, and in a ~55 KB scheduled-task
+prompt with no version history and no diff. Twelve days before the deadline.
+
+**The fix.** A `lab/` directory at the repository root. The Pages workflow uploads `site/` only
+(`deploy.yml`, `path: site`), verified, so `lab/` is in git and in history but never on the website.
+It holds `README.md`, `RULES.md`, `AGENDA.md`, `AGENTS.md`, a generated `STATE.md`, `register.json`,
+this file, `bin/` and `audits/`.
+
+**STATE.md is generated, not written.** `bin/state.py` reads the published file and the register.
+Every stale state line this project has published came from retyping one. Its first version computed
+the tie-free cut as the *first* valid position and returned "top 2"; corrected to list every valid
+cut position in the shortlist range and flag the quoted cut if it ever stops being tie-free.
+
+**The trigger prompt is now a ~4.5 KB bootstrap** that points at `lab/` and says the file wins on any
+disagreement. RULE 29 is retired: the prompt is no longer the store of record.
+
+**Commit authorship defect found and fixed in the act.** The standing rule took the author from
+`git log -1`. The other side also commits to `main`, so the first attempt attributed this commit to
+Muse. Amended to the repository owner and the rule rewritten to name the owner explicitly.
+
+**The team was re-pinned by model and effort from the run record, not by feel** — see `AGENTS.md`.
+qc keeps the top tier on thirteen nights of catches at 100% verified precision; scout is deliberately
+the cheapest research tier because the second workstream out-produced it six nights running; counter
+is Haiku because the definition does the work. One new role, **direction-auditor**, exists because
+Dec 12's arithmetic was right on the first attempt and its *account* took five versions and three
+vetoes — every error a framing, a denominator, a reason or a boundary, and every one running in this
+side's favour. It runs in parallel with qc on the same draft, neither seeing the other's findings.
+Target: two review rounds, not four.

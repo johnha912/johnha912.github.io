@@ -26,6 +26,7 @@ Keep it that way — no raw research intake, no third-party findings, no persona
 | Path | What it is | Who maintains it |
 |---|---|---|
 | `RULES.md` | The operating rules. The authority for how a night runs. | Edited by hand when a rule is added; every addition is logged in `BRIEF-history.md`. |
+| `AGENDA.md` | The plan to Dec 25, the standing do-nots, and the shape of a night. | Edited by hand. |
 | `AGENTS.md` | The team, with model and effort pinned per role, and the shape of a night. | Edited by hand. |
 | `STATE.md` | Counts, ranking, margin-floor violations, dated register rows. | **Generated. Never edit by hand** — run `python3 -I lab/bin/state.py` from the repo root. |
 | `register.json` | The debt register: every open condition, with its deadline and disposition. | Appended by the nightly run. |
@@ -40,9 +41,10 @@ Keep it that way — no raw research intake, no third-party findings, no persona
 
 1. `STATE.md` — where the project stands tonight.
 2. `RULES.md` — how a night runs, and what may not be done.
-3. `AGENTS.md` — who to spawn, on what model, at what effort.
-4. `register.json` — what is owed and when.
-5. `BRIEF-history.md` — only when the history behind a rule matters.
+3. `AGENDA.md` — what the deliverable is and what not to spend a night on.
+4. `AGENTS.md` — who to spawn, on what model, at what effort.
+5. `register.json` — what is owed and when.
+6. `BRIEF-history.md` — only when the history behind a rule matters.
 
 The nightly scheduled task is a bootstrap that points here. It is not the store of record any more;
 this directory is.
