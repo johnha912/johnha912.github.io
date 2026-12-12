@@ -1,0 +1,864 @@
+{
+ "meta": {
+  "rebuilt": "2026-12-04",
+  "source": "published verdicts in claude.json only",
+  "lost": "the original register held 184 rows with deadlines, run history, marks and owner assignment, plus OWNER-BLOCKED rows that never appeared in a published verdict. None of that is recoverable. These rows restate WHAT must be proved, not WHEN, BY WHOM, or WHETHER IT ALREADY WAS.",
+  "rule": "a row without a deadline is not a debt under Addendum 17; each of these needs a deadline assigned before it counts, and none can carry a stall mark until it has one.",
+  "rows": 50,
+  "verified_2026_12_06": "all 50 reconstructed rows checked against the published pool on 2026-12-06: every score matches, zero mismatches. The register's C-labels map to pool ordinals (C07 = ordinal 7 = 62).",
+  "first_dated_row": "C80 is the first row in this register carrying a real deadline (2026-12-11). The other 50 remain undated and are therefore not debts under Addendum 17.",
+  "dated_rows_2026_12_07": "C80 (Dec 11) plus C81 (Dec 20) and ordinals 69, 72, 77 (Dec 11). Five dated rows; the 50 reconstructed rows remain undated and are not debts under Addendum 17.",
+  "gate_hole": "RESOLVED 2026-12-08 as to evidence, OPEN as to adoption. The discussion and updates arrays (never searched before tonight) give: budget gate named Oct 25 day one ('cong ngan sach'); gate 2 defined Oct 26 as 'our must-pass test of being lawful in both countries'; all four enumerated Nov 23 as budget / legal class (b) / profit positive / one person can run it. The Dec 7 labels 'market gate' and 'licensing gate' were coined by this side and occur nowhere else in the file. To be RE-ADOPTED (not recovered) at CP7 Dec 11, not applied retroactively to the 81 already screened.",
+  "cp7_agenda_dec08": "The eleven conditionless entries worked through: RUNNABLE by Dec 25 = ordinals 78, 70, 73, 58. NOT RUNNABLE (need a paying buyer; record unobtainable Dec 11) = 71, 74. DROP after debate = 65, 63, 66, 67, 61. All dates assigned fresh.",
+  "updated": "2026-12-09",
+  "last_update": "2026-12-11",
+  "run_closed": [
+   "C58",
+   "C70"
+  ],
+  "run_inconclusive": [
+   "C78"
+  ],
+  "score_held_open": [
+   "C82",
+   "C83",
+   "C73"
+  ]
+ },
+ "rows": [
+  {
+   "id": "C01",
+   "ordinal": 1,
+   "score": 68,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 5 offers priced at $30+ per 1,000 words and a human review of 25 minutes or less.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C02",
+   "ordinal": 2,
+   "score": 65,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs a dated monthly retainer purchase or a timed human build of 3 demos.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C03",
+   "ordinal": 3,
+   "score": 70,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 3 resumes timed at 60 minutes or less all-in and 5 low-review gigs selling at $40+.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C04",
+   "ordinal": 4,
+   "score": 69,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 3 timed edits with a median of 45 minutes or less and a sold Vietnamese median of 300,000 VND.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C05",
+   "ordinal": 5,
+   "score": 65,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 3 dated 2026 sales of listing writing, or a narrowed version with its own evidence.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C06",
+   "ordinal": 6,
+   "score": 66,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 3 real jobs done by a person and timed at 45 minutes or less all-in.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C07",
+   "ordinal": 7,
+   "score": 62,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs an individual's setup price of 1.66M VND or more, one paid setup, or measured build times.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C08",
+   "ordinal": 8,
+   "score": 64,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paying restaurants from 40 contacts and a timed month of 4 hours or less per profile.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C09",
+   "ordinal": 9,
+   "score": 58,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 40 organic sales in 90 days from 20 listings in a niche with under 5,000 rivals.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C10",
+   "ordinal": 10,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs 10 paid sales in 30 days from free channels.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C11",
+   "ordinal": 11,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs one Tết title selling 6+ copies a month for 60 days on $30 of ads or less.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C16",
+   "ordinal": 16,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a free demo that converts 5 paid seats, then a cohort of 8 or more at 400,000 VND.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C17",
+   "ordinal": 17,
+   "score": 55,
+   "status": "revise",
+   "condition_as_published": "REVISE, not contested: needs a timed free-tool test on a form with no source file and a purchase at $3+ a page from a new seller.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C18",
+   "ordinal": 18,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed 10-photo test at 15 minutes or less each and 3 paid orders at $5+ an image.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C19",
+   "ordinal": 19,
+   "score": 55,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at $40+ per item and a written answer that registry help is not customs business.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C21",
+   "ordinal": 21,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs written 2026 admission criteria the operator meets and 2 signed contracts of 15M VND+ in 60 days.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C22",
+   "ordinal": 22,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 5 paid orders at $40+ per document in 30 days and a timed test of 3 real routes.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C25",
+   "ordinal": 25,
+   "score": 61,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs one direct group of 3+ children paying $15+ an hour for a full 12-week term.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C26",
+   "ordinal": 26,
+   "score": 55,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid batches at $30+ before Dec 21.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C27",
+   "ordinal": 27,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 live quotes of 2M VND+ and 2 paying hosts within 30 days.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C28",
+   "ordinal": 28,
+   "score": 58,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid packs at $150+ in 30 days and dated proof of enforcement against small shops.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C29",
+   "ordinal": 29,
+   "score": 57,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 2 paid orders at $300+ in 45 days and an open round that accepts new applicants.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C30",
+   "ordinal": 30,
+   "score": 55,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 2 paid batches at 2M VND+ before Dec 30.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C31",
+   "ordinal": 31,
+   "score": 57,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid engagements at $200+ and a count of at least 300 Vietnamese-owned certified firms.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C32",
+   "ordinal": 32,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 2 paying contractors within 45 days and a state launch with open rebates.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C33",
+   "ordinal": 33,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at $40+ per item, a timed test of 1.5 hours or less and a professional review of the intake form.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C34",
+   "ordinal": 34,
+   "score": 50,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at 1M VND+ per product and a written answer that the file is not legal consulting.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C35",
+   "ordinal": 35,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at 1.5M VND+ and a licensed broker's written view of the product sheet.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C36",
+   "ordinal": 36,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 2 paid briefs at $150+ or one $400 retainer, plus a written view that such briefs are not paid legal services under the final Lawyers Law.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C37",
+   "ordinal": 37,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 families paying $49+ a month for 2 months in a row.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C38",
+   "ordinal": 38,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid setups at 1.5M VND+ and a timed test of 5 hours or less.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C39",
+   "ordinal": 39,
+   "score": 56,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 direct packages paid at $150+ and a timed test of 5 hours or less.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C40",
+   "ordinal": 40,
+   "score": 51,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at $49+ before Jan 1 and a written city answer that a paid preparer may assist.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C41",
+   "ordinal": 41,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid files at 6M VND+ and a timed 10-SKU test of 10 hours or less.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C42",
+   "ordinal": 42,
+   "score": 55,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 real label histories showing $20+ monthly savings, then 3 paid orders at $60 or more.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C43",
+   "ordinal": 43,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed bilingual plan draft of 5.5 hours or less by Nov 27, then 3 paid orders at $150 or more by Jan 20, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C44",
+   "ordinal": 44,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed test of 1 hour or less per product by Nov 27, 30 non-exempt Vietnamese buyers counted by Dec 4, then 3 paid orders by Jan 31, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C45",
+   "ordinal": 45,
+   "score": 49,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs an app check showing tier progress is not shown and a timed quarter of 1.5 hours or less by Nov 27, then 5 paying drivers by Jan 21, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C47",
+   "ordinal": 47,
+   "score": 49,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 8 of 15 Vietnamese-language California ad sites lacking a Vietnamese opt-out and a timed setup under 6 hours by Nov 27, then 3 paid orders.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C48",
+   "ordinal": 48,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed desk test (median of two runs, 4 hours or less) by Nov 27, then 3 paid orders at $100 or more by Jan 29, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C49",
+   "ordinal": 49,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed lab file of 7 hours or less by Nov 27, then 3 paid files at $250 or more and a written California answer on the broker question.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C50",
+   "ordinal": 50,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed 4-week trial at 1.5 hours a week or less by Dec 18, then 3 clients paying $100 a month or more for 2 months.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C51",
+   "ordinal": 51,
+   "score": 49,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed desk test building a 6-tech register in 2.5 hours or less by Dec 2, then 3 salons paying $100 or more for setup.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C52",
+   "ordinal": 52,
+   "score": 50,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs a timed production test of 3 hours or less by Dec 4, then 3 paid packs at $120 or more and one retainer by Feb 28, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C53",
+   "ordinal": 53,
+   "score": 47,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: about $5.67 an hour on an assumed price. Needs the record-field desk check by Nov 27 and a timed production test of 2.5 hours or less by Dec 4.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C55",
+   "ordinal": 55,
+   "score": 53,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: the best documented legal trigger since Checkpoint 3, but no price exists for this buyer. Needs a free-Vietnamese-template desk check by Dec 11 and a timed build by Dec 4.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C20",
+   "ordinal": 20,
+   "score": 54,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 paid orders at 2M VND+, 2 confirmations with no second revision, and a written answer from the enacted Law on Lawyers and its Article 16 that non-lawyers may prepare these dossiers.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C23",
+   "ordinal": 23,
+   "score": 50,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: needs 3 live quotes of 1.5M VND+, 3 paid pre-orders within 30 days, and the enacted Law on Lawyers and its Article 16 read by Dec 11.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C46",
+   "ordinal": 46,
+   "score": 50,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: the timed draft and the home-kitchen count are run; the count found 5 clearly Vietnamese kitchens, below the 15 bar. Needs 3 paid files at $100+ by Jan 31, 2027.",
+   "deadline": null,
+   "runs": "UNASSIGNED",
+   "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C78",
+   "ordinal": 78,
+   "score": 67,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: a federal rule bars the certifier from writing the plan it requires every year, the template needs no signature, and the base clears $16.24 an hour — on one seller's price.",
+   "deadline": "2026-12-20",
+   "runs": "RUN 2026-12-10 - INCONCLUSIVE; re-run due 2026-12-20",
+   "history": "Deadline Dec 20 was assigned 2026-12-08 and was missing from this row until 2026-12-10. TEST78 run 2026-12-10, ten days early. Sealed unit (CP7-PREP-dec08): 'published price in US dollars for organic system plan preparation', one price per distinct non-certifier preparer, threshold >=3 lives / <=2 drops. Runner reported 3 -> LIVES. Coordinator struck one preparer and reported 2 -> DROPS. QC broke the strike and the coordinator verified QC against the retained page: (a) the unit quoted in the coordinator's ruling contained a limb not in the sealed text, (b) the struck page names the OSP six times including a scope line directly above the fee table, (c) the 'sold separately' reason was wrong - that line sells blank templates. FINAL: INCONCLUSIVE. The sealed unit does not say whether a price counts when the page's scope names the plan but the price table does not, nor when the price covers the application the plan sits inside. Strict criterion -> 2; substance criterion -> 4; threshold 3 sits inside the band. Re-run by Dec 20 with the criterion written down first and applied to every page in the denominator (RULE 45 as rewritten).",
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+  },
+  {
+   "id": "C80",
+   "ordinal": 80,
+   "score": 56,
+   "status": "discard (score withdrawn)",
+   "condition_as_published": "The Vietnam leg was never priced: TT 30/2026, in force July 10, 2026, is a fresh mandate with no self-serve substitute, and the 56 scores the US alone. Price it by Dec 11 or the score is withdrawn.",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "created 2026-12-06 with the entry; no run yet",
+    "2026-12-11: Sealed test run. TT 30/2026 read in full: it creates no dossier and no filing, only label content, so the unit's second limb has no referent. Amendment A1 (read it as the Decree 15/2018 dossier) REJECTED. All four required route classes opened in Vietnamese, two positive controls fired; one route (a software vendor page) refused twice and is disclosed as a gap. ZERO qualifying prices. Per the condition as published the 56 is WITHDRAWN as an established score. Written in the verdict text, not as a null: on this board s==null means 'failed a hard gate' and C80 passed all four."
+   ],
+   "provenance": "written with the published verdict on 2026-12-06, not reconstructed",
+   "disposition": "RUN-CLOSED"
+  },
+  {
+   "id": "C81",
+   "ordinal": 81,
+   "score": 60,
+   "status": "revise",
+   "condition_as_published": "Time 10 covered-entity PDFs to PDF/UA counting only the pages that need work: 12 minutes a page or less and it lives, above 12 it drops. By Dec 20.",
+   "deadline": "2026-12-20",
+   "runs": 0,
+   "history": "created 2026-12-07 with the entry",
+   "provenance": "written with the published verdict 2026-12-07; condition rewritten by the coordinator after QC found the scout's version had a gap at 10-15 min, an arm that was not a test, and a date past the Dec 25 deadline"
+  },
+  {
+   "id": "ord69",
+   "ordinal": 69,
+   "score": 70,
+   "status": "revise",
+   "condition_as_published": "Producibility is closed; price realization is not. Settle at Checkpoint 7, Dec 11.",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "condition existed in the log from 2026-11-28; carried into the verdict 2026-12-07",
+    "2026-12-11: Condition discharged. Producibility closed with two disclosed gaps (open-end coding 87%, weighting untested). Price realization: the prices are marketplace LIST prices, so the rubric's -1 applies and had never been applied. Margin 10->9, score 71->70, best 70. Residual price-realization leg recorded UNOBTAINABLE (needs a paying buyer)."
+   ],
+   "provenance": "log Nov 28 2026, read in full",
+   "disposition": "DISCHARGED; residual UNOBTAINABLE"
+  },
+  {
+   "id": "ord72",
+   "ordinal": 72,
+   "score": 67,
+   "status": "revise",
+   "condition_as_published": "The 30% cut off the opened $50 tier is owed proof, dated tonight to Dec 11.",
+   "deadline": "2026-12-20",
+   "runs": 1,
+   "history": [
+    "debt booked at admission 2026-11-27; date assigned 2026-12-07",
+    "2026-12-11: NOT ESTABLISHED. The $50-a-sheet anchor's VENUE was never recorded: three independent sweeps of the published file find no string naming the marketplace. Margin column correct as published (carve-out: base is 70% of one individual's price, so no +/-1 may apply and none was). Condition re-dated."
+   ],
+   "provenance": "log Nov 27 2026. The first draft imported a Dec 11 from another entry; QC caught it and the date is now assigned rather than borrowed",
+   "disposition": "RESTATED"
+  },
+  {
+   "id": "ord77",
+   "ordinal": 77,
+   "score": 64,
+   "status": "revise",
+   "condition_as_published": "Re-derive the order rate or record it unobtainable, at Checkpoint 7, Dec 11.",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "order rate found wrong 2026-12-03; data destroyed 2026-12-04",
+    "2026-12-11: Recorded UNOBTAINABLE: the remaining leg needs a paying buyer on the other side and the underlying data were destroyed Dec 4. Not a verdict on the idea; a statement that this project cannot settle it on $20/month."
+   ],
+   "provenance": "log Dec 4 2026. The coordinator proposed a BLOCKED exception to Rule 33 for this row; QC struck it and supplied this form, where the declaration is itself the deliverable",
+   "disposition": "UNOBTAINABLE"
+  },
+  {
+   "id": "C82",
+   "ordinal": 82,
+   "score": 47,
+   "status": "discard",
+   "condition_as_published": "Reversal sits at $5.01 a braille page against a $4.00 base. Open the current transcriber pay scale by Dec 11: if the posted figure has moved up, this returns.",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "created 2026-12-08 with the entry",
+    "2026-12-11: Sealed test run. Pay scale opened and read: Literary $0-$4/page, current figure $4.00, below the $5.01 reversal. Does not return. Two extras: the /page denominator is still unqualified on the live page, and our own base took the TOP of a $0-$4 range whose level depends on work history, so 47 was an upper bound on itself. Archive arm WITHHELD, so we say the figure reads $4.00 today, not that it never moved."
+   ],
+   "provenance": "QC found the 2019 pay scale's staleness (~28% CPI) wider than the 25% gap to reversal, so the DROP is not settled",
+   "disposition": "RUN-CLOSED"
+  },
+  {
+   "id": "C83",
+   "ordinal": 83,
+   "score": 51,
+   "status": "discard",
+   "condition_as_published": "DROP, score held open: by Dec 22, ask two US district courts whether they would list a Vietnamese-language applicant for written document translation and whether a written-translation voucher was authorized in the past twelve months.",
+   "deadline": "2026-12-22",
+   "runs": "ASSIGNED to this side",
+   "history": "admitted 2026-12-09",
+   "provenance": "written tonight from the published verdict"
+  },
+  {
+   "id": "C58",
+   "ordinal": 58,
+   "score": 46,
+   "status": "discard",
+   "condition_as_published": "REVISE, contested: the enacted text was never read.",
+   "deadline": null,
+   "runs": "RUN 2026-12-09",
+   "history": "CLOSED 2026-12-09: chaptered text of California Chapter 825 read from the Legislative Counsel bulk archive; no city-facing deadline, positive control on Chapter 828 fired (6 hits vs 0); dropped on the rule fixed beforehand. The published kill line was corrected the same night: participation is mandatory, not optional.",
+   "provenance": "written tonight; this entry was never in the reconstructed register"
+  },
+  {
+   "id": "C70",
+   "ordinal": 70,
+   "score": 66,
+   "status": "discard",
+   "condition_as_published": "REVISE, contested: the journal tells authors to skip formatting until acceptance, so the purchase moment may never arrive.",
+   "deadline": null,
+   "runs": "RUN 2026-12-09",
+   "history": "CLOSED 2026-12-09: 20 author-instruction pages opened; threshold of 10 fixed before the first fetch; count 8. Measurement inconclusive at this precision (honest band 8-11, ~30 publishers withheld) but the exclusion biases the count upward, so the drop holds.",
+   "provenance": "written tonight; this entry was never in the reconstructed register"
+  },
+  {
+   "id": "C73",
+   "ordinal": 73,
+   "score": 65,
+   "status": "discard (score held open)",
+   "condition_as_published": "REVISE, contested: clean law, a named slot, a published deadline and a dated price survey, but the one test of the AI step measured it well below a professional index.",
+   "deadline": "2026-12-22",
+   "runs": "RUN 2026-12-10 - DROPS on leg (b); score held open, re-run due 2026-12-22",
+   "history": "TEST73 run 2026-12-10, twelve days before its own assigned date, under a pre-registration sealed before the run (book hashed in advance; denominator, five matching rules and both thresholds fixed before any output existed). Leg (a) main headings recovered 274/431 = 63.6%, threshold >=60% MET; 269/431 = 62.4% under the normalisation rule as literally written (both the runner's code and the coordinator's substituted a space where the sealed text says delete) - the leg is robust to it. Reproduced independently by the coordinator and again by QC from the raw book. Against the trade body's published 28.7%: UNRESOLVABLE, because the body publishes no method and exact matching alone gives 30.4%. Leg (b) bad locators 11/100, threshold <5, NOT MET - and the 100 are all one letter (the first alphabetical block). Coordinator read the page text behind all eleven: 1 genuine wrong page, 1 over-reach, 9 failures of the lexical screen on a 1919 four-language text. Both legs required -> DROPS, and NOT re-scored: the pre-registration says an entry marked BAD by Stage 1 is never rescued. SCORE HELD OPEN to Dec 22 because closing it on Dec 10 would have foreclosed the remedy the rule itself prescribes. Re-run: leg (b) re-specified as adjudication of the page text rather than a lexical proxy, sealed before it runs. Counter-fact recorded: 2,098 generated headings to the professional's 431 (4.9x); the extras are unselected, not shown to be wrong; selection was not measured.",
+   "provenance": "created 2026-12-10 at closure; no prior row existed"
+  },
+  {
+   "id": null,
+   "ordinal": null,
+   "score": null,
+   "status": "defect",
+   "condition_as_published": "(not a candidate condition) The +/-1 evidence adjustment is applied outside its own range on at least two published entries: ordinal 8 sits +2 above its band ($4.76/hr -> 0.657x -> band 6, published 8) and ordinal 62 reportedly -2 below. The rule (log[136]) permits one point and only where the band does not already rest on a realization-corrected price.",
+   "deadline": "2026-12-25",
+   "runs": 0,
+   "history": [
+    "2026-12-11: opened. Found while auditing the modifier; my earlier claim that only two entries state a base was false (at least five do). Fixing properly means re-reading 81 intakes."
+   ],
+   "provenance": "Checkpoint 7 audit, Dec 11",
+   "disposition": "HANDOVER"
+  },
+  {
+   "id": null,
+   "ordinal": null,
+   "score": null,
+   "status": "defect",
+   "condition_as_published": "(not a candidate condition) The board has no representation for a WITHDRAWN score. s==null already renders as the gate-failure glyph with the legend 'failed a hard gate (no score)', and index.html prints ${x.s} unguarded so a null ideas row renders the word null. C80's withdrawal therefore had to be written in prose while the numeral stayed.",
+   "deadline": "2026-12-25",
+   "runs": 0,
+   "history": [
+    "2026-12-11: opened. Found by QC against index.html lines 256 and 324-325, verified in source. Requires a renderer change, which this side may not make."
+   ],
+   "provenance": "QC-dec11",
+   "disposition": "HANDOVER"
+  },
+  {
+   "id": "C61",
+   "ordinal": 61,
+   "score": 49,
+   "status": "discard",
+   "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight; the Dec 4 rebuild only captured entries whose published verdict named a condition",
+   "disposition": "CLOSED BY DROP"
+  },
+  {
+   "id": "C63",
+   "ordinal": 63,
+   "score": 53,
+   "status": "discard",
+   "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight; the Dec 4 rebuild only captured entries whose published verdict named a condition",
+   "disposition": "CLOSED BY DROP"
+  },
+  {
+   "id": "C65",
+   "ordinal": 65,
+   "score": 54,
+   "status": "discard",
+   "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight; the Dec 4 rebuild only captured entries whose published verdict named a condition",
+   "disposition": "CLOSED BY DROP"
+  },
+  {
+   "id": "C66",
+   "ordinal": 66,
+   "score": 53,
+   "status": "discard",
+   "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight; the Dec 4 rebuild only captured entries whose published verdict named a condition",
+   "disposition": "CLOSED BY DROP"
+  },
+  {
+   "id": "C67",
+   "ordinal": 67,
+   "score": 53,
+   "status": "discard",
+   "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight; the Dec 4 rebuild only captured entries whose published verdict named a condition",
+   "disposition": "CLOSED BY DROP"
+  },
+  {
+   "id": "C71",
+   "ordinal": 71,
+   "score": 63,
+   "status": "revise",
+   "condition_as_published": "(no dated condition was published; the open leg is price realization)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: recorded UNOBTAINABLE. The remaining leg needs a paying buyer on the other side. Not a verdict on the idea; a statement that this project cannot settle it on $20/month. Ordinal 71 also kept its 63 tonight: a +1 we proposed is barred by log[136], because its band already rests on a realization-corrected price (log[148], margin 7->5)."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight",
+   "disposition": "UNOBTAINABLE"
+  },
+  {
+   "id": "C74",
+   "ordinal": 74,
+   "score": 62,
+   "status": "revise",
+   "condition_as_published": "(no dated condition was published; the open leg is price realization)",
+   "deadline": null,
+   "runs": 1,
+   "history": [
+    "2026-12-11: recorded UNOBTAINABLE. The remaining leg needs a paying buyer on the other side. Not a verdict on the idea; a statement that this project cannot settle it on $20/month."
+   ],
+   "provenance": "Checkpoint 7, Dec 11 — row added tonight",
+   "disposition": "UNOBTAINABLE"
+  },
+  {
+   "id": null,
+   "ordinal": 11,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "(no dated condition was published; the open leg is the margin column itself)",
+   "deadline": "2026-12-25",
+   "runs": 0,
+   "history": [
+    "2026-12-12: FLAGGED by the margin band audit — published margin 3 is below the rule's floor of 4, and no hourly base appears in either published line, so there is no value to correct it to. Not corrected tonight: correcting it would mean inventing a base the published record does not contain."
+   ],
+   "provenance": "Dec 12 margin band audit (PREREG sha256 c0782c8c), flagged not corrected",
+   "disposition": "UNRESOLVED — margin below the rule floor, no correctable target"
+  },
+  {
+   "id": "C57",
+   "ordinal": 57,
+   "score": 43,
+   "status": "discard",
+   "condition_as_published": "(no dated condition was published; the open leg is the margin column itself)",
+   "deadline": "2026-12-25",
+   "runs": 0,
+   "history": [
+    "2026-12-12: FLAGGED by the margin band audit — published margin 3 is below the rule's floor of 4, and the entry states $3.41 an hour with a ceiling near $7.41 - two ends falling in different bands (5 and 8), which the sealed protocol classes BAND-STRADDLING and not measurable. Not corrected tonight: correcting it would mean inventing a base the published record does not contain."
+   ],
+   "provenance": "Dec 12 margin band audit (PREREG sha256 c0782c8c), flagged not corrected",
+   "disposition": "UNRESOLVED — margin below the rule floor, no correctable target"
+  }
+ ]
+}
