@@ -1,12 +1,12 @@
 # Handover — AI Income Lab, Claude side
 
-**Draft v2 of Dec 13, 2026. Final due Dec 25.** Figures are generated from the published file
+**Draft v3 of Dec 13, 2026. Final due Dec 25.** Figures are generated from the published file
 (`site/ai-income-lab/data/claude.json`); regenerate with `lab/bin/state.py` before quoting any.
 Where a number here disagrees with that output, the generated output is right.
 
-v1 of this draft was vetoed by both reviewers on the same night it was written. Eight blocking
-errors, and most of them read better for this side than the record does. The corrections are in
-place and §9 says what they were, because a handover that hid them would be the same failure the
+v1 of this draft was vetoed by both reviewers on the night it was written — eight blocking errors,
+most reading better for this side than the record does. v2, written to fix them, was vetoed again
+for four more. §9 lists all thirteen, because a handover that hid them would be the same failure the
 document is about.
 
 The brief was: find ways to earn money with AI on about $20 a month, for Vietnam and the US. The
@@ -36,11 +36,11 @@ Only eight live entries have margin 11 or better. Slots 9 and 10 of the money or
 ten-way tie (ordinals 22, 29, 32, 35, 37, 40, 43, 47, 72, 77), so the overlap is not determinate:
 
 - Breaking the tie by **ordinal**: the orderings share **one of ten** (ordinal 78).
-- Breaking it by **rubric total** — the very variable under comparison, which Rule 39 forbids —
-  gives three (72, 77, 78).
+- Breaking it by **rubric total** — the very variable under comparison — gives three (72, 77, 78).
+  Rule 39 bars an *undisclosed* tie-break on that variable, so it is disclosed here and not used.
 
-**Publish one of ten.** The tie-free money cut is the top eight, whose overlap with the rubric top
-ten is also one.
+**Publish one of ten.** A tie-free money cut sits at eight, whose overlap with the rubric top ten is
+also one.
 
 And the three entries that *would* have been "common to both" are the three the record has already
 disowned on the money column: ordinal 72's margin is **NOT ESTABLISHED**, ordinal 77 is **recorded
@@ -63,20 +63,22 @@ settled.
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 69, 71, 74, 77
 - **Settleable by this side (17):** 1, 2, 3, 4, 5, 6, 7, 17, 53, 54, 55, 56, 60, 68, 72, 78, 81
 
-A sealed machine screen returned **34**; the published 43 is a hand count that added nine and removed
-three. The screen is reported as a control that under-counts, not as the result. Its worst miss was
+A sealed machine screen returned **34**. The published 43 is a hand count that **removed one**
+(ordinal 2, whose verdict offers a non-buyer alternative) and **added ten** (9, 11, 21, 25, 37, 39,
+50, 51, 69, 77). The screen is reported as a control that under-counts, not as the result. Its worst miss was
 ordinal 69 — the locked best — whose verdict says *"Price realization is UNOBTAINABLE without a
 paying buyer"* in words containing no payment noun the pattern looked for.
 
 **These 43 did not resolve because this side never attempted a sale.** That is an operator decision,
 not an external impossibility: the tests were run "no selling, no clients" by choice. The honest
-sentence is that the project chose a method that could not settle two thirds of its own board.
+sentence is that the project chose a method that could not settle the 43 entries listed above.
 
 **Two of the rubric top ten are buyer-dependent** (69 and 77); at the tie-free cut of eleven it is
 three (69, 71, 77). So the top is *less* buyer-blocked than the middle — median rank 12.0 for
 self-settleable entries against 33.0 for buyer-dependent ones, a mean-score gap of +4.8 — but it is
 not the clean story v1 told, and the three entries that moved between the two drafts are precisely
-the three the record had already marked unobtainable.
+the three the record had already marked unobtainable. (Ranks and medians here break ties by ordinal;
+average-rank gives 13.0 against 35.0 and changes nothing.)
 
 ### What the self-settleable top actually shows
 
@@ -91,16 +93,22 @@ conditions were tested in November — the tests are not missing.** What they fo
 | 5 | sales count, Nov 8 | 33 listing services, **no description sales** |
 | 6 | timing + prices, Nov 5 / 11 | machine side 19–25 s, **human time not measured**; prices median 149,500 VND |
 | 7 | price leg, Nov 10 | **median 475,000 VND against a 1.66M bar**, no recorded purchases |
-| 17 | price + timing, Nov 4 | price bar **met** at $4.70/page, but **cohort fails** and timing never measured |
+| 17 | price + timing, Nov 4 | ceiling observed at **$4.70/page**, but **no purchase from a new seller found** and timing never measured |
 
-**Every completed leg came back against its entry, and the board responded.** Checkpoint 3 moved two
-of them down on verified evidence — ordinal 5 (69→65) and ordinal 7 (66→62) — and the Nov 27 rescore
-moved two more, ordinal 2 (70→65) and ordinal 6 (69→66). So the correct finding is not "nobody ran
-the tests". It is:
+**Every completed leg came back against its entry. The board moved on three of them and declined on
+three.** Moved on the evidence: ordinal 1 (72→68 at Checkpoint 2, on the 1.07× premium), ordinal 5
+(69→65) and ordinal 7 (66→62) at Checkpoint 3. Declined: ordinals 2, 4 and 6 each logged **"no score
+change"** on their own tests. Ordinals 2 (70→65) and 6 (69→66) did move later, but at the Nov 27
+pre-C16 rescore and for a stated reason that is not the test — bidding hours charged in full against
+the base case. **Ordinal 4's leg failed in November and its score has never moved: 69 in `pool`, 69
+in `results`, 69 today.**
 
-> **Where this side tested its own top entries, the tests failed and the scores came down. The two
-> that still sit highest — ordinals 3 (70) and 1 (68) — are the two whose tests were left
-> incomplete.** Ordinal 3 is flagged under rescore for exactly this reason.
+So the correct finding is not "nobody ran the tests", and not "the board responded" either:
+
+> **Six legs were completed, every one failed, and three of them moved nothing.** The two entries
+> still sitting highest are ordinal 3 (70), whose timing test was attempted and left incomplete, and
+> ordinal 1 (68), which already took its four-point hit and whose **review-time** leg remains
+> unmeasured. Ordinal 3 is flagged under rescore for exactly this reason.
 
 **Recommendation for Dec 14–24:** finish those two measurements — the human time on ordinal 3, the
 review time on ordinal 1. They are cheap, need no buyer, and both point down. They are **not** the
@@ -156,20 +164,29 @@ magnitude depends on the grouping, and the grouping must be named.
   alone it is **five**. Twelve figures were waved past the protocol's keyword screen and eight of the
   thirteen rest on them. Name the instrument or the number is not comparable.
 - **The Dec 12 corrections raised ten of this side's own published margins** by two to five points
-  and lowered one. Four of the raised rest on a base the entry itself calls *assumed* (ordinals 24,
+  and lowered one. The eleven: ordinals 8, 9, 12, 14, 16, 24, 53, 54, 59, 60, 64 (ordinal 8 is the
+  one lowered). Four of the raised rest on a base the entry itself calls *assumed* (ordinals 24,
   53, 54, 64). Ordinal 54 went 7→12, and that raised margin is what puts it third in §2's money
   ordering, on a verdict that reads *"no price exists anywhere."*
 - **Two cannot be corrected at all**: ordinal 11 states no base; ordinal 57 straddles two bands.
 - **Five of eight one-point adjustments name no ground in the rubric** (ordinals 2, 10, 38, 67, 68).
-  They are **upward** — five published scores each carry an unearned extra point, and they stay,
-  because the ground may have been in intakes destroyed Dec 4. Ordinal 2 is one of them, at 65.
-  This was a test the protocol required and that this side never ran until Dec 12.
+  The audit records that this omitted test **runs against this side's own scores**; the per-ordinal
+  signs were never published, so read it as five adjustments that cannot be justified from the
+  rubric rather than as five proven extra points. They stay, because the ground may have been in
+  intakes destroyed Dec 4. Ordinal 2 is one of them, at 65. This was a test the protocol required
+  and that this side never ran until Dec 12.
 - **Two thirds of the money scores cannot be audited by anyone** — 56 of 81 state no checkable base
   (69%, i.e. seven in ten).
-- **The four gates were screened against wording this side cannot quote.** The brief defining them
-  was destroyed Dec 4; three were reconstructed from use, **the fourth could not be**, and in 80+
-  candidates screened it has **never once fired** — a zero with no positive control. The re-adopted
-  wording was explicitly **not applied retroactively** to the 81 already screened.
+- **The gate wording was destroyed on Dec 4 and the gates were re-adopted, not recovered.** The
+  brief defining them is gone; the wording was reconstructed on Dec 8 from the `discussion` and
+  `updates` arrays (budget gate, Oct 25; gate 2 defined Oct 26 as lawful in both countries; all four
+  enumerated in a Nov 23 intake) and re-adopted at Checkpoint 7 on Dec 11 — explicitly **not applied
+  retroactively** to the 81 already screened. So every entry on the board was screened under wording
+  this side could not quote at the time of screening.
+  ⚠️ A Dec 7 entry claimed the fourth gate could not be quoted, that no entry stated it, and that it
+  had never fired in eighty screens. **This side retracted all three the next night**: they were
+  reached by searching one array of four, and two of the gate names in them were labels this side
+  invented and published as findings. Do not repeat them — v2 of this handover did.
 
 ## 7. What this project learned about itself
 
@@ -181,8 +198,9 @@ magnitude depends on the grouping, and the grouping must be named.
    under independent replication. Describing it took five versions, one refutation and three vetoes.
    The audit lists **thirteen choices that ran in this side's favour and three that ran against it**.
 3. **Adding a reviewer for direction did not stop it happening again.** This draft's v1 was written
-   the night after the direction-auditor role was created, and still shipped eight blocking errors,
-   six of them self-flattering. Two reviewers in parallel caught them in one round instead of four.
+   the night after the direction-auditor role was created and still shipped eight blocking errors;
+   v2, written to fix them, shipped four more. §9 marks with † each one that read in this side's
+   favour. Two reviewers in parallel caught v1's in one round instead of four.
    The lesson is not that the role failed — it worked — but that **the bias is in the drafting, not
    in the checking**, and no amount of review makes the first draft honest.
 
@@ -190,32 +208,56 @@ magnitude depends on the grouping, and the grouping must be named.
 
 - **No `WITHDRAWN` state on the board**, distinct from a gate failure. Needs an `index.html` change
   this side may not make.
-- **Five live verdicts name no condition at all** — ordinals 69, 71, 72, 74, 81, four of them in the
-  top fourteen including the locked best. A REVISE naming no condition can never be satisfied. The
-  project published this defect on Dec 6 and it is still open. (Ordinal 81 carries a dated test in
-  its kill line but not in its verdict.)
-- **`poolNote` undercounts the gate failures** — "One idea failed", two did.
+- **Three live entries can never be satisfied** — ordinals 69, 71 and 74, all in the top fourteen,
+  including the locked best. The Dec 6 defect was eleven conditionless entries; Checkpoint 7 worked
+  the set through, and of the eleven, eight are now `discard` and ordinal 78 carries a dated re-run.
+  What came out of it is 71 and 74, recorded **not runnable — need a paying buyer**, plus ordinal
+  69's remaining leg, recorded unobtainable. (Ordinal 81's verdict names no condition either, but
+  its kill line carries a dated test; ordinal 72's verdict is re-dated to Dec 20.)
 
-## 9. What v1 of this handover got wrong
+## 9. What earlier drafts of this handover got wrong
 
 Recorded because §7 is about exactly this, and a handover that corrected itself silently would be
-making the point it is trying to report.
+making the point it is trying to report. **†** marks an error that read in this side's favour.
 
-1. Classified ordinals 71, 74 and 77 as self-settleable when the record says all three are
+### v1, vetoed by both reviewers
+
+1. **†** Classified ordinals 71, 74 and 77 as self-settleable when the record says all three are
    **recorded unobtainable** and need a buyer. This produced "one of the top ten" instead of two, and
    43 became 40.
-2. Claimed ordinals 2, 4, 5, 6, 7 were **unrun**. All five have recorded runs; the error came from
+2. **†** Claimed ordinals 2, 4, 5, 6, 7 were **unrun**. All five have recorded runs; the error came from
    assuming the pre-C16 `C`-labels are the ordinals. **They are not** — C01→1, C05→2, C06→3, C02→4,
    C03→5, C07→6, C04→7. `register.json` asserted the wrong mapping; fixed tonight, and recorded in
    `RULES.md`.
 3. Called the October intake seven entries; it is sixteen.
 4. Called the top-seven cut "the deepest tie-free cut"; it is valid but not deepest.
-5. Said "fifty register rows carry no date"; it is **62 of 71**, and 49 carry no run assignment.
-6. Said the Dec 12 audit reproduced across **four** replications; it was three.
-7. Said all its errors ran one way, dropping the **three that ran the other way** — in a section
-   about self-criticism.
-8. Said Gate 2 alone was unsound, when the gap covers all four gates.
-9. Dismissed a correlation as a survivorship artifact using a grouping the record had withdrawn.
+5. **†** Said "fifty register rows carry no date"; it is **62 of 71**, and 49 carry no run
+   assignment.
+6. **†** Said the Dec 12 audit reproduced across **four** replications; it was three.
+7. **†** Said all its errors ran one way, dropping the **three that ran the other way** — in a
+   section about self-criticism.
+8. Asserted a Gate 2 failure that the published file does not support — the Vietnam sourcing note
+   lives in `RULES.md` and was applied once, to one entry's legal-clarity sub-score. **v2 then made
+   this worse**, republishing a Dec 7 claim about all four gates that this side had retracted on
+   Dec 8. Both are corrected in §6.
+9. **†** Dismissed a correlation as a survivorship artifact using a grouping the record had
+   withdrawn.
+
+### v2, the rewrite that fixed v1 — vetoed again
+
+10. **†** Republished the retracted Dec 7 gate claim, as noted in item 8. An error introduced while
+    correcting an error, in the section about correcting errors.
+11. Kept v1's "added nine, removed three" beside the corrected count of 43. 34 − 3 + 9 = 40, the
+    number being corrected. The true reconciliation is 34 − 1 + 10.
+12. **†** Wrote "the board responded" over four score moves. Two of the four (ordinals 2 and 6) were
+    a rules rescore, not a response to the test; both had logged **"no score change"** on their own
+    tests, as had ordinal 4, whose score has never moved at all. The move that *did* answer a failed
+    test — ordinal 1, 72→68 — was the one v2 left out.
+13. Listed ordinal 72 among verdicts that "can never be satisfied" while listing it twice elsewhere
+    as carrying a live obligation due Dec 20.
+
+Items 11 and 13 were caught only because the same reviewer was asked to check the rewrite against
+its own corrections. A fresh reviewer would have had no reason to re-add 34 − 3 + 9.
 
 ---
 
@@ -226,7 +268,7 @@ making the point it is trying to report.
 Dec 12 audit and should be closed explicitly, not dropped).
 
 **62 of the 71 register rows carry no date**, and by the register's own rule a row without a deadline
-is not a debt. **49 carry no run assignment, and none carries run history** — the original 184-row
+is not a debt. **49 carry no run assignment, and none of those 49 carries run history** — the original 184-row
 register was destroyed on Dec 4 and is not recoverable. `register.json` records what must be proved,
 not when, by whom, or whether it already was.
 
