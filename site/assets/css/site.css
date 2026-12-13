@@ -1764,6 +1764,96 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
 .tracks__note { max-width: var(--measure); color: var(--text-muted); font-size: var(--fs-sm); }
 @media (min-width: 48rem) { .tracks__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-6); } }
 
+/* Two sides, one record (owner request 2026-12-13): Side A is Fun Mix Radio (SoundCloud, emerald),
+   Side B is Focus With Me (YouTube, warm crema). A tab switch shows one side at a time; the disc
+   beside it turns over and the side's color carries into the cards. Without JS both sides stack. */
+.music { --side: var(--accent); }
+.music[data-side="b"] { --side: var(--crema); }
+.page-head:has(+ .music) { padding-bottom: var(--space-5); } /* the switch sits right under the lede */
+.side-switch { display: grid; justify-items: center; gap: var(--space-4); margin-bottom: var(--space-6); }
+@media (min-width: 30rem) { .side-switch { grid-auto-flow: column; justify-content: center; align-items: center; gap: var(--space-5); } }
+.disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.16) 13%, transparent 19% 58%, rgb(255 255 255 / 0.1) 63%, transparent 69%),
+    repeating-radial-gradient(circle, #18181b 0 1.5px, #0d0d0f 1.5px 3px);
+  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-sm);
+  transition: rotate var(--dur-slow) var(--ease-out);
+}
+.music[data-side="b"] .disc { rotate: 1turn; }
+.disc__label {
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0d0d0f 0 9%, transparent 10%), var(--side);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+.disc__label::after { /* a small mark on the label, so the turn reads as a turn */
+  content: "";
+  display: block;
+  width: 3px;
+  height: 22%;
+  margin: 12% auto 0;
+  border-radius: 2px;
+  background: rgb(10 10 11 / 0.55);
+}
+@media (min-width: 48rem) { .disc { width: 80px; } }
+.side-tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); }
+.side-tab {
+  display: grid;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  text-align: left;
+  line-height: var(--lh-ui);
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.side-tab__side { font-size: var(--fs-xs); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-faint); transition: color var(--dur-fast); }
+.side-tab__name { font-size: var(--fs-base); font-weight: 600; letter-spacing: var(--tracking-tight); white-space: nowrap; }
+@media (min-width: 30rem) { .side-tab { padding-inline: var(--space-5); } }
+.side-tab[aria-selected="true"] { background: color-mix(in oklab, var(--side) 16%, transparent); color: var(--text); }
+.side-tab[aria-selected="true"] .side-tab__side { color: var(--side); }
+@media (hover: hover) { .side-tab[aria-selected="false"]:hover { background: var(--surface-hover); color: var(--text); } }
+.side-tab:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; }
+.side + .side { margin-top: var(--space-9); } /* no JS: both sides stack */
+.side-switch:not([hidden]) ~ .side { margin-top: 0; }
+.side[hidden] { display: none; }
+.side__intro { max-width: var(--measure); margin: 0 auto var(--space-6); color: var(--text-muted); text-align: center; text-wrap: pretty; }
+.music .pill { border-color: color-mix(in oklab, var(--side) 40%, transparent); color: var(--side); }
+@media (hover: hover) {
+  .music .track:hover { border-color: color-mix(in oklab, var(--side) 45%, var(--border)); }
+  .music .track__head:hover .track__link { color: var(--side); }
+  .music .track__head:hover .icon-link { background: var(--side); border-color: var(--side); color: var(--accent-ink); }
+}
+.music .track__link:focus-visible { color: var(--side); }
+.music .track__link:focus-visible::after { outline-color: var(--side); }
+/* Side B cards: 16:9 video stills shown whole (no sleeve crop), with a meta line under the title */
+.track__player--video { aspect-ratio: 16 / 9; }
+.track__player--video img { scale: none; }
+.track__player--video .btn { place-self: end start; margin: var(--space-3); } /* corner, clear of the title baked into the still */
+/* Side B: the newest video leads full width (player left, text right from 60rem), the next two pair up below */
+@media (min-width: 48rem) {
+  .tracks--videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tracks--videos > :first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  .tracks--videos > :first-child { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
+  .tracks--videos > :first-child .track__head { padding: var(--space-5); }
+  .tracks--videos > :first-child .track__title { font-size: var(--fs-xl); }
+}
+.track__text { display: grid; gap: var(--space-1); min-width: 0; }
+.track__meta { color: var(--text-faint); font-size: var(--fs-sm); line-height: var(--lh-ui); }
+
 /* ==========================================================================
    CONTACT: centered single-action page in a 40rem column; the heading assembles once
    ========================================================================== */

@@ -225,11 +225,42 @@
       const frame = document.createElement("iframe");
       frame.src = btn.dataset.embed;
       frame.title = btn.dataset.embedTitle;
-      frame.allow = "autoplay; encrypted-media";
+      frame.allow = btn.dataset.embedAllow || "autoplay; encrypted-media";
+      frame.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube refuses embeds that send no referrer
       btn.replaceWith(frame);
       frame.focus();
     });
   });
+
+  /* ---------- Music sides: two tabs show one side at a time; #side-b links straight to Side B ---------- */
+  const sides = document.querySelector("[data-sides]");
+  if (sides) {
+    const root = sides.closest("[data-music]");
+    const tabs = [...sides.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    panels.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", tabs[i].id); });
+    const select = (i, { focus = false, remember = false } = {}) => {
+      tabs.forEach((t, k) => {
+        t.setAttribute("aria-selected", String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      root.dataset.side = i ? "b" : "a";
+      if (focus) tabs[i].focus();
+      if (remember) history.replaceState(null, "", "#" + panels[i].id);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i, { remember: true }));
+      t.addEventListener("keydown", (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select((to + tabs.length) % tabs.length, { focus: true, remember: true });
+      });
+    });
+    select(location.hash === "#side-b" ? 1 : 0);
+    sides.hidden = false;
+  }
 
   /* ---------- Code blocks: icon-only copy; the icon turns into a check for two seconds ---------- */
   document.addEventListener("click", (e) => {

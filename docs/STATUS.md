@@ -1,6 +1,6 @@
 # STATUS.md
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-13_
 
 ## Where the build stands
 
@@ -95,6 +95,7 @@ _Last updated: 2026-12-09_
 - **2026-12-11: datafromzero case study rebuilt as a research-firm style insights report.** Owner request: charts, numbers and cited sources, in the manner of McKinsey, Nielsen, Kantar, Ipsos and AMA insight pages, keeping the Google Design article frame. Six numbered exhibits (pure HTML/CSS bars, no chart library), an "About the research" method list, numbered citations and a Sources list, a bottom-line callout. Competitors stay anonymous. Bylines across all case studies and coffee articles now show only the read time (no date or version).
 - **2026-12-11: no Vietnam on the datafromzero case study.** Owner request: the Vietnam audience insight and its exhibit, the Vietnam network facts and every "Vietnam" label are removed; the report now has five insights and five exhibits, and the speed insight carries the Safari and request-count points. Owner: datafromzero targets a global audience, not one country.
 - **2026-12-11: global audience insight on the datafromzero case study.** Owner request: keep the report, change the target to global. Insight 01 is back with StatCounter worldwide data for November 2026 (six in ten page views on phones; Android 72%, iOS 28%; Safari about one in five mobile page views); six insights and six exhibits again.
+- **2026-12-13: Music becomes "Side A / Side B".** Owner request: add the YouTube channel Focus With Me (youtube.com/@FocusWithMeMusic) without cluttering the page, in a way that looks artistic and professional. Side A keeps Fun Mix Radio (SoundCloud); Side B shows the three newest music videos (Coding All Night in NYC, Christmas Jazz by the Fireplace, Lofi Beats to Study To: Golden Hour Mix) with click-to-load YouTube players; a vinyl disc and a two-tab switch choose the side. The owner said the music is made with AI and refined over many rounds, so Side B says so in one plain sentence; the Sleepy Ramblings talk episodes are left off (the owner left that call to us). The privacy page now names the YouTube player. Owner picked no layout option explicitly; option A ("two sides") was the recommendation and is what was built for review.
 
 ### 2026-11-13: experiment branch `experiment/home-about-motion`
 
