@@ -1,6 +1,6 @@
 # STATUS.md
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-13_
 
 ## Where the build stands
 
@@ -95,6 +95,7 @@ _Last updated: 2026-12-09_
 - **2026-12-11: datafromzero case study rebuilt as a research-firm style insights report.** Owner request: charts, numbers and cited sources, in the manner of McKinsey, Nielsen, Kantar, Ipsos and AMA insight pages, keeping the Google Design article frame. Six numbered exhibits (pure HTML/CSS bars, no chart library), an "About the research" method list, numbered citations and a Sources list, a bottom-line callout. Competitors stay anonymous. Bylines across all case studies and coffee articles now show only the read time (no date or version).
 - **2026-12-11: no Vietnam on the datafromzero case study.** Owner request: the Vietnam audience insight and its exhibit, the Vietnam network facts and every "Vietnam" label are removed; the report now has five insights and five exhibits, and the speed insight carries the Safari and request-count points. Owner: datafromzero targets a global audience, not one country.
 - **2026-12-11: global audience insight on the datafromzero case study.** Owner request: keep the report, change the target to global. Insight 01 is back with StatCounter worldwide data for November 2026 (six in ten page views on phones; Android 72%, iOS 28%; Safari about one in five mobile page views); six insights and six exhibits again.
+- **2026-12-13: Music rebuilt as "Featured rows", YouTube first.** Owner request: add the YouTube channel Focus With Me (youtube.com/@FocusWithMeMusic) without clutter, artistic but professional, and an intro saying music is a hobby once made by hand in Ableton Live and rekordbox and now sped up by AI, written to read as thoughtful to a DS / DE / marketing reader. A "Side A / Side B" vinyl draft was rejected; from a three-option artifact researched on design.google and Webflow music sites (featured rows, recent grid, numbered index) the owner picked "A · Featured rows" with YouTube first, and said no embedded players are needed: thumbnails and buttons link out. The SoundCloud click-to-load players are gone, so the privacy page no longer mentions a player. The owner said the channel's music is made with AI and refined over many rounds; the page says so plainly. Sleepy Ramblings talk episodes are left off (owner left that call to us).
 
 ### 2026-11-13: experiment branch `experiment/home-about-motion`
 

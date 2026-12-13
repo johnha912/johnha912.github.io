@@ -1716,53 +1716,65 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
 .proscons li::marker, .case__list li::marker { color: var(--text-faint); }
 
 /* ==========================================================================
-   MUSIC: one object card per mix (cover inset, title + SoundCloud icon link inside); note + button close the page
+   MUSIC: one featured row per outlet (owner pick 2026-12-13, layout "A" from the options artifact,
+   after design.google's homepage rows and a fanned-cover stack from Webflow music templates).
+   YouTube first, SoundCloud second. Text, three link-out rows and a button on the left; a fan of
+   three covers on the right (on top on phones, like the Tech rows). No embedded players.
    ========================================================================== */
-.tracks { display: grid; gap: var(--space-5); padding: 0; list-style: none; }
-@media (min-width: 48rem) { .tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.track {
-  display: flex;
-  flex-direction: column;
-  padding: var(--inset);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--r-lg) + var(--inset)); /* concentric with the player inside */
-  background: var(--surface);
-  transition: border-color var(--dur-fast);
+.music-head__intro { max-width: var(--measure); margin-top: var(--space-4); color: var(--text-muted); text-wrap: pretty; }
+.music-head { padding-bottom: var(--space-6); }
+.outlet { --side: var(--accent); display: grid; gap: var(--space-5); padding-block: var(--space-7); border-top: 1px solid var(--border); }
+.outlet--youtube { --side: var(--crema); }
+.outlet--youtube .outlet__pic { aspect-ratio: 16 / 10; }
+.outlet__pic { order: -1; position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: radial-gradient(closest-side, color-mix(in oklab, var(--side) 22%, transparent), transparent); }
+@media (min-width: 60rem) {
+  .outlet { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); align-items: center; padding-block: var(--space-8); }
+  .outlet__pic { order: 0; }
 }
-@media (hover: hover) { .track:hover { border-color: var(--border-strong); } }
-.track__head { display: flex; align-items: center; justify-content: space-between; column-gap: var(--space-4); padding: var(--space-3) var(--space-2) var(--space-2) var(--space-3); }
-.track__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--fs-lg); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); }
-.track__title .pill { letter-spacing: normal; }
-/* The title is the track's link (owner report 2026-11-23: tapping the title did nothing). It stretches
-   over the whole title row, so the row is one 44px+ tap target; the SoundCloud icon is the same link,
-   kept as a visual cue (hidden from assistive tech and the tab order to avoid a duplicate stop). */
-.track__head { position: relative; }
-.track__link { color: inherit; text-decoration: none; transition: color var(--dur-fast); }
-.track__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
-.track__link:focus-visible { outline: none; color: var(--accent); }
-.track__link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: hover) {
-  .track__head:hover .track__link { color: var(--accent); }
-  .track__head:hover .icon-link { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-}
-/* Square box sized before load, so the SoundCloud player never shifts the page.
-   Cover art and the play button share one grid cell; the iframe replaces the button on top. */
-.track__player { position: relative; display: grid; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); }
-.track__player::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ring-photo); pointer-events: none; }
-.track__player > * { grid-area: 1 / 1; }
-.track__player img { width: 100%; height: 100%; object-fit: cover; scale: 1.46; } /* crop the cover's white sleeve and baked-in title to the inner artwork */
-.track__player .btn { position: relative; z-index: 1; place-self: center; background: rgb(0 0 0 / 0.55); border-color: rgb(255 255 255 / 0.3); color: #fff; backdrop-filter: blur(8px); }
-.track__player .btn:hover { background: rgb(0 0 0 / 0.7); }
-.track__player iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; } /* above the scaled cover: `scale` paints the img over unpositioned siblings (owner report 2026-11-23: Play loaded a hidden player) */
-.tracks__foot {
+.outlet__where { color: var(--side); font-size: var(--fs-sm); font-weight: 500; }
+.outlet__title { margin-top: var(--space-1); font-size: var(--fs-3xl); font-weight: var(--fw-heavy); line-height: var(--lh-tight); letter-spacing: var(--tracking-display); }
+.outlet__desc { max-width: 44ch; margin-top: var(--space-3); color: var(--text-muted); text-wrap: pretty; }
+.outlet__list { margin-block: var(--space-5); padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.outlet__item {
   display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-strong);
+  min-height: 44px;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
 }
-.tracks__note { max-width: var(--measure); color: var(--text-muted); font-size: var(--fs-sm); }
-@media (min-width: 48rem) { .tracks__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-6); } }
+.outlet__thumb { display: block; width: 52px; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ring-photo); }
+.outlet--youtube .outlet__thumb { width: 84px; aspect-ratio: 16 / 9; }
+.outlet__thumb img, .outlet__card img { width: 100%; height: 100%; object-fit: cover; }
+.outlet--soundcloud .outlet__thumb img, .outlet--soundcloud .outlet__card img { scale: 1.46; } /* crop the cover's white sleeve and baked-in title to the inner artwork */
+.outlet__name { display: grid; font-weight: 600; line-height: var(--lh-snug); transition: color var(--dur-fast); }
+.outlet__name small { margin-top: 2px; color: var(--text-faint); font-size: var(--fs-sm); font-weight: 400; }
+.outlet__go { width: 20px; height: 20px; color: var(--text-faint); transition: color var(--dur-fast), translate var(--dur-fast); }
+.outlet__item:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; border-radius: var(--r-xs); }
+.outlet__item:focus-visible .outlet__name, .outlet__item:focus-visible .outlet__go { color: var(--side); }
+/* The fan: three covers, the newest on top; it opens a little on hover */
+.outlet__card {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--ring-photo);
+  transition: rotate var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out);
+}
+.outlet--youtube .outlet__card { width: 56%; aspect-ratio: 16 / 9; }
+.outlet__card:nth-child(1) { rotate: -9deg; translate: -34% 6%; }
+.outlet__card:nth-child(2) { rotate: 7deg; translate: 34% 4%; }
+.outlet__card:nth-child(3) { translate: 0 -4%; }
+@media (hover: hover) {
+  .outlet__item:hover .outlet__name, .outlet__item:hover .outlet__go { color: var(--side); }
+  .outlet__item:hover .outlet__go { translate: 2px -2px; }
+  .outlet:hover .outlet__card:nth-child(1) { rotate: -13deg; translate: -44% 8%; }
+  .outlet:hover .outlet__card:nth-child(2) { rotate: 11deg; translate: 44% 6%; }
+}
 
 /* ==========================================================================
    CONTACT: centered single-action page in a 40rem column; the heading assembles once
