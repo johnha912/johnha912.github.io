@@ -40,6 +40,26 @@ Ordinals 1–15 carry no `id`; the first `id` is `C16`. Below C16, address `pool
 `results` by (score + text prefix) **with a uniqueness assertion**. The register's `C01`…`C11`
 are register-local labels, not published ids.
 
+#### ⚠️ The pre-C16 C-labels are permuted — two schemes, same spelling
+
+`ideas` carries no `id` below ordinal 16, but the **prose** in `log`, `discussion` and `status`
+refers to those entries by C-label, and **those labels are not the ordinals**. Derived 2026-12-13
+from the `pool` names, confirmed against `log[135]` ("no-code automation (C05) 70 to 65 …
+spreadsheet cleaning (C07) 69 to 66. Resume rewriting (C06) is carried at 70") and `status.en`
+("Resume rewriting (C06) also carries 70"), against published scores 65, 66 and 70:
+
+| Published label | C01 | C05 | C06 | C02 | C03 | C07 | C04 | C08+ |
+|---|---|---|---|---|---|---|---|---|
+| **Ordinal** | 1 | 2 | 3 | 4 | 5 | 6 | 7 | identity |
+
+**`register.json` uses the other scheme** — there `Cnn` just means ordinal `nn`. The two agree for
+C01 and for C08 upward and **disagree for ordinals 2–7**, so a register label resolved against the
+log attaches the wrong entry's history. The register's stored *conditions* are correctly attached
+to their ordinals; only the labels collide.
+
+**Always address by ordinal.** Before citing any pre-C16 entry's history, resolve the label through
+this table, and state the ordinal, not the label.
+
 **Never hand an agent a positional hint into any array.**
 
 ### Invariant

@@ -4,14 +4,14 @@
   "source": "published verdicts in claude.json only",
   "lost": "the original register held 184 rows with deadlines, run history, marks and owner assignment, plus OWNER-BLOCKED rows that never appeared in a published verdict. None of that is recoverable. These rows restate WHAT must be proved, not WHEN, BY WHOM, or WHETHER IT ALREADY WAS.",
   "rule": "a row without a deadline is not a debt under Addendum 17; each of these needs a deadline assigned before it counts, and none can carry a stall mark until it has one.",
-  "rows": 50,
-  "verified_2026_12_06": "all 50 reconstructed rows checked against the published pool on 2026-12-06: every score matches, zero mismatches. The register's C-labels map to pool ordinals (C07 = ordinal 7 = 62).",
+  "rows": 71,
+  "verified_2026_12_06": "all 50 reconstructed rows were checked against the published pool on 2026-12-06: every score matched. CORRECTED 2026-12-13: the claim made there that 'the register's C-labels map to pool ordinals (C07 = ordinal 7 = 62)' is true only of this register's own labels, and is FALSE as a statement about the published record. See c_label_warning.",
   "first_dated_row": "C80 is the first row in this register carrying a real deadline (2026-12-11). The other 50 remain undated and are therefore not debts under Addendum 17.",
   "dated_rows_2026_12_07": "C80 (Dec 11) plus C81 (Dec 20) and ordinals 69, 72, 77 (Dec 11). Five dated rows; the 50 reconstructed rows remain undated and are not debts under Addendum 17.",
   "gate_hole": "RESOLVED 2026-12-08 as to evidence, OPEN as to adoption. The discussion and updates arrays (never searched before tonight) give: budget gate named Oct 25 day one ('cong ngan sach'); gate 2 defined Oct 26 as 'our must-pass test of being lawful in both countries'; all four enumerated Nov 23 as budget / legal class (b) / profit positive / one person can run it. The Dec 7 labels 'market gate' and 'licensing gate' were coined by this side and occur nowhere else in the file. To be RE-ADOPTED (not recovered) at CP7 Dec 11, not applied retroactively to the 81 already screened.",
   "cp7_agenda_dec08": "The eleven conditionless entries worked through: RUNNABLE by Dec 25 = ordinals 78, 70, 73, 58. NOT RUNNABLE (need a paying buyer; record unobtainable Dec 11) = 71, 74. DROP after debate = 65, 63, 66, 67, 61. All dates assigned fresh.",
   "updated": "2026-12-09",
-  "last_update": "2026-12-11",
+  "last_update": "2026-12-13",
   "run_closed": [
    "C58",
    "C70"
@@ -23,7 +23,9 @@
    "C82",
    "C83",
    "C73"
-  ]
+  ],
+  "c_label_warning": "THIS REGISTER'S C-LABELS ARE LOCAL AND COLLIDE WITH THE PUBLISHED ONES FOR ORDINALS 2-7. Here Cnn simply means ordinal nn. In claude.json the pre-C16 labels are permuted: C01=ord1, C05=ord2, C06=ord3, C02=ord4, C03=ord5, C07=ord6, C04=ord7; C08 and above are identity. Derived 2026-12-13 from pool names against log[135] and status.en, which names the 70-scoring resume entry C06 (= ordinal 3). So resolving a register label against the log attaches the WRONG entry's history for ordinals 2-7. ALWAYS address by ordinal. The conditions stored in these rows were rebuilt from published verdicts and are correctly attached to their ordinals; only the labels collide.",
+  "scores_resynced_2026_12_13": "Four rows still carried pre-audit scores after the Dec 12 margin-band corrections and were resynced to the published file: ordinal 8 64->62; ordinal 9 58->60; ordinal 16 54->56; ordinal 53 47->49. Resync the register after any night that moves a score."
  },
  "rows": [
   {
@@ -106,7 +108,7 @@
   {
    "id": "C08",
    "ordinal": 8,
-   "score": 64,
+   "score": 62,
    "status": "revise",
    "condition_as_published": "REVISE, contested: needs 3 paying restaurants from 40 contacts and a timed month of 4 hours or less per profile.",
    "deadline": null,
@@ -117,7 +119,7 @@
   {
    "id": "C09",
    "ordinal": 9,
-   "score": 58,
+   "score": 60,
    "status": "revise",
    "condition_as_published": "REVISE, contested: needs 40 organic sales in 90 days from 20 listings in a niche with under 5,000 rivals.",
    "deadline": null,
@@ -150,7 +152,7 @@
   {
    "id": "C16",
    "ordinal": 16,
-   "score": 54,
+   "score": 56,
    "status": "revise",
    "condition_as_published": "REVISE, contested: needs a free demo that converts 5 paid seats, then a cohort of 8 or more at 400,000 VND.",
    "deadline": null,
@@ -513,7 +515,7 @@
   {
    "id": "C53",
    "ordinal": 53,
-   "score": 47,
+   "score": 49,
    "status": "revise",
    "condition_as_published": "REVISE, contested: about $5.67 an hour on an assumed price. Needs the record-field desk check by Nov 27 and a timed production test of 2.5 hours or less by Dec 4.",
    "deadline": null,
