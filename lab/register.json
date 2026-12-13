@@ -712,12 +712,13 @@
    "id": null,
    "ordinal": null,
    "score": null,
-   "status": "defect",
+   "status": "CLOSED 2026-12-13",
    "condition_as_published": "(not a candidate condition) The +/-1 evidence adjustment is applied outside its own range on at least two published entries: ordinal 8 sits +2 above its band ($4.76/hr -> 0.657x -> band 6, published 8) and ordinal 62 reportedly -2 below. The rule (log[136]) permits one point and only where the band does not already rest on a realization-corrected price.",
-   "deadline": "2026-12-25",
+   "deadline": null,
    "runs": 0,
    "history": [
-    "2026-12-11: opened. Found while auditing the modifier; my earlier claim that only two entries state a base was false (at least five do). Fixing properly means re-reading 81 intakes."
+    "2026-12-11: opened. Found while auditing the modifier; my earlier claim that only two entries state a base was false (at least five do). Fixing properly means re-reading 81 intakes.",
+    "2026-12-13: CLOSED. Discharged by the Dec 12 margin-band audit, which corrected ordinal 8 (64->62) and found the reported ordinal-62 case to be a misread, reversed in the ruling. The audit's own residual table now covers this row's question. Closed explicitly rather than dropped, because a dated open row that nobody closes is how a debt becomes invisible."
    ],
    "provenance": "Checkpoint 7 audit, Dec 11",
    "disposition": "HANDOVER"

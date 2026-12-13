@@ -787,3 +787,50 @@ Dec 12's arithmetic was right on the first attempt and its *account* took five v
 vetoes — every error a framing, a denominator, a reason or a boundary, and every one running in this
 side's favour. It runs in parallel with qc on the same draft, neither seeing the other's findings.
 Target: two review rounds, not four.
+
+---
+
+## §18 — Dec 13, 2026: the handover, and three drafts of it
+
+First night on the new bootstrap. It worked: repo intact, `state.py` regenerated the board from the
+published file, and no rule had to be carried in the trigger prompt.
+
+**The work.** Built the Dec 25 handover from scratch, because the Dec 10 notes were computed on a
+board that no longer exists (66/15 live-to-dropped is now 60/21, and eleven margins moved Dec 12).
+
+**Findings that survived review.** 43 of 60 live verdicts need a paying customer, and this side
+never attempted a sale — an operator decision, not a constraint. The two orderings share one of ten,
+not three, once the ten-way tie at margin 10 is broken by anything other than the variable under
+comparison. Nine entries carry clocks outliving the project, not seven. Grouped on the Checkpoint 5
+lock, the other six rubric columns run −0.52 against the money column before the lock and +0.16
+after, pooled across kept and dropped — so it is not a survivorship effect, and it is about how this
+side scored rather than about the ideas.
+
+**The night's real lesson is about drafting.** v1 was vetoed by both reviewers for eight blocking
+errors; v2, written to fix them, was vetoed for four more. Thirteen in all, listed in the handover's
+§9 with the self-flattering ones marked.
+
+- **RULE 57 — the pre-C16 C-labels are not the ordinals.** C01→1, C05→2, C06→3, C02→4, C03→5,
+  C07→6, C04→7; identity from C08. v1 read the labels as ordinals and concluded the top entries had
+  never been tested. Every one had been tested in November, and every completed leg had failed.
+  `register.json` asserted the wrong mapping in its own metadata and has been corrected; the table
+  is now in `RULES.md`.
+- **RULE 58 — name the grouping instrument before quoting any correlation.** v1 dismissed a −0.41 as
+  a survivorship artifact using a calendar-date grouping this side had already withdrawn as the
+  wrong one. Under the lock grouping the association does not vanish.
+- **RULE 59 — a rewrite is a new draft, not a patch; re-verify what it carries over.** v2 kept v1's
+  "added nine, removed three" beside the corrected count of 43 (34 − 3 + 9 = 40, the number being
+  corrected), and republished a gate claim this side had retracted on Dec 8 — an error introduced
+  while correcting an error, in the section about correcting errors.
+- **RULE 60 — close a discharged register row explicitly.** The ±1 range-violation row sat dated and
+  open after the Dec 12 audit discharged it. A dated open row nobody closes is how a debt becomes
+  invisible.
+
+**Published correction, same night.** The pool note had said since October that one idea failed the
+hard gates; two did, ordinals 13 and 15.
+
+**On the review structure.** Two reviewers in parallel caught in one round what four serial rounds
+caught on Dec 12, which is what the restructure was for. The confirmation round then caught four
+errors the fix itself introduced — so the target of two rounds is right, but a confirmation round is
+not optional. The bias is in the drafting, not in the checking, and no amount of review makes a
+first draft honest.
