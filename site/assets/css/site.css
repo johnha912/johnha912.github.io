@@ -1716,143 +1716,65 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
 .proscons li::marker, .case__list li::marker { color: var(--text-faint); }
 
 /* ==========================================================================
-   MUSIC: one object card per mix (cover inset, title + SoundCloud icon link inside); note + button close the page
+   MUSIC: one featured row per outlet (owner pick 2026-12-13, layout "A" from the options artifact,
+   after design.google's homepage rows and a fanned-cover stack from Webflow music templates).
+   YouTube first, SoundCloud second. Text, three link-out rows and a button on the left; a fan of
+   three covers on the right (on top on phones, like the Tech rows). No embedded players.
    ========================================================================== */
-.tracks { display: grid; gap: var(--space-5); padding: 0; list-style: none; }
-@media (min-width: 48rem) { .tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.track {
-  display: flex;
-  flex-direction: column;
-  padding: var(--inset);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--r-lg) + var(--inset)); /* concentric with the player inside */
-  background: var(--surface);
-  transition: border-color var(--dur-fast);
-}
-@media (hover: hover) { .track:hover { border-color: var(--border-strong); } }
-.track__head { display: flex; align-items: center; justify-content: space-between; column-gap: var(--space-4); padding: var(--space-3) var(--space-2) var(--space-2) var(--space-3); }
-.track__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--fs-lg); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); }
-.track__title .pill { letter-spacing: normal; }
-/* The title is the track's link (owner report 2026-11-23: tapping the title did nothing). It stretches
-   over the whole title row, so the row is one 44px+ tap target; the SoundCloud icon is the same link,
-   kept as a visual cue (hidden from assistive tech and the tab order to avoid a duplicate stop). */
-.track__head { position: relative; }
-.track__link { color: inherit; text-decoration: none; transition: color var(--dur-fast); }
-.track__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
-.track__link:focus-visible { outline: none; color: var(--accent); }
-.track__link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: hover) {
-  .track__head:hover .track__link { color: var(--accent); }
-  .track__head:hover .icon-link { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-}
-/* Square box sized before load, so the SoundCloud player never shifts the page.
-   Cover art and the play button share one grid cell; the iframe replaces the button on top. */
-.track__player { position: relative; display: grid; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); }
-.track__player::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ring-photo); pointer-events: none; }
-.track__player > * { grid-area: 1 / 1; }
-.track__player img { width: 100%; height: 100%; object-fit: cover; scale: 1.46; } /* crop the cover's white sleeve and baked-in title to the inner artwork */
-.track__player .btn { position: relative; z-index: 1; place-self: center; background: rgb(0 0 0 / 0.55); border-color: rgb(255 255 255 / 0.3); color: #fff; backdrop-filter: blur(8px); }
-.track__player .btn:hover { background: rgb(0 0 0 / 0.7); }
-.track__player iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; } /* above the scaled cover: `scale` paints the img over unpositioned siblings (owner report 2026-11-23: Play loaded a hidden player) */
-.tracks__foot {
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-strong);
-}
-.tracks__note { max-width: var(--measure); color: var(--text-muted); font-size: var(--fs-sm); }
-@media (min-width: 48rem) { .tracks__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-6); } }
-
-/* Two sides, one record (owner request 2026-12-13): Side A is Fun Mix Radio (SoundCloud, emerald),
-   Side B is Focus With Me (YouTube, warm crema). A tab switch shows one side at a time; the disc
-   beside it turns over and the side's color carries into the cards. Without JS both sides stack. */
-.music { --side: var(--accent); }
-.music[data-side="b"] { --side: var(--crema); }
-.page-head:has(+ .music) { padding-bottom: var(--space-5); } /* the switch sits right under the lede */
-.side-switch { display: grid; justify-items: center; gap: var(--space-4); margin-bottom: var(--space-6); }
-@media (min-width: 30rem) { .side-switch { grid-auto-flow: column; justify-content: center; align-items: center; gap: var(--space-5); } }
-.disc {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.16) 13%, transparent 19% 58%, rgb(255 255 255 / 0.1) 63%, transparent 69%),
-    repeating-radial-gradient(circle, #18181b 0 1.5px, #0d0d0f 1.5px 3px);
-  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-sm);
-  transition: rotate var(--dur-slow) var(--ease-out);
-}
-.music[data-side="b"] .disc { rotate: 1turn; }
-.disc__label {
-  width: 36%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0d0d0f 0 9%, transparent 10%), var(--side);
-  transition: background-color var(--dur-slow) var(--ease-out);
-}
-.disc__label::after { /* a small mark on the label, so the turn reads as a turn */
-  content: "";
-  display: block;
-  width: 3px;
-  height: 22%;
-  margin: 12% auto 0;
-  border-radius: 2px;
-  background: rgb(10 10 11 / 0.55);
-}
-@media (min-width: 48rem) { .disc { width: 80px; } }
-.side-tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); }
-.side-tab {
-  display: grid;
-  min-height: 52px;
-  padding: var(--space-2) var(--space-4);
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--text-muted);
-  font: inherit;
-  text-align: left;
-  line-height: var(--lh-ui);
-  cursor: pointer;
-  transition: background-color var(--dur-fast), color var(--dur-fast);
-}
-.side-tab__side { font-size: var(--fs-xs); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-faint); transition: color var(--dur-fast); }
-.side-tab__name { font-size: var(--fs-base); font-weight: 600; letter-spacing: var(--tracking-tight); white-space: nowrap; }
-@media (min-width: 30rem) { .side-tab { padding-inline: var(--space-5); } }
-.side-tab[aria-selected="true"] { background: color-mix(in oklab, var(--side) 16%, transparent); color: var(--text); }
-.side-tab[aria-selected="true"] .side-tab__side { color: var(--side); }
-@media (hover: hover) { .side-tab[aria-selected="false"]:hover { background: var(--surface-hover); color: var(--text); } }
-.side-tab:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; }
-.side + .side { margin-top: var(--space-9); } /* no JS: both sides stack */
-.side-switch:not([hidden]) ~ .side { margin-top: 0; }
-.side[hidden] { display: none; }
-.side__intro { max-width: var(--measure); margin: 0 auto var(--space-6); color: var(--text-muted); text-align: center; text-wrap: pretty; }
-.music .pill { border-color: color-mix(in oklab, var(--side) 40%, transparent); color: var(--side); }
-@media (hover: hover) {
-  .music .track:hover { border-color: color-mix(in oklab, var(--side) 45%, var(--border)); }
-  .music .track__head:hover .track__link { color: var(--side); }
-  .music .track__head:hover .icon-link { background: var(--side); border-color: var(--side); color: var(--accent-ink); }
-}
-.music .track__link:focus-visible { color: var(--side); }
-.music .track__link:focus-visible::after { outline-color: var(--side); }
-/* Side B cards: 16:9 video stills shown whole (no sleeve crop), with a meta line under the title */
-.track__player--video { aspect-ratio: 16 / 9; }
-.track__player--video img { scale: none; }
-.track__player--video .btn { place-self: end start; margin: var(--space-3); } /* corner, clear of the title baked into the still */
-/* Side B: the newest video leads full width (player left, text right from 60rem), the next two pair up below */
-@media (min-width: 48rem) {
-  .tracks--videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tracks--videos > :first-child { grid-column: 1 / -1; }
-}
+.music-head__intro { max-width: var(--measure); margin-top: var(--space-4); color: var(--text-muted); text-wrap: pretty; }
+.music-head { padding-bottom: var(--space-6); }
+.outlet { --side: var(--accent); display: grid; gap: var(--space-5); padding-block: var(--space-7); border-top: 1px solid var(--border); }
+.outlet--youtube { --side: var(--crema); }
+.outlet--youtube .outlet__pic { aspect-ratio: 16 / 10; }
+.outlet__pic { order: -1; position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: radial-gradient(closest-side, color-mix(in oklab, var(--side) 22%, transparent), transparent); }
 @media (min-width: 60rem) {
-  .tracks--videos > :first-child { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
-  .tracks--videos > :first-child .track__head { padding: var(--space-5); }
-  .tracks--videos > :first-child .track__title { font-size: var(--fs-xl); }
+  .outlet { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); align-items: center; padding-block: var(--space-8); }
+  .outlet__pic { order: 0; }
 }
-.track__text { display: grid; gap: var(--space-1); min-width: 0; }
-.track__meta { color: var(--text-faint); font-size: var(--fs-sm); line-height: var(--lh-ui); }
+.outlet__where { color: var(--side); font-size: var(--fs-sm); font-weight: 500; }
+.outlet__title { margin-top: var(--space-1); font-size: var(--fs-3xl); font-weight: var(--fw-heavy); line-height: var(--lh-tight); letter-spacing: var(--tracking-display); }
+.outlet__desc { max-width: 44ch; margin-top: var(--space-3); color: var(--text-muted); text-wrap: pretty; }
+.outlet__list { margin-block: var(--space-5); padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.outlet__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.outlet__thumb { display: block; width: 52px; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ring-photo); }
+.outlet--youtube .outlet__thumb { width: 84px; aspect-ratio: 16 / 9; }
+.outlet__thumb img, .outlet__card img { width: 100%; height: 100%; object-fit: cover; }
+.outlet--soundcloud .outlet__thumb img, .outlet--soundcloud .outlet__card img { scale: 1.46; } /* crop the cover's white sleeve and baked-in title to the inner artwork */
+.outlet__name { display: grid; font-weight: 600; line-height: var(--lh-snug); transition: color var(--dur-fast); }
+.outlet__name small { margin-top: 2px; color: var(--text-faint); font-size: var(--fs-sm); font-weight: 400; }
+.outlet__go { width: 20px; height: 20px; color: var(--text-faint); transition: color var(--dur-fast), translate var(--dur-fast); }
+.outlet__item:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; border-radius: var(--r-xs); }
+.outlet__item:focus-visible .outlet__name, .outlet__item:focus-visible .outlet__go { color: var(--side); }
+/* The fan: three covers, the newest on top; it opens a little on hover */
+.outlet__card {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--ring-photo);
+  transition: rotate var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out);
+}
+.outlet--youtube .outlet__card { width: 56%; aspect-ratio: 16 / 9; }
+.outlet__card:nth-child(1) { rotate: -9deg; translate: -34% 6%; }
+.outlet__card:nth-child(2) { rotate: 7deg; translate: 34% 4%; }
+.outlet__card:nth-child(3) { translate: 0 -4%; }
+@media (hover: hover) {
+  .outlet__item:hover .outlet__name, .outlet__item:hover .outlet__go { color: var(--side); }
+  .outlet__item:hover .outlet__go { translate: 2px -2px; }
+  .outlet:hover .outlet__card:nth-child(1) { rotate: -13deg; translate: -44% 8%; }
+  .outlet:hover .outlet__card:nth-child(2) { rotate: 11deg; translate: 44% 6%; }
+}
 
 /* ==========================================================================
    CONTACT: centered single-action page in a 40rem column; the heading assembles once
