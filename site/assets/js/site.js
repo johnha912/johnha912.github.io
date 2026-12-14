@@ -29,31 +29,9 @@
   burger?.addEventListener("click", () => setMenu(!nav.hasAttribute("data-open")));
   matchMedia("(min-width: 60rem)").addEventListener("change", (e) => e.matches && setMenu(false));
 
-  /* ---------- Coffee Blog dropdown (click/keyboard; hover handled in CSS) ---------- */
-  document.querySelectorAll(".has-menu").forEach((item) => {
-    const toggle = item.querySelector(".submenu-toggle");
-    const set = (open) => {
-      item.toggleAttribute("data-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-    };
-    toggle.addEventListener("click", () => { item.removeAttribute("data-dismissed"); set(!item.hasAttribute("data-open")); });
-    item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) { set(false); item.removeAttribute("data-dismissed"); } });
-    item.addEventListener("pointerleave", () => item.removeAttribute("data-dismissed"));
-    document.addEventListener("click", (e) => { if (!item.contains(e.target)) set(false); });
-  });
-
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (nav?.hasAttribute("data-open")) { setMenu(false); burger.focus(); }
-    // Close the dropdown even while the pointer or focus is still on it (CSS opens it on :hover / :focus-within).
-    document.querySelectorAll(".has-menu").forEach((m) => {
-      if (!m.hasAttribute("data-open") && !m.matches(":hover, :focus-within")) return;
-      m.removeAttribute("data-open");
-      m.setAttribute("data-dismissed", "");
-      const toggle = m.querySelector(".submenu-toggle");
-      toggle.setAttribute("aria-expanded", "false");
-      if (m.querySelector(".submenu")?.contains(document.activeElement)) toggle.focus();
-    });
   });
 
   /* ---------- Site search (command palette over a static index) ---------- */
@@ -69,6 +47,7 @@
     { t: "What stops a spreadsheet user from learning data?", u: "/tech/datafromzero/", s: "Tech", k: "case study datafromzero market research insights report exhibits sources mobile page speed lighthouse job postings sql python ai beginners roadmap limitations future work" },
     { t: "Can a number keep an AI coding agent honest?", u: "/tech/keeploop/", s: "Tech", k: "case study keeploop noise keep gate holdout seeds autoresearch evaluation" },
     { t: "Where should a veteran study IT?", u: "/tech/school-decision/", s: "Tech", k: "case study mini wrangling pandas join sql schema normal form descriptive statistics crime startup rank universities shortlist decision" },
+    { t: "Off the Clock", u: "/off-the-clock/", s: "Page", k: "hobbies interests coffee music photography off the clock" },
     { t: "Coffee Blog", u: "/coffee-blog/", s: "Coffee", k: "coffee lover brew guides recipes" },
     { t: "Pour Over / Flash Brew", u: "/coffee-blog/pour-over-flash-brew/", s: "Coffee", k: "v60 japanese iced coffee bloom pour" },
     { t: "AeroPress", u: "/coffee-blog/aeropress/", s: "Coffee", k: "inverted immersion pressure" },
