@@ -1600,6 +1600,26 @@ main { flex: 1; padding-top: var(--nav-h); }
 .exhibit .cc-chart--topMetros { min-height: 380px; }
 .exhibit .cc-chart--composite { min-height: 240px; }
 .exhibit .cc-chart--sensitivity { min-height: 260px; }
+.exhibit .cc-chart--crimeEcdf { min-height: 340px; }
+.exhibit .cc-chart--crimeStrip { min-height: 260px; }
+.exhibit .cc-chart--whatif { min-height: 400px; }
+/* What-if panel (Exhibit 10): every text slot that changes with a slider has a fixed height, so dragging never moves the page. */
+.whatif__controls { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.whatif__controls[hidden] { display: none; }
+.whatif__control { display: grid; gap: var(--space-1); }
+.whatif__control label { font-size: var(--fs-sm); font-weight: 600; }
+.whatif__control output { min-height: 1.5em; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.whatif__control input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.whatif__reset { justify-self: start; }
+.whatif__stats { margin-top: var(--space-5); }
+.whatif__stats dt { font-size: var(--fs-xl); }
+.whatif__stats [data-whatif-stat="top"] { min-height: 2.4em; font-size: var(--fs-lg); line-height: 1.2; }
+.whatif__more { min-height: 1.6em; margin-top: var(--space-2); font-size: var(--fs-xs); line-height: 1.6; color: var(--text-faint); }
+@media (min-width: 48rem) {
+  .whatif__controls { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .whatif__control output { min-height: 3em; }
+  .whatif__reset { grid-column: 1 / -1; }
+}
 .exhibit .exhibit__panel .cc-chart { margin-top: var(--space-2); }
 .exhibit .chart-table { overflow-x: auto; }
 @container (min-width: 640px) {
