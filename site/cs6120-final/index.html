@@ -199,10 +199,11 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 <script src="exams.js?v=20261211"></script>
 <script src="start.js"></script>
 <script src="ladder.js?v=20261213"></script>
+<script src="practice.js?v=20261214"></script>
 <script>
 (function(){
   "use strict";
-  var D = window.CS, EX = window.EXAMS || [], MK = EX.filter(function(m){return !m.sample;}), START = window.START || "", LADDER = window.LADDER || "", app = document.getElementById("app"), NS = "cs6120-final:";
+  var D = window.CS, EX0 = window.EXAMS || [], EX = EX0.filter(function(m){return m.sample;}).concat(window.PRACTICE || [], EX0.filter(function(m){return !m.sample;})), MK = EX.filter(function(m){return !m.sample && !m.practice;}), PR = EX.filter(function(m){return m.practice;}), START = window.START || "", LADDER = window.LADDER || "", PRIO = "The instructor\u2019s advice on Dec 13, highest return first. P0: questions that mirror the quizzes, changing one thing (a different loss, new words, new counts) so you learn the method, not the answer. P1: questions that stretch the homework and labs into edge cases and formats without code (shapes, masks, complexity, multi-head). P2: questions that connect lectures (MSE vs BCE, what k does in skip-gram, LoRA vs fine-tuning). The questions here are ours; the solutions are unofficial.", app = document.getElementById("app"), NS = "cs6120-final:";
   var BLOCKS = [
     {t:"0:00–0:50", h:"Learn", m:50},
     {t:"0:50–2:00", h:"Worked examples", m:70},
@@ -273,9 +274,10 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     var mins=CRAM.reduce(function(a,x){return a+x[1];},0);
     var h='<section class="hero"><div class="eyebrow">CS6120 Natural Language Processing · Fall 2026 final</div>'+
       '<h1>Master every skill on the final.</h1>'+
-      '<p class="lede">'+D.length+' skills from the slides, recordings, assignments and labs, plus five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
-      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#sample">Instructor\'s sample quizzes</a><a class="btn" href="#ladder">Formula ladder</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
+      '<p class="lede">'+D.length+' skills from the slides, recordings, assignments and labs, plus practice sets and five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework. He hands out the cheat sheet in the room, and you may not bring your own printed sheet, so learn to use each formula rather than planning to print one.</p>'+
+      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#sample">Instructor\'s sample quizzes</a><a class="btn primary" href="#p0">Practice P0 → P1 → P2</a><a class="btn" href="#ladder">Formula ladder</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
       '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
+      '<div class="panel" style="margin-top:12px"><h3 style="margin-top:0">Last day: the instructor\'s order</h3><p class="tag" style="margin:0 0 8px">'+PRIO+'</p><ol class="clean">'+PR.map(function(m){ var b=store("best-"+m.id); return '<li><a href="#'+m.id+'"><b>'+m.practice+' · '+m.title+'</b></a> · '+m.total+' pts · ~'+m.minutes+' min'+(b!=null?' · best '+b+'/'+m.total:'')+'<br><span class="tag">'+m.note+'</span></li>'; }).join("")+'</ol></div>'+
       '<div class="stats"><div class="stat"><b>'+D.length+'</b><span>skills</span></div>'+
       '<div class="stat"><b>'+nq+'</b><span>quiz questions</span></div>'+
       '<div class="stat"><b>'+MK.length+'</b><span>written mock exams</span></div>'+
@@ -399,11 +401,12 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     return shuffle(out);
   }
 
+  function lab(m){ return m.sample?"★":m.practice?m.practice:MK.indexOf(m)+1; }
   function mocks(){
     app.innerHTML='<section class="hero"><div class="eyebrow">Written format · show all work · 180 minutes each</div><h1>Mock exams</h1>'+
-      '<p class="lede">The instructor\'s own sample (Quizzes 1–6, marked ★), then five original exams in the same format: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part. Full = correct method and result; Half = correct method with a slip, or a correct result without the key step; Zero = wrong method or blank. After grading, the score-by-skill table tells you what to review.</p></section>'+
+      '<p class="lede">The instructor\'s own sample (Quizzes 1–6, marked ★), then three practice sets in the order the instructor recommends (P0 quiz variations, P1 labs and homework, P2 links across lectures), then five original exams in the same format: derivations, DP tables, probabilities and attention by hand, no calculator. Use only the equation sheet you would get in the room. Start the timer, write on paper, then open each solution and grade every part. Full = correct method and result; Half = correct method with a slip, or a correct result without the key step; Zero = wrong method or blank. After grading, the score-by-skill table tells you what to review.</p></section>'+
       '<div class="grid">'+EX.map(function(m,i){ var b=store("best-"+m.id);
-        return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+(m.sample?'★':MK.indexOf(m)+1)+'</span><span class="t">'+(m.sample?'<span class="tag">Sample from the instructor</span><br>':'')+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
+        return '<a class="card'+(b!=null&&b>=0.85*m.total?' done':'')+'" href="#'+m.id+'"><span class="num">'+lab(m)+'</span><span class="t">'+(m.sample?'<span class="tag">Sample from the instructor</span><br>':m.practice?'<span class="tag">Instructor\'s priority '+m.practice+'</span><br>':'')+m.title+'</span><span class="s">'+m.note+'</span><span class="sc">'+(b!=null?b+'/'+m.total:'—')+'</span></a>'; }).join("")+
       '<a class="card" href="#mix"><span class="num">+</span><span class="t">Quick-fire drill</span><span class="s">33 multiple-choice questions drawn from all skills; new set on every reset.</span><span class="sc">'+(store("best-mix")!=null?store("best-mix")+'/33':'—')+'</span></a>'+
       '<a class="card" href="#misses"><span class="num">↺</span><span class="t">Retry my misses</span><span class="s">Every quiz question you got wrong and have not yet answered correctly.</span><span class="sc">'+missItems().length+'</span></a>'+
       '</div><div class="pager"><a class="btn" href="#home">← All skills</a></div>';
@@ -411,8 +414,8 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 
   function written(m, idx){
     var key="grade-"+m.id, g=store(key)||{};
-    var h='<section class="hero"><div class="eyebrow">'+(m.sample?'Sample from the instructor':'Mock exam '+(MK.indexOf(m)+1)+' of '+MK.length)+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
-      '<p class="lede">'+(m.sample?'<span class="panel trap" style="display:block;margin:0 0 10px;padding:10px 14px"><b>Instructor\'s sample.</b> Questions from the instructor\'s “CS6120 Quizzes 1–6 Exam Preparation” packet. The solutions are unofficial.</span>':'')+m.note+' Closed book, no calculator, show all work. Budget about '+(Math.round(m.minutes/m.total*10)/10)+' minutes per point. Open a solution only after you have written your own answer.</p>'+
+    var h='<section class="hero"><div class="eyebrow">'+(m.sample?'Sample from the instructor':m.practice?'Practice set '+m.practice+' of P0–P2':'Mock exam '+(MK.indexOf(m)+1)+' of '+MK.length)+' · '+m.total+' points · '+m.minutes+' minutes</div><h1>'+m.title+'</h1>'+
+      '<p class="lede">'+(m.sample?'<span class="panel trap" style="display:block;margin:0 0 10px;padding:10px 14px"><b>Instructor\'s sample.</b> Questions from the instructor\'s “CS6120 Quizzes 1–6 Exam Preparation” packet. The solutions are unofficial.</span>':m.practice?'<span class="panel formula" style="display:block;margin:0 0 10px;padding:10px 14px">'+PRIO+'</span>':'')+m.note+' Closed book, no calculator, show all work. Budget about '+(Math.round(m.minutes/m.total*10)/10)+' minutes per point. Open a solution only after you have written your own answer.</p>'+
       '<div class="pager noprint" style="justify-content:flex-start;margin:12px 0 0"><button class="btn" type="button" id="pq">Print questions</button><button class="btn" type="button" id="pk">Print with solutions</button></div></section>'+
       TIMERHTML("Start "+m.minutes+"-minute timer","stick");
     m.problems.forEach(function(p,pi){
@@ -482,7 +485,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
   /* ---------- formula sheet ---------- */
   function sheet(){
     app.innerHTML='<section class="hero"><div class="eyebrow">All 11 skills on one page</div><h1>Formula sheet</h1>'+
-      '<p class="lede">Every formula from every skill, in exam order. The instructor supplies an equation sheet in the room; use this page to make sure you can apply each line without looking anything else up.</p></section>'+
+      '<p class="lede">Every formula from every skill, in exam order. The instructor hands out his own cheat sheet in the room, and students may not bring a printed sheet, so this page is for practice, not for printing. Make sure you can apply each line without looking anything else up.</p></section>'+
       D.map(function(c){ return '<section class="fs" id="f-'+c.id+'"><h2><span>'+c.n+'. '+c.title+'</span><a href="#'+c.id+'/formulas">Open skill →</a></h2>'+
         '<div class="panel formula"><ul class="clean">'+c.formulas.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
         '<div class="panel trap"><h3>Exam traps</h3><ul class="clean">'+c.traps.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div></section>'; }).join("")+
@@ -510,13 +513,13 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
   function menuHTML(){
     var cur=location.hash.slice(1).split("/")[0]||"home";
     function a(href,label,num){ var id=href.slice(1).split("/")[0]; return '<a href="'+href+'"'+(id===cur?' class="cur" aria-current="page"':'')+'>'+(num?'<span class="n">'+num+'</span>':'')+'<span>'+label+'</span></a>'; }
-    return '<h4>Pages</h4>'+a("#home","Home &amp; plan","⌂")+a("#start","Start here: notation &amp; templates","★")+a("#ladder","Formula ladder: y = mx + b and up","↗")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+a("#misses","Retry my misses","↺")+
+    return '<h4>Pages</h4>'+a("#home","Home &amp; plan","⌂")+a("#start","Start here: notation &amp; templates","★")+a("#ladder","Formula ladder: y = mx + b and up","↗")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams &amp; practice sets","✎")+a("#mix","Quick-fire drill","⚡")+a("#misses","Retry my misses","↺")+
       '<h4>Skills</h4>'+D.map(function(c){
         return '<details'+(c.id===cur?' open':'')+'><summary><span class="n">'+c.n+'</span><span>'+c.title+'</span></summary><div class="sub">'+
           SECS.map(function(s){ return '<a href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+
           c.examples.map(function(x,i){ return '<a href="#'+c.id+'/ex-'+(i+1)+'"><span class="clamp">Example '+(i+1)+': '+x.q+'</span></a>'; }).join("")+
           '</div></details>'; }).join("")+
-      '<h4>Mock exams</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", m.sample?"★":MK.indexOf(m)+1); }).join("")+
+      '<h4>Exams and practice</h4>'+EX.map(function(m,i){ return a("#"+m.id, m.title+" · "+m.total+" pts", lab(m)); }).join("")+
       '<p class="empty">Tip: press <span class="kbd">/</span> anywhere to search.</p>';
   }
   function esc(s){ return s.replace(/[&<>]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[ch];}); }
