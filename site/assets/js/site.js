@@ -68,7 +68,7 @@
     { t: "Mini Wrangling for a School Decision", u: "/tech/#school-decision", s: "Tech", k: "pandas data wrangling pipeline crime universities startup veteran dash" },
     { t: "What stops a spreadsheet user from learning data?", u: "/tech/datafromzero/", s: "Tech", k: "case study datafromzero market research insights report exhibits sources mobile page speed lighthouse job postings sql python ai beginners roadmap limitations future work" },
     { t: "Can a number keep an AI coding agent honest?", u: "/tech/keeploop/", s: "Tech", k: "case study keeploop noise keep gate holdout seeds autoresearch evaluation" },
-    { t: "Where should a veteran study IT?", u: "/tech/school-decision/", s: "Tech", k: "case study mini wrangling pandas crime startup rank universities shortlist decision" },
+    { t: "Where should a veteran study IT?", u: "/tech/school-decision/", s: "Tech", k: "case study mini wrangling pandas join sql schema normal form descriptive statistics crime startup rank universities shortlist decision" },
     { t: "Coffee Blog", u: "/coffee-blog/", s: "Coffee", k: "coffee lover brew guides recipes" },
     { t: "Pour Over / Flash Brew", u: "/coffee-blog/pour-over-flash-brew/", s: "Coffee", k: "v60 japanese iced coffee bloom pour" },
     { t: "AeroPress", u: "/coffee-blog/aeropress/", s: "Coffee", k: "inverted immersion pressure" },

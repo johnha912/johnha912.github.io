@@ -25,14 +25,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Where should a veteran study IT? | Nguyen “John” Ha</title>
-<meta name="description" content="A case study: a reproducible pandas pipeline that joins crime statistics, university program data and startup-metro rankings to shortlist IT and MIS programs for a military veteran: 7,804 universities down to 23 candidates in 4 cities.">
+<meta name="description" content="A case study: profiling three public datasets, modeling them as SQL tables, turning a veteran’s wishes into rules and joining it all in pandas to shortlist IT and MIS programs: 7,804 universities down to 23 candidates in 4 cities.">
 <link rel="canonical" href="https://johnha.info/tech/school-decision/">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nguyen “John” Ha">
 <meta property="og:title" content="Where should a veteran study IT? | Nguyen “John” Ha">
-<meta property="og:description" content="A case study: a reproducible pandas pipeline that joins crime statistics, university program data and startup-metro rankings to shortlist IT and MIS programs for a military veteran: 7,804 universities down to 23 candidates in 4 cities.">
+<meta property="og:description" content="A case study: profiling three public datasets, modeling them as SQL tables, turning a veteran’s wishes into rules and joining it all in pandas to shortlist IT and MIS programs: 7,804 universities down to 23 candidates in 4 cities.">
 <meta property="og:url" content="https://johnha.info/tech/school-decision/">
 <meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="/assets/js/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Where should a veteran study IT?","description":"A case study: a reproducible pandas pipeline that joins crime statistics, university program data and startup-metro rankings to shortlist IT and MIS programs for a military veteran: 7,804 universities down to 23 candidates in 4 cities.","image":["https://johnha.info/assets/img/tech-school-decision-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-10","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/school-decision/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Where should a veteran study IT?","description":"A case study: profiling three public datasets, modeling them as SQL tables, turning a veteran’s wishes into rules and joining it all in pandas to shortlist IT and MIS programs: 7,804 universities down to 23 candidates in 4 cities.","image":["https://johnha.info/assets/img/tech-school-decision-1200.webp"],"author":{"@type":"Person","name":"Nguyen Ha","alternateName":"John Ha","url":"https://johnha.info/about/"},"dateModified":"2026-12-14","inLanguage":"en-US","mainEntityOfPage":"https://johnha.info/tech/school-decision/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johnha.info/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://johnha.info/tech/"},{"@type":"ListItem","position":3,"name":"Where should a veteran study IT?","item":"https://johnha.info/tech/school-decision/"}]}</script>
 <script src="/assets/js/case-charts.js" defer></script>
 </head>
@@ -92,7 +92,7 @@
 <article class="case">
   <header class="case__head">
     <h1 class="ed-title">Where should a veteran study IT?</h1>
-    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, personal project · 5&nbsp;min&nbsp;read</p>
+    <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, personal project · 11&nbsp;min&nbsp;read</p>
   </header>
 
   <figure class="case__hero">
@@ -107,7 +107,7 @@
 
   <section class="case__part" aria-labelledby="part-brief">
     <h2 class="case__part-title" id="part-brief">Brief</h2>
-    <p class="case__standfirst">The scenario: Robert has left the military and wants to study IT or MIS somewhere safe, urban and good for startups. I combined crime, university and startup-ranking data and narrowed 7,804 universities to 23 candidates in four cities.</p>
+    <p class="case__standfirst">Robert has finished his military service and wants to study IT or MIS. He’d like a safe city, an urban campus and a strong startup scene. I had three public datasets that each answer one piece of that, and no two of them share a key. This page follows the work in order: size up the data, model it as tables, turn Robert’s wishes into rules, join everything in pandas, then read the result.</p>
     <div class="case__credit">
       <p>A personal project I took on myself, not coursework. I picked the scenario, datasets and criteria and wrote the first analysis; Claude Code then helped turn it into a package with a CLI, charts, an app, tests and CI.</p>
       <a class="icon-star" href="https://github.com/johnha912/mini-wrangling-for-school-decision" target="_blank" rel="noopener" aria-label="Star Mini Wrangling on GitHub (opens in a new tab)" title="Star on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></a>
@@ -117,41 +117,187 @@
       <dl class="stats">
         <div><dt>23</dt><dd>candidate universities in San Jose, Austin, Los Angeles and San Diego</dd></div>
         <div><dt>7,804</dt><dd>universities in the starting dataset</dd></div>
-        <div><dt>3</dt><dd>datasets joined on city and state</dd></div>
-        <div><dt>10</dt><dd>data-quality fixes over the original script</dd></div>
+        <div><dt>3</dt><dd>datasets with no shared key, joined on city and state</dd></div>
+        <div><dt>33</dt><dd>cities that have both a crime rate and a startup rank</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="case__part" aria-labelledby="part-method">
-    <h2 class="case__part-title" id="part-method">Method</h2>
+  <section class="case__part" aria-labelledby="part-situation">
+    <h2 class="case__part-title" id="part-situation">Situational analysis</h2>
     <div class="case__sec">
-      <h3 class="case__title">Five rules, all from the data</h3>
-      <p>None of the thresholds are typed in by hand. Each one is a percentile worked out with <code>quantile()</code>, so you can change a rule from the command line or with a slider in the Dash app.</p>
-      <div class="table-scroll" role="region" aria-label="The decision rules, scrolls sideways" tabindex="0">
-        <table class="results results--wrap">
-          <caption class="visually-hidden">The decision rules</caption>
-          <thead><tr><th scope="col">Rule</th><th scope="col">Implementation</th><th scope="col">Default</th></tr></thead>
+      <h3 class="case__title">What I had to work with</h3>
+      <p>Before writing a single rule I profiled each file: how many rows, what one row stands for, what’s missing and how the numbers spread out.</p>
+      <dl class="method">
+        <div><dt>Crime</dt><dd><code>Crime.csv</code>, 378 rows × 12 columns. One row per metro area or metro division, with violent and property crime per 100,000 residents and their sub-types.</dd></div>
+        <div><dt>Universities</dt><dd><code>University_info.xlsb</code>, 7,804 rows × 1,729 columns. A 2013 College Scorecard extract, one row per campus, keyed by the federal <code>UNITID</code>.</dd></div>
+        <div><dt>Startups</dt><dd><code>metro_startup_ranking.csv</code>, 40 rows × 5 columns. One row per metro area, ranked 1 to 40.</dd></div>
+        <div><dt>Codebook</dt><dd>A data dictionary for the university file, which explains codes such as <code>LOCALE</code>.</dd></div>
+      </dl>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Crime rates center near 3,000 per 100,000</h3>
+      <p>After cleaning, 357 areas have both a violent and a property rate. Their total averages 2,986 crimes per 100,000 residents, with a standard deviation of 944 and a range from 512 to 5,862. The mean and the median (2,979) are almost equal and the skew is small, 0.29, so the median works as a fair line between safer and less safe. Property crime is most of every total; violent crime is a median 12% of it.</p>
+      <p>Twenty-one rows didn’t make it. Seven areas are missing a violent or a property rate, Denver and Houston among them. Five have no city name. And nine cities show up twice, once as a whole metro area and once as a smaller metro division.</p>
+      <figure class="exhibit" aria-labelledby="ex1-title"><p class="exhibit__no">Exhibit 1</p><p class="exhibit__title" id="ex1-title">Most areas report between 2,000 and 4,000 crimes per 100,000 residents</p><p class="exhibit__sub">Total crime rate (violent plus property) per 100,000 residents, number of areas (n = 357)</p><div class="cc-chart cc-chart--crimeHist" data-cc-chart="crimeHist" role="img" aria-label="Bar chart: number of areas per 500-wide band of total crime rate per 100,000 residents, from 500 to 5,999. The 3,000 to 3,499 band is tallest with 78 areas. A dashed line marks the median, 2,979, inside the 2,500 to 2,999 band of 61 areas. The numbers are in the table below."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Areas by band of total crime rate</caption><thead><tr><th scope="col">Crime rate / 100k</th><th scope="col">Areas</th></tr></thead><tbody><tr><th scope="row">500–999</th><td>2</td></tr><tr><th scope="row">1,000–1,499</th><td>11</td></tr><tr><th scope="row">1,500–1,999</th><td>42</td></tr><tr><th scope="row">2,000–2,499</th><td>64</td></tr><tr><th scope="row">2,500–2,999</th><td>61</td></tr><tr><th scope="row">3,000–3,499</th><td>78</td></tr><tr><th scope="row">3,500–3,999</th><td>50</td></tr><tr><th scope="row">4,000–4,499</th><td>29</td></tr><tr><th scope="row">4,500–4,999</th><td>10</td></tr><tr><th scope="row">5,000–5,499</th><td>6</td></tr><tr><th scope="row">5,500–5,999</th><td>4</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: The highlighted band holds the median, 2,979.4. Mean 2,986, standard deviation 944.</p><p>Source: <code>Crime.csv</code> after <code>clean_crime()</code>, mini-wrangling-for-school-decision</p></figcaption></figure>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Most campuses are urban, and most don’t teach computing</h3>
+      <p>The university file is wide: 1,729 columns, one row per campus, and no duplicate <code>UNITID</code>. By <code>LOCALE</code>, 3,585 campuses are in a city, 2,298 in a suburb, 927 in a town and 570 in rural areas; 424 have no code at all. <code>PCIP11</code>, the share of a school’s degrees awarded in computer and information sciences, is zero for 4,132 schools and missing for 718. Only 2,954 award any, so its median is zero. The file also leans for-profit: 3,762 campuses, close to half.</p>
+      <figure class="exhibit" aria-labelledby="ex2-title"><p class="exhibit__no">Exhibit 2</p><p class="exhibit__title" id="ex2-title">Nine in ten campuses are urban, but only about four in ten award any CS or IT degree</p><p class="exhibit__sub">Universities in the 2013 College Scorecard extract, number of campuses (n = 7,804)</p><div class="exhibit__panels exhibit__panels--2"><div class="exhibit__panel"><p class="exhibit__panel-title">Campus setting (<code>LOCALE</code>)</p><div class="cc-chart cc-chart--locale" data-cc-chart="locale" role="img" aria-label="Bar chart of campuses by setting: city 3,585, suburb 2,298, town 927, rural 570, no code 424."></div></div><div class="exhibit__panel"><p class="exhibit__panel-title">CS / IT degrees (<code>PCIP11</code>)</p><div class="cc-chart cc-chart--csDegrees" data-cc-chart="csDegrees" role="img" aria-label="Bar chart of campuses by CS or IT degrees: awards some 2,954, awards none 4,132, missing 718."></div></div></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Campuses by setting and by CS or IT degrees</caption><thead><tr><th scope="col">Group</th><th scope="col">Campuses</th></tr></thead><tbody><tr><th scope="row">City</th><td>3,585</td></tr><tr><th scope="row">Suburb</th><td>2,298</td></tr><tr><th scope="row">Town</th><td>927</td></tr><tr><th scope="row">Rural</th><td>570</td></tr><tr><th scope="row">No LOCALE code</th><td>424</td></tr><tr><th scope="row">Awards some CS / IT degrees</th><td>2,954</td></tr><tr><th scope="row">Awards none</th><td>4,132</td></tr><tr><th scope="row">PCIP11 missing</th><td>718</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: Emerald bars are the groups that can pass Robert’s rules. “Nine in ten” counts cities, suburbs and towns among the 7,380 campuses with a code.</p><p>Source: <code>University_info.xlsb</code> and its data dictionary, mini-wrangling-for-school-decision</p></figcaption></figure>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">The startup ranking is clean, apart from its text</h3>
+      <p>Forty metros, ranked 1 to 40, with no gaps, no ties and nothing missing. The trouble is in the text columns. Thirteen metros cover more than one state, and the file writes them as a single string such as “Missouri-Kansas.” States are full names, while the other two files use two-letter codes. And ten main cities are written without spaces, like “LosAngeles” and “SanJose.”</p>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Safety and startups pull slightly apart</h3>
+      <p>Across the 33 cities that have both a crime rate and a startup rank, the correlation between the two is −0.30. It’s weak, but it leans the wrong way for Robert: the better-ranked startup metros tend to report a bit more crime. That told me early on that few cities would clear both bars.</p>
+    </div>
+  </section>
+
+  <section class="case__part" aria-labelledby="part-model">
+    <h2 class="case__part-title" id="part-model">Data model</h2>
+    <div class="case__sec">
+      <h3 class="case__title">Three tables and no foreign key</h3>
+      <p>If these files lived in a database, this is the schema I’d want after cleaning. Every table has a clear grain and a primary key. What’s missing is a foreign key between them. The only thing they share is a place, written as a city name and a state.</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>sql · target schema</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>-- one row per city
+CREATE TABLE city_crime (
+  city           TEXT,
+  state          CHAR(2),
+  violent_rate   NUMERIC,     -- per 100k residents
+  property_rate  NUMERIC,     -- per 100k residents
+  PRIMARY KEY (city, state)
+);
+
+-- one row per metro area
+CREATE TABLE metro (
+  metro_code     INT PRIMARY KEY,
+  metro_name     TEXT,
+  main_city      TEXT,
+  startup_rank   INT UNIQUE   -- 1 = best
+);
+
+-- one row per metro and state
+CREATE TABLE metro_state (
+  metro_code     INT REFERENCES metro,
+  state          CHAR(2),
+  PRIMARY KEY (metro_code, state)
+);
+
+-- one row per campus
+CREATE TABLE university (
+  unitid         INT PRIMARY KEY,
+  name           TEXT,
+  city           TEXT,
+  state          CHAR(2),
+  locale         SMALLINT,    -- IPEDS code, 11 to 43
+  pcip11         NUMERIC,     -- share of degrees in CS / IT
+  cip11_bachl    SMALLINT     -- offers a CS / IT bachelor’s
+);</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+      <p>The relationships are all many-to-one. Many campuses sit in one city. A city has at most one crime row and is the main city of at most one ranked metro, and that metro can reach into several states through <code>metro_state</code>. That shape matters later: as long as each lookup returns one row, a join can’t multiply campuses.</p>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Where the raw files break normal form</h3>
+      <p>The raw files don’t look like that schema. Each problem below is a textbook normal-form issue, and each one showed up as a wrong number somewhere before I fixed it.</p>
+      <div class="table-scroll" role="region" aria-label="Normal-form problems in the raw files, scrolls sideways" tabindex="0">
+        <table class="results results--wrap results--nf">
+          <caption class="visually-hidden">Normal-form problems in the raw files and their fixes</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">Problem</th><th scope="col">Rule</th><th scope="col">Fix</th></tr></thead>
           <tbody>
-          <tr><td>Safety</td><td>Violent plus property crime per 100k, below the median of 357 cities</td><td>&lt; 2,979.4</td></tr>
-          <tr><td>Entrepreneurship</td><td>Metro startup rank in the top 25% of 40 ranked metros</td><td>rank ≤ 10.75</td></tr>
-          <tr><td>Urban</td><td>IPEDS locale is city, suburb or town</td><td>not rural</td></tr>
-          <tr><td>IT / MIS program</td><td>Awards CS / IT degrees and offers a CS / IT bachelor’s</td><td>PCIP11 &gt; 0</td></tr>
-          <tr><td>Location match</td><td>University, crime row and metro agree on city and state</td><td>exact</td></tr>
+          <tr><td>Startups</td><td>13 of 40 rows hold a list of states in one cell, such as “Missouri-Kansas”</td><td>1NF</td><td>Split and explode to one row per metro and state, 40 rows to 60</td></tr>
+          <tr><td>Crime</td><td>The area name packs several cities and states, such as “Chicago-Naperville-Elgin, IL-IN-WI”</td><td>1NF</td><td>Use the separate City and State columns</td></tr>
+          <tr><td>Crime</td><td>Violent crime equals murder plus rape plus robbery plus aggravated assault in all 371 complete rows, and property crime equals its three parts</td><td>3NF</td><td>Keep the two totals and ignore the parts. My first script summed every numeric column, so each crime counted twice.</td></tr>
+          <tr><td>Crime</td><td>City and state don’t identify a row: 9 cities have a metro-area row and a metro-division row</td><td>Key</td><td>Keep the metro-area row, so the grain is one row per city</td></tr>
+          <tr><td>Universities</td><td>1,729 columns with repeating groups, such as 38 <code>PCIP</code> columns, one per field of study</td><td>1NF</td><td>Read only the 8 columns the rules need</td></tr>
+          <tr><td>All three</td><td>The same value spelled differently: “California” and “CA”, “LosAngeles” and “Los Angeles”</td><td>Domain</td><td>Map state names to codes and split camel-case city names</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section class="case__part" aria-labelledby="part-criteria">
+    <h2 class="case__part-title" id="part-criteria">Robert’s criteria</h2>
+    <div class="case__sec">
+      <h3 class="case__title">From four wishes to four column tests</h3>
+      <p>Robert asked for three things and a field of study. Each one had to become a test on a column. I didn’t type any threshold by hand: each is a percentile computed with <code>quantile()</code>, so a rule can move from the command line or with a slider in the Dash app and the cutoffs follow the data.</p>
+      <div class="table-scroll" role="region" aria-label="Robert’s criteria as column tests, scrolls sideways" tabindex="0">
+        <table class="results results--wrap">
+          <caption class="visually-hidden">Robert’s criteria as column tests</caption>
+          <thead><tr><th scope="col">Robert wants</th><th scope="col">Column test</th><th scope="col">Default</th><th scope="col">Passes</th></tr></thead>
+          <tbody>
+          <tr><td>A safe city</td><td>Violent plus property crime per 100k, below the median of 357 cities</td><td>&lt; 2,979.4</td><td>178 of 357 cities</td></tr>
+          <tr><td>A startup scene</td><td>Metro startup rank in the top 25% of the 40 ranked metros</td><td>rank ≤ 10.75</td><td>10 of 40 metros</td></tr>
+          <tr><td>An urban campus</td><td><code>LOCALE</code> is a city, suburb or town, and not missing</td><td>not rural</td><td>6,810 of 7,804 campuses</td></tr>
+          <tr><td>An IT or MIS degree</td><td>Awards CS / IT degrees and offers a CS / IT bachelor’s</td><td><code>PCIP11</code> &gt; 0</td><td>1,682 of the urban campuses</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The first two rules apply to places and the last two to campuses, so no single table can answer all four. That’s the job of the join.</p>
+      <figure class="exhibit" aria-labelledby="ex3-title"><p class="exhibit__no">Exhibit 3</p><p class="exhibit__title" id="ex3-title">The campus rules leave 1,682 schools; the place rules, applied through the join, leave 23</p><p class="exhibit__sub">Universities left after each step, number of campuses</p><div class="cc-chart cc-chart--funnel" data-cc-chart="funnel" role="img" aria-label="Horizontal bar chart of campuses left after each step: 7,804 in the dataset, 6,810 urban, 2,666 with CS or IT degrees, 1,682 that also offer a CS or IT bachelor’s, 252 in a safe city, and 23 in a city that is also a top startup metro."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Campuses left after each step</caption><thead><tr><th scope="col">Step</th><th scope="col">Campuses</th></tr></thead><tbody><tr><th scope="row">In the dataset</th><td>7,804</td></tr><tr><th scope="row">Urban</th><td>6,810</td></tr><tr><th scope="row">… with CS / IT degrees</th><td>2,666</td></tr><tr><th scope="row">… and a CS / IT bachelor’s</th><td>1,682</td></tr><tr><th scope="row">… in a safe city</th><td>252</td></tr><tr><th scope="row">… in a top startup metro</th><td>23</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: The 252 schools sit in 101 safe cities. The last step keeps schools in the main city of a top-25% metro.</p><p>Source: <code>school_decision/profile.py</code> on the repo’s datasets, mini-wrangling-for-school-decision</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case__part" aria-labelledby="part-join">
+    <h2 class="case__part-title" id="part-join">The join</h2>
+    <div class="case__sec">
+      <h3 class="case__title">Fix the keys, then merge</h3>
       <ol class="flow" aria-label="The pipeline">
-        <li>load<span>three datasets</span></li>
-        <li>clean<span>rates, names, types</span></li>
-        <li>filter<span>the five rules</span></li>
+        <li>load<span>three files</span></li>
+        <li>clean<span>keys, rates, types</span></li>
+        <li>filter<span>the four rules</span></li>
         <li class="is-key">join<span>on city and state</span></li>
         <li>score<span>rank the shortlist</span></li>
       </ol>
+      <p>A join is only as good as its key, and here the key is text. So before any merge, the three tables get the same spelling. Cities are trimmed and split at camel case, states become two-letter codes, and the startup table is exploded so a metro with three states gets three rows. That last step is the <code>metro_state</code> table from the schema above.</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>python · clean_metro()</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>df["city"] = df["city"].map(normalize_city)       # "LosAngeles" -&gt; "Los Angeles"
+df["state"] = df["metro_states"].str.split("-")    # "Missouri-Kansas" -&gt; ["Missouri", "Kansas"]
+df = df.explode("state")                           # one row per metro and state
+df["state"] = df["state"].map(STATE_ABBR)          # "Missouri" -&gt; "MO"</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Two inner joins on city and state</h3>
+      <p>With clean keys, the join itself is short. Campuses that pass the campus rules meet the safe cities, then the top startup metros. Both are inner joins, so a campus survives only if its city is in both lists.</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>python · build_candidates()</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>with_crime = universities.merge(safe_cities, on=["city", "state"], how="inner")
+with_metro = with_crime.merge(top_metros, on=["city", "state"], how="inner")
+candidates = with_metro.drop_duplicates(subset="unitid")</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+      <p>Written against the schema, the same question reads like this:</p>
+      <figure class="code">
+        <figcaption class="code__bar"><span>sql · the same join</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
+        <pre tabindex="0"><code>SELECT DISTINCT u.unitid, u.name, u.city, u.state
+FROM university u
+JOIN city_crime  c  ON c.city = u.city AND c.state = u.state
+JOIN metro_state ms ON ms.state = u.state
+JOIN metro       m  ON m.metro_code = ms.metro_code AND m.main_city = u.city
+WHERE c.violent_rate + c.property_rate &lt; 2979.4   -- safe city
+  AND m.startup_rank &lt;= 10.75                      -- top 25% of metros
+  AND u.locale BETWEEN 11 AND 33                   -- city, suburb or town
+  AND u.pcip11 &gt; 0 AND u.cip11_bachl &gt;= 1;        -- CS / IT bachelor’s</code></pre>
+        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
+      </figure>
+    </div>
+    <div class="case__sec">
+      <h3 class="case__title">Why the state has to be in the key</h3>
+      <p>Nineteen city names in the crime table belong to more than one state: Columbus, Springfield, Jacksonville and others. Joining the 1,682 eligible campuses to the crime table on city alone gives 867 rows. On city and state it gives 653. The 214 extra rows are campuses wearing another state’s crime rate.</p>
+      <figure class="exhibit" aria-labelledby="ex4-title"><p class="exhibit__no">Exhibit 4</p><p class="exhibit__title" id="ex4-title">Joining on the city name alone adds 214 wrong matches</p><p class="exhibit__sub">Rows from joining the 1,682 eligible campuses to the crime table</p><div class="cc-chart cc-chart--joinKey" data-cc-chart="joinKey" role="img" aria-label="Stacked bar chart. Joining on city only gives 867 rows: 653 campuses matched to their own city and 214 matched to a same-named city in another state. Joining on city and state gives 653 rows, all correct."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Rows from joining eligible campuses to the crime table</caption><thead><tr><th scope="col">Join key</th><th scope="col">Right matches</th><th scope="col">Wrong matches</th><th scope="col">Rows</th></tr></thead><tbody><tr><th scope="row">City only</th><td>653</td><td>214</td><td>867</td></tr><tr><th scope="row">City and state</th><td>653</td><td>0</td><td>653</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: 19 city names in the crime table belong to more than one state.</p><p>Source: <code>school_decision/profile.py</code> on the repo’s datasets, mini-wrangling-for-school-decision</p></figcaption></figure>
+      <p>My first script made exactly that mistake. It joined on city name only and treated a missing property rate as zero, which made Denver and Houston look safe. It returned 60 rows, some of them duplicates. The rewrite joins on both columns, drops rows with missing rates and removes duplicate campuses by <code>UNITID</code>, and a test on the real data checks that no campus appears twice.</p>
     </div>
     <div class="case__sec">
       <h3 class="case__title">One score per city</h3>
-      <p>Safety and startup strength are each scaled from 0 to 1 before they are weighted, so a 0.4 weight really is 40 percent. Every school in a city gets that city’s score, so inside a city I rank schools by the share of their degrees that are in CS or IT.</p>
+      <p>To rank what’s left, safety and startup strength are each scaled from 0 to 1 before they’re weighted, so a 0.4 weight really is 40 percent. Every school in a city gets that city’s score, so inside a city I order schools by the share of their degrees in CS or IT.</p>
       <figure class="code">
         <figcaption class="code__bar"><span>composite score</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
         <pre tabindex="0"><code>composite     = 0.4 × safety_score + 0.6 × startup_score
@@ -159,20 +305,14 @@ safety_score  = 1 − (city’s crime-rate percentile among all cities)
 startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
         <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
       </figure>
-      <p>Trying stricter rules takes one command:</p>
-      <figure class="code">
-        <figcaption class="code__bar"><span>shell</span><button type="button" class="code__copy" data-code-copy aria-label="Copy code" title="Copy code"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></figcaption>
-        <pre tabindex="0"><code>python -m school_decision --safety-percentile 0.25 --startup-percentile 0.5 --safety-weight 0.7</code></pre>
-        <p class="visually-hidden" role="status" aria-live="polite" data-code-copy-status></p>
-      </figure>
     </div>
   </section>
 
   <section class="case__part" aria-labelledby="part-outcome">
-    <h2 class="case__part-title" id="part-outcome">Outcome</h2>
+    <h2 class="case__part-title" id="part-outcome">Conclusion</h2>
     <div class="case__sec">
       <h3 class="case__title">Four cities pass every rule</h3>
-      <p>33 cities have both a crime rate and a startup rank, and four of them make it into the safe, top-startup corner. Of the 1,682 urban universities with a CS or IT bachelor’s, 23 are in those four cities.</p>
+      <p>Thirty-three cities have both a crime rate and a startup rank. Three of the ten top startup metros, Denver, Houston and New York, drop out because they have no usable crime row. Three more, Miami, San Francisco and San Antonio, sit above the median crime rate. That leaves four cities in the safe, top-startup corner, and 23 campuses in them.</p>
       <figure class="chart-figure" aria-labelledby="boundary-title">
         <figcaption>
           <p class="chart-figure__title" id="boundary-title">Safety against startup rank</p>
@@ -190,6 +330,7 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
         </details>
         <p class="chart-figure__source">Source: mini-wrangling-for-school-decision pipeline</p>
       </figure>
+      <figure class="exhibit" aria-labelledby="ex5-title"><p class="exhibit__no">Exhibit 5</p><p class="exhibit__title" id="ex5-title">Of the ten top startup metros, three have no crime data and three sit above the median</p><p class="exhibit__sub">Total crime rate per 100,000 residents, the top 25% of startup metros in rank order</p><div class="cc-chart cc-chart--topMetros" data-cc-chart="topMetros" role="img" aria-label="Horizontal bar chart of the ten top startup metros in rank order with their crime rates and a dashed line at the median, 2,979. Austin, San Jose, Los Angeles and San Diego are below it. Miami, San Francisco and San Antonio are above it. Denver, New York and Houston have no usable crime row."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Top startup metros and why they pass or fail</caption><thead><tr><th scope="col">Metro</th><th scope="col">Crime rate / 100k</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">#1 Austin, TX</th><td>2,961</td><td>Passes both rules</td></tr><tr><th scope="row">#2 Miami, FL</th><td>3,796</td><td>Above the median</td></tr><tr><th scope="row">#3 San Jose, CA</th><td>2,568</td><td>Passes both rules</td></tr><tr><th scope="row">#4 Los Angeles, CA</th><td>2,740</td><td>Passes both rules</td></tr><tr><th scope="row">#5 Denver, CO</th><td>–</td><td>No usable crime row</td></tr><tr><th scope="row">#6 San Francisco, CA</th><td>4,085</td><td>Above the median</td></tr><tr><th scope="row">#7 New York, NY</th><td>–</td><td>No usable crime row</td></tr><tr><th scope="row">#8 Houston, TX</th><td>–</td><td>No usable crime row</td></tr><tr><th scope="row">#9 San Diego, CA</th><td>2,254</td><td>Passes both rules</td></tr><tr><th scope="row">#10 San Antonio, TX</th><td>4,390</td><td>Above the median</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: Denver and Houston are missing a property-crime rate; New York has no row in the crime file at all.</p><p>Source: <code>school_decision/profile.py</code> on the repo’s datasets, mini-wrangling-for-school-decision</p></figcaption></figure>
       <div class="table-scroll" role="region" aria-label="Candidate cities, scrolls sideways" tabindex="0">
         <table class="results results--one">
           <caption class="visually-hidden">Candidate cities</caption>
@@ -202,12 +343,19 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
           </tbody>
         </table>
       </div>
-      <p>Tightening the safety rule shows how solid each pick is. Austin, San Jose and Los Angeles hold on as long as the cutoff is the median or looser. Only San Diego survives a 25th-percentile cutoff.</p>
+      <p>San Jose scores highest but has only two campuses on the list. Austin and San Diego have eight each, which gives Robert more to compare. The three leaders get there in different ways: Austin is the best startup metro, San Diego the safest of the four, and San Jose is strong on both.</p>
+      <figure class="exhibit" aria-labelledby="ex6-title"><p class="exhibit__no">Exhibit 6</p><p class="exhibit__title" id="ex6-title">Austin leads on startups and San Diego on safety; San Jose is strong on both</p><p class="exhibit__sub">Composite score by candidate city, split into its two weighted parts (0 to 1)</p><div class="cc-chart cc-chart--composite" data-cc-chart="composite" role="img" aria-label="Stacked bar chart of the composite score by city. San Jose 0.831: startup 0.569 plus safety 0.262. Austin 0.801: startup 0.600 plus safety 0.201. Los Angeles 0.794: startup 0.554 plus safety 0.240. San Diego 0.782: startup 0.477 plus safety 0.305."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Composite score by candidate city</caption><thead><tr><th scope="col">City</th><th scope="col">Safety part</th><th scope="col">Startup part</th><th scope="col">Composite</th><th scope="col">Universities</th></tr></thead><tbody><tr><th scope="row">San Jose, CA</th><td>0.262</td><td>0.569</td><td>0.831</td><td>2</td></tr><tr><th scope="row">Austin, TX</th><td>0.201</td><td>0.600</td><td>0.801</td><td>8</td></tr><tr><th scope="row">Los Angeles, CA</th><td>0.240</td><td>0.554</td><td>0.794</td><td>5</td></tr><tr><th scope="row">San Diego, CA</th><td>0.305</td><td>0.477</td><td>0.782</td><td>8</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: Safety part = 0.4 × (1 − the city’s crime-rate percentile). Startup part = 0.6 × the scaled startup rank.</p><p>Source: <code>school_decision/profile.py</code> on the repo’s datasets, mini-wrangling-for-school-decision</p></figcaption></figure>
+      <p>Moving the safety cutoff shows how solid each pick is. Austin is the closest call: its rate of 2,961 clears the median cutoff of 2,979 by 19 crimes per 100,000, so any stricter rule drops it. Los Angeles clears the 40th-percentile cutoff by 0.1. San Diego is the only city left at the 25th percentile. Loosening the rule to the 75th percentile adds no one, because the next top metro, Miami, sits at 3,796.</p>
+      <figure class="exhibit" aria-labelledby="ex7-title"><p class="exhibit__no">Exhibit 7</p><p class="exhibit__title" id="ex7-title">San Diego survives the strictest cutoffs; Austin needs the median or looser</p><p class="exhibit__sub">Candidate cities on the shortlist as the safety cutoff moves from the 20th to the 75th percentile, startup rule fixed at the top 25%</p><div class="cc-chart cc-chart--sensitivity" data-cc-chart="sensitivity" role="img" aria-label="Dot grid of four cities against safety cutoffs from the 20th to the 75th percentile. San Diego is on the list from the 25th percentile up, San Jose from the 35th, Los Angeles from the 40th and Austin from the 50th, the default. No city is on the list at the 20th percentile."></div><details class="chart-table"><summary>Show the data as a table</summary><table><caption class="visually-hidden">Shortlist by safety cutoff</caption><thead><tr><th scope="col">Percentile</th><th scope="col">Cutoff / 100k</th><th scope="col">San Diego</th><th scope="col">Los Angeles</th><th scope="col">San Jose</th><th scope="col">Austin</th></tr></thead><tbody><tr><th scope="row">20th</th><td>2,178.7</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">25th</th><td>2,294.5</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">30th</th><td>2,392.3</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">35th</th><td>2,576.7</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr><tr><th scope="row">40th</th><td>2,740.1</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope="row">45th</th><td>2,839.9</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope="row">50th</th><td>2,979.4</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">55th</th><td>3,072.1</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">60th</th><td>3,196.0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">65th</th><td>3,330.9</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">70th</th><td>3,448.1</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">75th</th><td>3,615.5</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></details><figcaption class="exhibit__foot"><p>Note: Filled dots are on the shortlist. A city off the list fails only the safety rule.</p><p>Source: <code>profile.safety_sensitivity()</code>, which reruns the pipeline at each cutoff</p></figcaption></figure>
     </div>
     <div class="case__sec">
-      <h3 class="case__title">Fixing the original script</h3>
-      <p>My first script returned 60 rows, some of them duplicates. It counted a missing property-crime rate as zero, which made Denver and Houston look safe, and it matched cities by name only. The rewrite drops incomplete rows, matches on city and state, and removes duplicate universities by their ID.</p>
-      <p>Two gaps are still there. Only a metro’s main city is matched, so suburban campuses fall out. And the university data is a 2013 College Scorecard snapshot, so check that a school is still running before you apply.</p>
+      <h3 class="case__title">What the answer doesn’t cover</h3>
+      <ul class="case__list">
+        <li>Only a metro’s main city is matched, so suburban campuses such as those in Cambridge or Palo Alto fall out.</li>
+        <li>The university data is a 2013 snapshot. A few schools on the list have since closed or changed, so check that a school is still running before applying.</li>
+        <li><code>PCIP11</code> measures the share of degrees in CS or IT, not how good a program is. Small specialist schools score high on it.</li>
+        <li>Profiling the data for this page turned up one more gap. Seven Puerto Rico rows carry the whole area name in the State column, so they can never join, yet they still count toward the median. Dropping them moves the cutoff from 2,979.4 to 3,006 and leaves the shortlist unchanged.</li>
+      </ul>
     </div>
   </section>
 </article>
