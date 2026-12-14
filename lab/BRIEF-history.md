@@ -878,9 +878,16 @@ run and published discharges "this cannot be measured here". Before writing that
 cannot be done, search `discussion` and `log` for a run of it. Tonight's draft failed this and was
 vetoed.
 
-**Rule 62 — When two reviewers disagree and both are textually right, publish the disagreement.**
-Do not resolve it by picking a bucket. Publish the count both ways, name the entries that move it,
-and state the cause. Silently adopting one reviewer's bucket hides a real defect.
+**Rule 62 — When two reviewers disagree and both are textually right, the CEO decides by a scored
+rubric.** (Owner ruling, Dec 14, replacing this rule's first form, which said to publish the count
+both ways.) Publishing a dispute unresolved pushes the decision onto the reader; that is not a
+decision. The CEO: (a) states the question being scored, which is usually narrower than the one the
+reviewers argued — here it was "is the OUTSTANDING condition blocked?", not "does the text mention
+a clock?"; (b) fixes the criteria, weights and band thresholds BEFORE scoring any entry; (c) scores
+at least two undisputed entries as controls, one expected high and one expected low, and rejects
+the rubric rather than the entries if a control lands in the wrong band; (d) publishes every score
+with its reason; (e) names a tie-break for the middle band in advance. Never adopt one reviewer's
+answer silently, and never score the contested entries before the controls.
 
 **Rule 63 — A straddling band has no direction, and its midpoint is not a result.** The standing
 check already makes a band straddling its threshold INCONCLUSIVE. Quoting its point estimate as
@@ -890,3 +897,18 @@ caught.
 **Rule 64 — An error that is textually accurate can still be the wrong entry.** Tonight's v1 quoted
 ordinal 6's words to justify a claim about ordinal 3. Both quotes were correct; the substitution was
 not. Quote the entry under discussion, by ordinal, never a neighbour that says it better.
+
+### Addendum, Dec 14 — the rubric run under Rule 62
+
+Question scored: is the entry's OUTSTANDING condition blocked by a human clock? Criteria, fixed
+first: unsatisfied part names a duration bar (w3) · what the record says about the timed leg (w3) ·
+hours ceiling intact or struck by a checkpoint (w2) · what the remaining step requires (w2) · does a
+buyer condition also stand (w1). Out of 33: >=22 human-clock, <=10 not, 11-21 decided on the
+outstanding condition alone. Controls: ordinal 3 scored 28 (expected high), ordinal 60 scored 3
+(expected low) — rubric accepted.
+
+Contested entries, all four moved out of HUMAN-CLOCK: ordinal 46 (6), ordinal 55 (5), ordinal 52
+(3), ordinal 53 (14, decided on the tie-break). Result: 23 human-clock, 6 machine-settleable, 31 no
+time bar; the buyer-dependent 43 unchanged. **The list of work this side can still do with no buyer
+and no human clock grows from seven entries to nine: 5, 53, 54, 55, 56, 60, 68, 72, 78.** That is
+the useful consequence — the earlier "27 or 23, depending how you read it" produced no such list.
