@@ -1590,6 +1590,18 @@ main { flex: 1; padding-top: var(--nav-h); }
 .chart-figure .cc-chart--falseKeeps { min-height: 340px; }
 .chart-figure .cc-chart--holdout { min-height: 380px; }
 .chart-figure .cc-chart--boundary { min-height: 420px; }
+/* Mini Wrangling exhibits (2026-12-14): Plotly charts with one fixed height each, so each reserve equals the drawn height. */
+.exhibit .cc-chart { margin-top: var(--space-4); }
+.exhibit .cc-chart--crimeHist { min-height: 320px; }
+.exhibit .cc-chart--locale { min-height: 200px; }
+.exhibit .cc-chart--csDegrees { min-height: 136px; }
+.exhibit .cc-chart--funnel { min-height: 260px; }
+.exhibit .cc-chart--joinKey { min-height: 200px; }
+.exhibit .cc-chart--topMetros { min-height: 380px; }
+.exhibit .cc-chart--composite { min-height: 240px; }
+.exhibit .cc-chart--sensitivity { min-height: 260px; }
+.exhibit .exhibit__panel .cc-chart { margin-top: var(--space-2); }
+.exhibit .chart-table { overflow-x: auto; }
 @container (min-width: 640px) {
   .chart-figure .cc-chart--lessons { min-height: 400px; }
   .chart-figure .cc-chart--falseKeeps { min-height: 380px; }

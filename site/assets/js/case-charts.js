@@ -4,7 +4,8 @@
 // The numbers are copied from each repo, read 2026-12-10:
 //   datafromzero: lessons per stage, counted from datafromzero.github.io/start/ on 2026-11-25 (docs/BRIEF.md §2)
 //   keeploop: docs/proof/sweep.tsv (25 seeds, naive vs keeploop)
-//   Mini Wrangling: Result.city_view() from school_decision/pipeline.py on the repo's datasets
+//   Mini Wrangling: Result.city_view() from school_decision/pipeline.py on the repo's datasets, and the
+//   situational-analysis numbers from school_decision/profile.py (computed 2026-12-14)
 (() => {
   const els = [...document.querySelectorAll("[data-cc-chart]")];
   if (!els.length) return;
@@ -13,8 +14,8 @@
   const PHONE = 640; // keep in step with the .cc-chart reserves in site.css
 
   const THEMES = {
-    dark: { surface: "#121215", text: "#f4f4f5", muted: "#a8a8b1", faint: "#8a8a93", grid: "rgba(255,255,255,0.08)", dot: "rgba(168,168,177,0.6)", accent: "#34d399", zone: "rgba(52,211,153,0.08)" },
-    light: { surface: "#ffffff", text: "#111113", muted: "#4f4f57", faint: "#66666e", grid: "rgba(0,0,0,0.08)", dot: "rgba(79,79,87,0.45)", accent: "#047857", zone: "rgba(4,120,87,0.07)" },
+    dark: { surface: "#121215", text: "#f4f4f5", muted: "#a8a8b1", faint: "#8a8a93", grid: "rgba(255,255,255,0.08)", dot: "rgba(168,168,177,0.6)", accent: "#34d399", zone: "rgba(52,211,153,0.08)", crema: "#e9a35b", bar: "rgba(168,168,177,0.42)" },
+    light: { surface: "#ffffff", text: "#111113", muted: "#4f4f57", faint: "#66666e", grid: "rgba(0,0,0,0.08)", dot: "rgba(79,79,87,0.45)", accent: "#047857", zone: "rgba(4,120,87,0.07)", crema: "#a3561a", bar: "rgba(79,79,87,0.3)" },
   };
 
   const DATA = {
@@ -44,6 +45,19 @@
     ],
     crimeCut: 2979.4, // 50th percentile of all 357 cities' crime rates
     rankCut: 10.75, // top 25% of the 40 ranked metros
+    // Mini Wrangling, situational analysis (school_decision/profile.py)
+    crimeBins: [[500, 2], [1000, 11], [1500, 42], [2000, 64], [2500, 61], [3000, 78], [3500, 50], [4000, 29], [4500, 10], [5000, 6], [5500, 4]],
+    locale: [["City", 3585, 1], ["Suburb", 2298, 1], ["Town", 927, 1], ["Rural", 570, 0], ["No code", 424, 0]],
+    csDegrees: [["Awards some", 2954, 1], ["Awards none", 4132, 0], ["Missing", 718, 0]],
+    funnel: [["In the dataset", 7804], ["Urban", 6810], ["… with CS / IT degrees", 2666], ["… and a CS / IT bachelor’s", 1682], ["… in a safe city", 252], ["… in a top startup metro", 23]],
+    // [metro, rank, total crime rate or null, status: 2 passes, 1 above the median, 0 no usable crime row]
+    topMetros: [["Austin, TX", 1, 2960.5, 2], ["Miami, FL", 2, 3795.9, 1], ["San Jose, CA", 3, 2568.2, 2], ["Los Angeles, CA", 4, 2740.0, 2], ["Denver, CO", 5, null, 0],
+      ["San Francisco, CA", 6, 4085.4, 1], ["New York, NY", 7, null, 0], ["Houston, TX", 8, null, 0], ["San Diego, CA", 9, 2253.9, 2], ["San Antonio, TX", 10, 4389.5, 1]],
+    // [city, 0.4 × safety score, 0.6 × startup score, universities]
+    composite: [["San Jose, CA", 0.262, 0.569, 2], ["Austin, TX", 0.201, 0.6, 8], ["Los Angeles, CA", 0.24, 0.554, 5], ["San Diego, CA", 0.305, 0.477, 8]],
+    // safety percentile and its crime-rate cutoff; per city, the first percentile it passes at and its universities
+    cutoffs: [[20, 2178.7], [25, 2294.5], [30, 2392.3], [35, 2576.7], [40, 2740.1], [45, 2839.9], [50, 2979.4], [55, 3072.1], [60, 3196.0], [65, 3330.9], [70, 3448.1], [75, 3615.5]],
+    passFrom: [["San Diego, CA", 25, 8], ["Los Angeles, CA", 40, 5], ["San Jose, CA", 35, 2], ["Austin, TX", 50, 8]],
   };
 
   const FONT = "Google Sans, system-ui, sans-serif";
@@ -124,6 +138,7 @@
   // Mini Wrangling: every city with both a crime rate and a startup rank; rank 1 at the top.
   function boundary(t, phone) {
     const c = DATA.cities, pass = (r) => r[1] < DATA.crimeCut && r[2] <= DATA.rankCut;
+    const unsafeTop = (r) => r[1] >= DATA.crimeCut && r[2] <= DATA.rankCut, other = (r) => !pass(r) && !unsafeTop(r);
     const layout = base(t, phone, phone ? 420 : 480, true);
     layout.margin = { l: 52, r: 8, t: 36, b: 48 };
     layout.xaxis = axis(t, phone, { title: title(t, "total crime rate per 100k residents"), range: [1900, 4550], tickformat: ",d" });
@@ -141,13 +156,150 @@
     return {
       layout,
       traces: [
-        { type: "scatter", mode: "markers", name: "Fails a rule", x: c.filter((r) => !pass(r)).map((r) => r[1]), y: c.filter((r) => !pass(r)).map((r) => r[2]), text: c.filter((r) => !pass(r)).map((r) => r[0]), customdata: c.filter((r) => !pass(r)).map((r) => r[3]), marker: { color: t.dot, size: phone ? 7 : 9 }, hovertemplate: hover },
+        { type: "scatter", mode: "markers", name: "Fails a rule", x: c.filter(other).map((r) => r[1]), y: c.filter(other).map((r) => r[2]), text: c.filter(other).map((r) => r[0]), customdata: c.filter(other).map((r) => r[3]), marker: { color: t.dot, size: phone ? 7 : 9 }, hovertemplate: hover },
+        { type: "scatter", mode: "markers", name: "Top startup metro, above the median", x: c.filter(unsafeTop).map((r) => r[1]), y: c.filter(unsafeTop).map((r) => r[2]), text: c.filter(unsafeTop).map((r) => r[0]), customdata: c.filter(unsafeTop).map((r) => r[3]), marker: { color: t.crema, size: phone ? 9 : 11, line: { color: t.surface, width: 1 } }, hovertemplate: hover },
         { type: "scatter", mode: phone ? "markers" : "markers+text", name: "Safe and top startup metro", x: c.filter(pass).map((r) => r[1]), y: c.filter(pass).map((r) => r[2]), text: c.filter(pass).map((r) => r[0]), customdata: c.filter(pass).map((r) => r[3]), textposition: c.filter(pass).map((r) => (r[0] === "San Jose, CA" ? "middle left" : r[0] === "Los Angeles, CA" ? "bottom right" : "middle right")), textfont: { color: t.text, size: 12 }, marker: { color: t.accent, size: phone ? 11 : 13, line: { color: t.surface, width: 1.5 } }, hovertemplate: hover },
       ],
     };
   }
 
-  const BUILDERS = { lessons, falseKeeps, holdout, boundary };
+  // Mini Wrangling: a horizontal bar chart for counts. rows: [label, value, key?]. Static: nothing to zoom.
+  function hbars(t, phone, rows, height, unit, left) {
+    const layout = base(t, phone, height, false);
+    layout.showlegend = false;
+    layout.margin = { l: left, r: 56, t: 8, b: 8 };
+    layout.xaxis = axis(t, true, { showticklabels: false, showgrid: false, range: [0, Math.max(...rows.map((r) => r[1])) * 1.02] });
+    layout.yaxis = axis(t, true, { showgrid: false, categoryorder: "array", categoryarray: rows.map((r) => r[0]).reverse(), tickfont: { color: t.muted, size: 12 } });
+    layout.bargap = 0.32;
+    return {
+      layout,
+      traces: [{
+        type: "bar", orientation: "h", y: rows.map((r) => r[0]), x: rows.map((r) => r[1]),
+        marker: { color: rows.map((r) => (r[2] ? t.accent : t.bar)) },
+        text: rows.map((r) => r[1].toLocaleString("en-US")), textposition: "outside", cliponaxis: false,
+        textfont: { color: t.text, size: 12 }, hovertemplate: `%{y}: %{x:,} ${unit}<extra></extra>`,
+      }],
+    };
+  }
+
+  // Mini Wrangling, Exhibit 1: areas per 500-wide band of total crime rate, the median band highlighted.
+  function crimeHist(t, phone) {
+    const b = DATA.crimeBins, inMedian = (r) => r[0] <= DATA.crimeCut && DATA.crimeCut < r[0] + 500;
+    const layout = base(t, phone, 320, false);
+    layout.showlegend = false;
+    layout.margin = { l: 44, r: 8, t: 24, b: 48 };
+    layout.bargap = 0.08;
+    layout.xaxis = axis(t, true, { title: title(t, "total crime rate per 100k residents"), range: [500, 6000], dtick: phone ? 1500 : 1000, tickformat: ",d", showgrid: false });
+    layout.yaxis = axis(t, true, { title: title(t, "areas"), dtick: 20 });
+    layout.shapes = [{ type: "line", x0: DATA.crimeCut, x1: DATA.crimeCut, yref: "paper", y0: 0, y1: 1, line: { color: t.text, width: 1, dash: "dash" } }];
+    layout.annotations = [{ x: DATA.crimeCut, yref: "paper", y: 1, xanchor: "left", yanchor: "bottom", xshift: 4, showarrow: false, text: "median 2,979", font: { color: t.muted, size: 11 } }];
+    return {
+      layout,
+      traces: [{
+        type: "bar", x: b.map((r) => r[0] + 250), y: b.map((r) => r[1]), width: 500,
+        customdata: b.map((r) => `${r[0].toLocaleString("en-US")}–${(r[0] + 499).toLocaleString("en-US")}`),
+        marker: { color: b.map((r) => (inMedian(r) ? t.accent : t.bar)), line: { color: t.surface, width: 1 } },
+        hovertemplate: "%{customdata} per 100k: %{y} areas<extra></extra>",
+      }],
+    };
+  }
+
+  const locale = (t, phone) => hbars(t, phone, DATA.locale, 200, "campuses", 72);
+  const csDegrees = (t, phone) => hbars(t, phone, DATA.csDegrees, 136, "campuses", 100);
+  function funnel(t, phone) {
+    const rows = DATA.funnel.map((r, i) => [r[0], r[1], i === DATA.funnel.length - 1]);
+    const chart = hbars(t, phone, rows, 260, "campuses", phone ? 160 : 180);
+    chart.traces[0].customdata = DATA.funnel.map((r, i) => (i ? `${((r[1] / DATA.funnel[i - 1][1]) * 100).toFixed(1)}% of the step before` : "the full list"));
+    chart.traces[0].hovertemplate = "%{y}: %{x:,} campuses<br>%{customdata}<extra></extra>";
+    return chart;
+  }
+
+  // Mini Wrangling, Exhibit 4: the 1,682 eligible campuses joined to the crime table on city only, then on city and state.
+  function joinKey(t, phone) {
+    const y = ["City only", "City and state"];
+    const layout = base(t, phone, 200, false);
+    layout.legend = { ...layout.legend, xref: "container", x: 0, traceorder: "normal" };
+    layout.barmode = "stack";
+    layout.bargap = 0.4;
+    layout.margin = { l: 104, r: 72, t: phone ? 60 : 36, b: 8 };
+    layout.xaxis = axis(t, true, { showticklabels: false, showgrid: false, range: [0, 900] });
+    layout.yaxis = axis(t, true, { showgrid: false, categoryorder: "array", categoryarray: [...y].reverse(), tickfont: { color: t.muted, size: 12 } });
+    layout.annotations = [["City only", 867], ["City and state", 653]].map(([row, x]) => ({ x, y: row, xanchor: "left", xshift: 6, showarrow: false, text: `${x} rows`, font: { color: t.text, size: 12 } }));
+    return {
+      layout,
+      traces: [
+        { type: "bar", orientation: "h", name: "Right state", y, x: [653, 653], marker: { color: t.accent }, hovertemplate: "%{y}: %{x} right matches<extra></extra>" },
+        { type: "bar", orientation: "h", name: "Wrong state, same city name", y, x: [214, 0], marker: { color: t.crema }, hovertemplate: "%{y}: %{x} wrong matches<extra></extra>" },
+      ],
+    };
+  }
+
+  // Mini Wrangling, Exhibit 5: the ten top startup metros and why six of them drop out.
+  function topMetros(t, phone) {
+    const m = DATA.topMetros, label = (r) => `#${r[1]} ${phone ? r[0].replace(/, ..$/, "") : r[0]}`;
+    const layout = base(t, phone, 380, false);
+    layout.legend = { ...layout.legend, xref: "container", x: 0 };
+    layout.margin = { l: phone ? 112 : 136, r: 12, t: phone ? 60 : 36, b: 44 };
+    layout.bargap = 0.3;
+    layout.xaxis = axis(t, true, { title: title(t, "total crime rate per 100k residents"), range: [0, 4700], dtick: phone ? 2000 : 1000, tickformat: ",d" });
+    layout.yaxis = axis(t, true, { showgrid: false, categoryorder: "array", categoryarray: m.map(label).reverse(), tickfont: { color: t.muted, size: 12 } });
+    layout.shapes = [{ type: "line", x0: DATA.crimeCut, x1: DATA.crimeCut, yref: "paper", y0: 0, y1: 1, line: { color: t.text, width: 1, dash: "dash" } }];
+    layout.annotations = m.filter((r) => r[3] === 0).map((r) => ({ x: 0, y: label(r), xanchor: "left", xshift: 4, showarrow: false, text: "no usable crime row", font: { color: t.faint, size: 11 } }));
+    const group = (status, name, color) => {
+      const r = m.filter((x) => x[3] === status);
+      return { type: "bar", orientation: "h", name, y: r.map(label), x: r.map((x) => x[2]), marker: { color }, hovertemplate: "%{y}: %{x:,.0f} per 100k<extra></extra>" };
+    };
+    return { layout, traces: [group(2, "Below the median, passes", t.accent), group(1, "Above the median", t.crema)] };
+  }
+
+  // Mini Wrangling, Exhibit 6: each candidate city's composite score, split into its weighted parts.
+  function composite(t, phone) {
+    const c = DATA.composite, y = c.map((r) => r[0]);
+    const layout = base(t, phone, 240, false);
+    layout.legend = { ...layout.legend, xref: "container", x: 0, traceorder: "normal" };
+    layout.barmode = "stack";
+    layout.bargap = 0.35;
+    layout.margin = { l: 116, r: 48, t: phone ? 60 : 36, b: 32 };
+    layout.xaxis = axis(t, true, { range: [0, 0.92], dtick: 0.2, tickformat: ".1f" });
+    layout.yaxis = axis(t, true, { showgrid: false, categoryorder: "array", categoryarray: [...y].reverse(), tickfont: { color: t.muted, size: 12 } });
+    layout.annotations = c.map((r) => ({ x: r[1] + r[2], y: r[0], xanchor: "left", xshift: 6, showarrow: false, text: (r[1] + r[2]).toFixed(3), font: { color: t.text, size: 12 } }));
+    return {
+      layout,
+      traces: [
+        { type: "bar", orientation: "h", name: "Startup, 60% weight", y, x: c.map((r) => r[2]), marker: { color: t.accent }, hovertemplate: "%{y}: startup part %{x:.3f}<extra></extra>" },
+        { type: "bar", orientation: "h", name: "Safety, 40% weight", y, x: c.map((r) => r[1]), marker: { color: t.crema }, hovertemplate: "%{y}: safety part %{x:.3f}<extra></extra>" },
+      ],
+    };
+  }
+
+  // Mini Wrangling, Exhibit 7: which candidate cities pass as the safety cutoff moves (startup rule fixed).
+  function sensitivity(t, phone) {
+    const cut = new Map(DATA.cutoffs), pcts = DATA.cutoffs.map((r) => r[0]);
+    const layout = base(t, phone, 260, false);
+    layout.legend = { ...layout.legend, xref: "container", x: 0 };
+    layout.margin = { l: 116, r: 12, t: phone ? 60 : 36, b: 48 };
+    layout.xaxis = axis(t, true, { title: title(t, "safety cutoff, percentile of 357 cities"), range: [17, 78], dtick: phone ? 10 : 5, ticksuffix: "%" });
+    layout.yaxis = axis(t, true, { showgrid: false, categoryorder: "array", categoryarray: DATA.passFrom.map((r) => r[0]).reverse(), tickfont: { color: t.muted, size: 12 } });
+    layout.shapes = [{ type: "line", x0: 50, x1: 50, yref: "paper", y0: 0, y1: 1, line: { color: t.text, width: 1, dash: "dash" } }];
+    const cells = (pass) => DATA.passFrom.flatMap(([city, from, n]) => pcts.filter((p) => (p >= from) === pass).map((p) => [city, p, n]));
+    const trace = (pass, name, marker) => {
+      const c = cells(pass);
+      return {
+        type: "scatter", mode: "markers", name, x: c.map((r) => r[1]), y: c.map((r) => r[0]), marker,
+        customdata: c.map((r) => [cut.get(r[1]).toLocaleString("en-US"), r[2]]),
+        hovertemplate: pass ? "%{y} at p%{x}: on the list, %{customdata[1]} universities<br>cutoff %{customdata[0]} per 100k<extra></extra>" : "%{y} at p%{x}: off the list<br>cutoff %{customdata[0]} per 100k<extra></extra>",
+      };
+    };
+    return {
+      layout,
+      traces: [
+        trace(true, "On the shortlist", { color: t.accent, size: phone ? 10 : 12, line: { color: t.surface, width: 1 } }),
+        trace(false, "Off the list", { color: "rgba(0,0,0,0)", size: phone ? 7 : 9, line: { color: t.faint, width: 1.2 } }),
+      ],
+    };
+  }
+
+  const BUILDERS = { lessons, falseKeeps, holdout, boundary, crimeHist, locale, csDegrees, funnel, joinKey, topMetros, composite, sensitivity };
   const ZOOM = new Set(["falseKeeps", "holdout", "boundary"]);
   const drawn = new Set();
   let plotly = null;
