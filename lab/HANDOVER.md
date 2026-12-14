@@ -88,7 +88,7 @@ conditions were tested in November — the tests are not missing.** What they fo
 | Ordinal | Test run | Result against its own bar |
 |---|---|---|
 | 1 | price leg, Nov 4 | **1 offer at $30+**, against a condition of 5. Median $10.68 |
-| 3 | timing leg, Nov 4 | **attempted, not run** — all-in ~64 min against a 60-min bar, human time never measured |
+| 3 | timing leg, Nov 4 | **inconclusive** — all-in band **59–69 min** against a 60-min bar, so the band straddles; ~64 is its midpoint, not a result. Clears the 87-min break-even. Human time never measured; the figure is a reduced-form estimate |
 | 4 | sold-median, Nov 9 | **250,000 VND against a 300,000 bar** |
 | 5 | sales count, Nov 8 | 33 listing services, **no description sales** |
 | 6 | timing + prices, Nov 5 / 11 | machine side 19–25 s, **human time not measured**; prices median 149,500 VND |
@@ -110,10 +110,37 @@ So the correct finding is not "nobody ran the tests", and not "the board respond
 > ordinal 1 (68), which already took its four-point hit and whose **review-time** leg remains
 > unmeasured. Ordinal 3 is flagged under rescore for exactly this reason.
 
-**Recommendation for Dec 14–24:** finish those two measurements — the human time on ordinal 3, the
-review time on ordinal 1. They are cheap, need no buyer, and both point down. They are **not** the
-only tests that can move the ranking: ordinals 78, 72 and 81 all carry live dated work due Dec 20,
-and ordinal 78's is a re-run of a count already returned inconclusive.
+**Recommendation for Dec 14–24, corrected Dec 14.** The two measurements are still the right
+targets, but not for the reason given above, and one of the three alternatives below is not an
+alternative.
+
+*Why they are the right targets.* The Dec 7 ruling (`log[180]`) held the human-hours question
+**inert**: all 20 verdicts setting a numeric ceiling join it to a market condition with the word
+*and*, so discharging the clock leaves a paid-order half standing. Re-reading all 60 live verdicts
+reproduces the 20 exactly and finds the ruling inert for **15**. For **ordinals 1, 3, 4, 6 and 53**
+the second condition is an observation or a desk task this side runs routinely, not a buyer — "5
+offers priced at $30+ per 1,000 words" (1), "5 low-review gigs selling at $40+" (3), "a sold
+Vietnamese median of 300,000 VND" (4), "the record-field desk check" (53). **Four of those five —
+3 (70), 4 (69), 1 (68), 6 (66) — are in the top seven.** The Dec 7 ruling is right about the bulk of
+the board and wrong exactly at its top.
+
+*Why "both point down" was wrong.* Ordinal 3's Nov 4 band is **59–69 minutes against a 60-minute
+bar** — straddling, therefore **inconclusive** under the standing check, not negative. The ~64
+figure quoted since is that band's midpoint. It clears the kill line's 87-minute break-even.
+
+*How they can be run.* Not by timing a person — there is none here — but by the **reduced form this
+side built and ran twice on Nov 4** (`discussion[26]`, `discussion[30]`): count the human touch
+points in an AI draft, then convert under a stated rule (2 min a fix, 5 a question, 10-min intake,
+5-min delivery). Raise *n*, publish the touch-point distribution, and run the rule's sensitivity
+**downward as well as upward**. A draft that calls this impossible is not doing the work — that
+error was made and vetoed on Dec 14.
+
+*The alternatives.* Ordinals 78 and 72 carry live Dec 20 work. **Ordinal 81 does not qualify**: its
+own condition is to time 10 documents at "12 minutes a page or less", which is a human clock, so it
+fails for the same reason the two assigned measurements were questioned.
+
+*Overdue and unrecorded.* Ordinal 56's three desk checks and ordinal 68's six-product engagement
+test were both due **Dec 11** and no log entry since records a result for either.
 
 ## 4. Nine entries were given a clock that outlives the project
 

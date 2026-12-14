@@ -834,3 +834,59 @@ caught on Dec 12, which is what the restructure was for. The confirmation round 
 errors the fix itself introduced — so the target of two rounds is right, but a confirmation round is
 not optional. The bias is in the drafting, not in the checking, and no amount of review makes a
 first draft honest.
+
+## §19 — Dec 14, 2026
+
+Assigned: finish the human time on ordinal 3 and the review time on ordinal 1.
+
+**What happened.** The sealed instrument v1 (`PREREG-dec14-humanclock.md`) failed its own Stage-1
+control on ordinal 81 — the pattern required "minutes or less" adjacently and missed "12 minutes a
+page or less" — so under Rule 45 it was re-specified, piloted against all 60 live entries, and
+re-sealed as v2 (`2a4d7b36…515b`). All three controls then passed. Ordinal 1, one of the two
+assigned items, still did not flag ("25 minutes", no cue word), which is why Stage 2 reads all 60
+regardless of the screen.
+
+**My first draft was vetoed, and the veto was right.** It declared both measurements impossible
+because this side has no human in its loop. This side had already run a reduced form of exactly that
+measurement **twice**, on Nov 4 (`discussion[26]` for ordinal 3, `discussion[30]` for ordinal 6):
+count the human touch points in an AI draft, convert under a stated rule. The draft did not mention
+it. Four of my 27 HUMAN-CLOCK placements were also wrong — ordinals 46, 52, 53 and 55, whose
+verdicts say the timed leg was already run — and **every error ran in this side's favour**, the same
+defect recorded against handover v1 on Dec 13.
+
+**What survived, and it corrects a published ruling.** `log[180]` (Dec 7) held the human-hours
+question inert for all 20 verdicts setting a numeric ceiling. Re-reading all 60 reproduces the 20
+exactly and finds it inert for **15**; for ordinals **1, 3, 4, 6, 53** the second condition is an
+observation or a desk task, not a buyer, and four of those five are in the top seven.
+
+**Also:** ordinal 3's timing is **inconclusive** (59–69 against a 60-minute bar), not negative, so
+the handover's "both point down" was corrected in place. Ordinal 55's owed free-template desk check
+was **run**: LIC 610A is published free by the state in English (one free substitute now opened,
+where the kill line said none had been); the Vietnamese file is listed in the state's own index but
+login-gated and was not opened — attempted, not run.
+
+**The reviewers disagreed and both were textually right** — QC verified all 27 placements against
+their own text; the direction-auditor found four whose verdicts say the work was done. The cause is
+**stale verdict text**, a defect this side logged on Dec 6 (`log[175]`: "eight live verdicts in
+total demanding work the record shows was already done"). Published both ways, 27 and 23, with the
+four named.
+
+### Rules added
+
+**Rule 61 — Search the record before declaring a measurement impossible.** A reduced form already
+run and published discharges "this cannot be measured here". Before writing that a measurement
+cannot be done, search `discussion` and `log` for a run of it. Tonight's draft failed this and was
+vetoed.
+
+**Rule 62 — When two reviewers disagree and both are textually right, publish the disagreement.**
+Do not resolve it by picking a bucket. Publish the count both ways, name the entries that move it,
+and state the cause. Silently adopting one reviewer's bucket hides a real defect.
+
+**Rule 63 — A straddling band has no direction, and its midpoint is not a result.** The standing
+check already makes a band straddling its threshold INCONCLUSIVE. Quoting its point estimate as
+though it pointed somewhere is a misuse of that rule, and it survived three documents before being
+caught.
+
+**Rule 64 — An error that is textually accurate can still be the wrong entry.** Tonight's v1 quoted
+ordinal 6's words to justify a claim about ordinal 3. Both quotes were correct; the substitution was
+not. Quote the entry under discussion, by ordinal, never a neighbour that says it better.
