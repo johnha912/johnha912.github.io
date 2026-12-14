@@ -198,10 +198,11 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
 <script src="data.js?v=20261211"></script>
 <script src="exams.js?v=20261211"></script>
 <script src="start.js"></script>
+<script src="ladder.js?v=20261213"></script>
 <script>
 (function(){
   "use strict";
-  var D = window.CS, EX = window.EXAMS || [], MK = EX.filter(function(m){return !m.sample;}), START = window.START || "", app = document.getElementById("app"), NS = "cs6120-final:";
+  var D = window.CS, EX = window.EXAMS || [], MK = EX.filter(function(m){return !m.sample;}), START = window.START || "", LADDER = window.LADDER || "", app = document.getElementById("app"), NS = "cs6120-final:";
   var BLOCKS = [
     {t:"0:00–0:50", h:"Learn", m:50},
     {t:"0:50–2:00", h:"Worked examples", m:70},
@@ -273,7 +274,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     var h='<section class="hero"><div class="eyebrow">CS6120 Natural Language Processing · Fall 2026 final</div>'+
       '<h1>Master every skill on the final.</h1>'+
       '<p class="lede">'+D.length+' skills from the slides, recordings, assignments and labs, plus five written mock exams in the show-all-work format of the instructor\'s quizzes. The instructor said the exam is very similar to the homework and supplies the equation sheet.</p>'+
-      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#sample">Instructor\'s sample quizzes</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
+      '<div class="pager" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary" href="#start">Start here (30 min)</a><a class="btn" href="#sample">Instructor\'s sample quizzes</a><a class="btn" href="#ladder">Formula ladder</a><a class="btn" href="#w1">Mock Exam 1 (diagnostic)</a><a class="btn" href="#formulas">Formula sheet</a>'+(nm?'<a class="btn" href="#misses">Retry my '+nm+' missed question'+(nm>1?'s':'')+'</a>':'')+'</div>'+
       '<div class="panel formula" style="margin-top:18px"><b id="countdown">'+left()+'</b></div>'+
       '<div class="stats"><div class="stat"><b>'+D.length+'</b><span>skills</span></div>'+
       '<div class="stat"><b>'+nq+'</b><span>quiz questions</span></div>'+
@@ -476,6 +477,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     if(items.length) quiz(document.getElementById("qbox"), items, "misses", null);
   }
   function start(){ app.innerHTML=START; math(); }
+  function ladder(){ app.innerHTML=LADDER; math(); }
 
   /* ---------- formula sheet ---------- */
   function sheet(){
@@ -508,7 +510,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
   function menuHTML(){
     var cur=location.hash.slice(1).split("/")[0]||"home";
     function a(href,label,num){ var id=href.slice(1).split("/")[0]; return '<a href="'+href+'"'+(id===cur?' class="cur" aria-current="page"':'')+'>'+(num?'<span class="n">'+num+'</span>':'')+'<span>'+label+'</span></a>'; }
-    return '<h4>Pages</h4>'+a("#home","Home &amp; plan","⌂")+a("#start","Start here: notation &amp; templates","★")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+a("#misses","Retry my misses","↺")+
+    return '<h4>Pages</h4>'+a("#home","Home &amp; plan","⌂")+a("#start","Start here: notation &amp; templates","★")+a("#ladder","Formula ladder: y = mx + b and up","↗")+a("#formulas","Formula sheet","∑")+a("#mocks","Mock exams (5 written)","✎")+a("#mix","Quick-fire drill","⚡")+a("#misses","Retry my misses","↺")+
       '<h4>Skills</h4>'+D.map(function(c){
         return '<details'+(c.id===cur?' open':'')+'><summary><span class="n">'+c.n+'</span><span>'+c.title+'</span></summary><div class="sub">'+
           SECS.map(function(s){ return '<a href="#'+c.id+'/'+s[0]+'">'+s[1]+'</a>'; }).join("")+
@@ -555,6 +557,7 @@ dialog.nav::backdrop{background:rgb(0 0 0/.5)}
     else if(id==="mix"){ mix(); app.dataset.view=id; window.scrollTo(0,0); }
     else if(id==="misses"){ misses(); app.dataset.view=id; window.scrollTo(0,0); }
     else if(id==="start"){ start(); app.dataset.view=id; jump(parts[1]); }
+    else if(id==="ladder"){ ladder(); app.dataset.view=id; jump(parts[1]); }
     else { home(); app.dataset.view="home"; window.scrollTo(0,0); }
   }
   window.addEventListener("hashchange",route); route();
