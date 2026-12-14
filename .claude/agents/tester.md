@@ -19,7 +19,7 @@ Sonnet, effort **medium**; the orchestrator passes Haiku for pure counting runs 
 ## How to run
 - Serve locally: `python -m http.server 8765 --directory site`
 - Use Playwright CLI (`docs/TOOLS.md` §1). Open every page at 360×740, 390×844, 768, 1024, and 1440.
-- Exercise the mobile menu, the Coffee Blog dropdown, the Dark / Light theme switch (default Dark; the choice persists across pages and reloads), the search palette (Ctrl/⌘+K, "/", arrows, Enter, Esc), and the copy-email button.
+- Exercise the mobile menu, the Off the Clock slides (wheel, swipe, arrow keys, buttons; phone landscape falls back to a stack), the Dark / Light theme switch (default Dark; the choice persists across pages and reloads), the search palette (Ctrl/⌘+K, "/", arrows, Enter, Esc), and the copy-email button.
 - Check the console on every page; any error is a finding.
 - Emulate `prefers-reduced-motion: reduce` and confirm nothing animates.
 - Take full-page screenshots with `reducedMotion: 'reduce'`; otherwise the Home, Contact, and About intro animations can be caught mid-play or hidden.

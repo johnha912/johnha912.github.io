@@ -13,7 +13,7 @@ Sonnet, effort **high** for building an approved spec or a mechanical sweep. The
 ## Codebase map
 - `site/` is the published root. GitHub Actions uploads only this folder.
 - `site/assets/css/site.css`: tokens and components.
-- `site/assets/js/site.js`: Dark / Light theme switch (default Dark), mobile menu, dropdown, search palette, cookie consent, copy-email.
+- `site/assets/js/site.js`: Dark / Light theme switch (default Dark), mobile menu, search palette, cookie consent, copy-email.
 - `site/assets/js/motion.js` + `site/assets/js/vendor/gsap-3.15.1/`: GSAP desktop smooth scrolling (fine pointers only) and the one-time intros: Home heading, swash, subtitle and portrait tilt (SplitText, ScrambleTextPlugin), Contact heading morph (MorphSVGPlugin), About intro write-on (SplitText). Scroll reveals are retired (DESIGN.md §6). An inline loader in each page's `<head>` fetches only the GSAP files that page needs, never under reduced motion; `html.motion-intro` holds start states from first paint with a 1.5s CSS safety net. ScrollSmoother moves `main` + footer into `#smooth-content`, so no `position: fixed`/`sticky` inside `main`. `docs/tools/contact-glyphs.py` regenerates the Contact glyph paths.
 - The `<head>`, header, footer, and search dialog are repeated in every page. When you change one, change all of them the same way (grep the block across `site/**/*.html`).
 - Images live in `site/assets/img/` as WebP with `srcset`/`sizes`, explicit width/height, and `loading="lazy"` below the fold. Full-resolution originals stay outside the repo.
