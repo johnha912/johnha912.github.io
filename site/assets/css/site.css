@@ -835,17 +835,17 @@ main { flex: 1; padding-top: var(--nav-h); }
   .stack__btn { padding-block: var(--space-6); }
   .stack__label { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); align-items: center; column-gap: var(--space-6); }
 }
+/* One arrow everywhere (owner 2026-12-15): a bare 20px stroke arrow, no circle, faint at rest, accent on hover and focus.
+   → for on-site links, ↗ for new-tab links; the Home stack uses the same arrow at 28px to match its display type. */
 .stack__arrow {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text-muted);
-  transition: background-color var(--dur), color var(--dur);
+  width: 20px;
+  height: 20px;
+  color: var(--text-faint);
+  transition: color var(--dur-fast);
 }
-.stack__arrow svg { width: 18px; height: 18px; transition: transform var(--dur) var(--ease-spring); }
+.stack__arrow svg { width: 20px; height: 20px; transition: transform var(--dur) var(--ease-spring); }
 .stack__arrow.is-ext svg { transform: rotate(-45deg); }
 .stack .stack__arrow { width: 44px; height: 44px; background: none; color: var(--text-faint); }
 .stack .stack__arrow svg { width: 28px; height: 28px; transition: transform var(--dur) var(--ease-expo); }
@@ -1000,11 +1000,11 @@ main { flex: 1; padding-top: var(--nav-h); }
 }
 .brew-card:focus-visible { border-color: var(--border-strong); background: var(--surface-2); }
 .brew-card:focus-visible .brew-card__title { color: var(--accent); }
-.brew-card:focus-visible .stack__arrow { background: var(--accent); color: var(--accent-ink); }
+.brew-card:focus-visible .stack__arrow { color: var(--accent); }
 @media (hover: hover) { .brew-card:hover { border-color: var(--border-strong); background: var(--surface-2); } }
 @media (hover: hover) {
   .brew-card:hover .brew-card__title { color: var(--accent); }
-  .brew-card:hover .stack__arrow { background: var(--accent); color: var(--accent-ink); }
+  .brew-card:hover .stack__arrow { color: var(--accent); }
   .brew-card:hover .stack__arrow svg { transform: translateX(3px); }
 }
 
@@ -1164,10 +1164,10 @@ main { flex: 1; padding-top: var(--nav-h); }
 .case__more { padding-top: var(--space-7); border-top: 1px solid var(--border); }
 .case__all { display: flex; justify-content: center; margin-top: var(--space-6); }
 .pager-card:focus-visible { border-color: var(--border-strong); background: var(--surface-2); }
-.pager-card:focus-visible .stack__arrow { background: var(--accent); color: var(--accent-ink); }
+.pager-card:focus-visible .stack__arrow { color: var(--accent); }
 @media (hover: hover) {
   .pager-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
-  .pager-card:hover .stack__arrow { background: var(--accent); color: var(--accent-ink); }
+  .pager-card:hover .stack__arrow { color: var(--accent); }
   .pager-card:hover .stack__arrow svg { transform: translateX(3px); }
   .pager-card:hover .stack__arrow.is-back svg { transform: rotate(180deg) translateX(3px); }
 }
@@ -1864,8 +1864,8 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   color: var(--text-faint);
   transition: translate var(--dur-fast) var(--ease-exit), color var(--dur-fast);
 }
@@ -1873,11 +1873,11 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
 .reach__handle { display: none; font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); line-height: var(--lh-ui); color: var(--text-faint); }
 .reach__tile:focus-visible { border-color: color-mix(in oklab, var(--accent) 50%, var(--border)); background: var(--surface-2); }
 .reach__tile:focus-visible .reach__icon { color: var(--accent); }
-.reach__tile:focus-visible .reach__ext { color: var(--text); }
+.reach__tile:focus-visible .reach__ext { color: var(--accent); }
 @media (hover: hover) {
   .reach__tile:hover { border-color: color-mix(in oklab, var(--accent) 50%, var(--border)); background: var(--surface-2); }
   .reach__tile:hover .reach__icon { color: var(--accent); }
-  .reach__tile:hover .reach__ext { color: var(--text); }
+  .reach__tile:hover .reach__ext { color: var(--accent); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .reach__tile:focus-visible .reach__icon { translate: 0 -3px; scale: 1.08; transition: translate var(--dur-spring) var(--ease-spring), scale var(--dur-spring) var(--ease-spring), color var(--dur-fast); }
@@ -2274,8 +2274,9 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
   text-decoration: none;
 }
 .otc-list small { display: block; font-size: var(--fs-sm); color: var(--text-muted); }
-.otc-list svg { flex: none; width: 20px; height: 20px; color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
-.otc-list a:hover svg { transform: translateX(6px); color: var(--text); }
+.otc-list svg { flex: none; width: 20px; height: 20px; color: var(--text-faint); transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
+.otc-list a:hover svg, .otc-list a:focus-visible svg { transform: translateX(3px); color: var(--accent); }
+.otc-list a[target]:hover svg, .otc-list a[target]:focus-visible svg { transform: translate(2px, -2px); }
 .otc-acts { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .otc-bg, .otc-stage, .otc-hud, .otc-hint { display: none; }
 
