@@ -34,10 +34,10 @@
 <meta property="og:title" content="Can a number keep an AI coding agent honest? | Nguyen “John” Ha">
 <meta property="og:description" content="A case study: keeploop, my open-source Python tool that keeps an AI agent’s change only if it beats the best score by more than the evaluation’s own noise. Over 25 seeds it kept 0.44 changes with no true gain per run, against 2.76 for a naive loop.">
 <meta property="og:url" content="https://johnha.info/tech/keeploop/">
-<meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
+<meta property="og:image" content="https://johnha.info/assets/img/og-keeploop.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nguyen “John” Ha, MSCS at Northeastern University with a data engineering focus">
+<meta property="og:image:alt" content="keeploop banner: Propose. Build. Audit. Keep only what is proven better.">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/ai-income-lab/*"}}]},"eagerness":"moderate"}]}</script>
@@ -65,7 +65,7 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/tech/">Tech</a></li>
+        <li><a href="/tech/" aria-current="true">Tech</a></li>
         <li><a href="/off-the-clock/">Off the Clock</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -80,6 +80,7 @@
 
 <article class="case">
   <header class="case__head">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">keeploop</li></ol></nav>
     <h1 class="ed-title">Can a number keep an AI coding agent honest?</h1>
     <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study · 6&nbsp;min&nbsp;read</p>
   </header>
@@ -200,6 +201,21 @@ run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metr
       <p>Skip it when nothing can score the work automatically, when a score takes days to come back, when the work isn’t in git, or when every change needs an expert to sign off.</p>
     </div>
   </section>
+  <nav class="case__part case__more" aria-label="More case studies">
+    <div class="pager__grid">
+      <a class="pager-card sq" href="/tech/datafromzero/">
+        <span class="pager-card__art sq"><img src="/assets/img/tech-datafromzero-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+        <span class="pager-card__text"><span class="pager-card__dir">Previous</span><span class="pager-card__title">datafromzero</span></span>
+        <span class="stack__arrow is-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pager-card sq" href="/tech/school-decision/">
+        <span class="pager-card__art sq"><img src="/assets/img/tech-school-decision-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+        <span class="pager-card__text"><span class="pager-card__dir">Next</span><span class="pager-card__title">Mini Wrangling for a School Decision</span></span>
+        <span class="stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <p class="case__all"><a class="btn btn--ghost" href="/tech/">All projects</a></p>
+  </nav>
 </article>
 </main>
 
@@ -207,7 +223,7 @@ run complete: 3 keeps, 1 discards, 1 crashes, 1 lessons, 17259 tokens. Best metr
 <footer class="footer">
   <div class="container footer__inner">
     <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
-    <p>© <span data-year>2026</span> Nguyen 'John' Ha</p>
+    <p>© <span data-year>2026</span> Nguyen “John” Ha</p>
     <ul class="footer__links">
       <li><a href="/privacy/">Privacy</a></li>
       <li><button type="button" data-consent-open>Cookie settings</button></li>

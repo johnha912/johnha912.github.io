@@ -55,7 +55,7 @@
     { t: "Vietnamese Phin", u: "/coffee-blog/vietnamese-phin/", s: "Coffee", k: "ca phe sua da condensed milk robusta" },
     { t: "Contact", u: "/contact/", s: "Page", k: "email linkedin github instagram hire internship" },
     { t: "Privacy Policy", u: "/privacy/", s: "Page", k: "privacy cookies analytics consent data" },
-    { t: "Music", u: "/music/", s: "Page", k: "music soundcloud songs tracks listen" },
+    { t: "Music", u: "/music/", s: "Page", k: "music youtube focus with me soundcloud fun mix radio lofi jazz songs mixes listen" },
     { t: "Photography on Instagram", u: "https://www.instagram.com/johnha.ns/", s: "External", k: "photography photos instagram" },
   ];
   const dialog = document.querySelector("[data-search]");

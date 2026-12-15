@@ -1159,6 +1159,10 @@ main { flex: 1; padding-top: var(--nav-h); }
 .pager-card__dir { font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); color: var(--text-faint); }
 .pager-card__title { font-size: var(--fs-lg); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); }
 .stack__arrow.is-back svg { transform: rotate(180deg); }
+.pager-card__art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* Case studies end with the same Previous / Next cards (wrapping in Tech order) and a ghost "All projects" button. */
+.case__more { padding-top: var(--space-7); border-top: 1px solid var(--border); }
+.case__all { display: flex; justify-content: center; margin-top: var(--space-6); }
 .pager-card:focus-visible { border-color: var(--border-strong); background: var(--surface-2); }
 .pager-card:focus-visible .stack__arrow { background: var(--accent); color: var(--accent-ink); }
 @media (hover: hover) {
@@ -1428,6 +1432,9 @@ main { flex: 1; padding-top: var(--nav-h); }
 
 .case__head { width: min(100% - 2 * var(--gutter), var(--prose)); margin-inline: auto; padding-top: var(--space-7); text-align: center; }
 .case__head .byline { margin-top: var(--space-4); }
+.case__head .breadcrumb, .page-head .breadcrumb { justify-content: center; }
+/* Coffee Blog and Music: the crumb sits in the head's top padding so the H1 keeps the shared title line. */
+.page-head > nav:first-child { margin-top: calc(-1 * (44px + var(--space-3))); }
 @media (min-width: 60rem) { .case__head { padding-top: var(--space-9); } }
 
 .case__hero { width: min(100% - 2 * var(--gutter), var(--content)); margin: var(--space-6) auto 0; }
@@ -2162,11 +2169,6 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-
-  /* GSAP ScrollSmoother (desktop pointers): main + footer move inside a fixed wrapper. */
-  .is-smooth { scroll-behavior: auto; }
-  .is-smooth body { overscroll-behavior: none; } /* no rubber-band bounce past the ends */
-  #smooth-content { display: flex; flex-direction: column; min-height: 100dvh; }
 
   .hero__portrait { animation: rise 900ms var(--ease-out) both; }
   .hero__title span { animation: rise 900ms var(--ease-out) both; }
