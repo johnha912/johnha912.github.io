@@ -38,7 +38,8 @@ Ambient background: two very soft radial glows (accent and crema) plus a 3-5% fi
 
 | Token | Size | Use |
 |---|---|---|
-| `--fs-display` | clamp(2.75rem → 6.25rem) | Home hero, Contact hero |
+| `--fs-display` | clamp(2.75rem → 6.25rem) | Home hero |
+| `--fs-contact` | clamp(3rem → 5rem) | Contact H1 (split layout, 2026-12-14) |
 | `--fs-3xl` | clamp(2.25rem → 4rem) | Page H1 |
 | `--fs-2xl` | clamp(1.75rem → 2.75rem) | Section titles, project titles |
 | `--fs-xl` | clamp(1.375rem → 1.75rem) | Card titles |
@@ -70,7 +71,7 @@ Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
 
 ## 5. Components
 
-Section page head (`.page-head`, owner request 2026-12-09): About, Coffee Blog, Music and 404 match the Projects head: centered, H1 `--fs-headline` at `--fw-heavy` (700), `--lh-heading`, `--tracking-tight`, max 22ch, lede centered (`text-wrap: balance`), padding `--space-8` (phones) / `--space-9` (from 60rem). The Contact outline heading uses the same size and top line. Article H1s (`.brew-head`, Privacy `.article-head`, the case study) are not section heads and keep their own sizes.
+Section page head (`.page-head`, owner request 2026-12-09): About, Coffee Blog, Music and 404 match the Projects head: centered, H1 `--fs-headline` at `--fw-heavy` (700), `--lh-heading`, `--tracking-tight`, max 22ch, lede centered (`text-wrap: balance`), padding `--space-8` (phones) / `--space-9` (from 60rem). The Contact outline heading is not a section head either: since 2026-12-14 it is left-aligned at `--fs-contact`. Article H1s (`.brew-head`, Privacy `.article-head`, the case study) are not section heads and keep their own sizes.
 
 | Component | Notes |
 |---|---|
@@ -98,7 +99,8 @@ Section page head (`.page-head`, owner request 2026-12-09): About, Coffee Blog, 
 | Link card | Certificates, badges: meta label + title + arrow. |
 | Music outlet row | One featured row per outlet (`.outlet`), after design.google's homepage rows: hairline on top, `--space-8` block padding from 60rem; two equal columns from 60rem (text left, picture right), one column below with the picture first. `--side` is `--crema` for YouTube and `--accent` for SoundCloud and colors the platform label, hover and focus. Title `--fs-3xl` at `--fw-heavy`, `--lh-tight`, `--tracking-display`. Three link-out rows on hairlines: 52px square thumb (SoundCloud covers cropped with `scale: 1.46`) or 84px 16:9 thumb (YouTube), title over a `--fs-sm` meta line, an up-right arrow that turns `--side` and nudges on hover; each row is at least 44px. Ghost button to the channel with the same arrow. Picture: a fan of three covers (46% square or 56% 16:9 wide, `--r-md`, `--shadow-lg`) rotated -9°, 7° and 0° on a soft `--side` glow, opening to -13° and 11° on hover over `--dur-slow`; reduced motion makes it instant. |
 | Icon link | 44px circle, 1px `--border-strong` ring, icon `--text-muted`; hover/focus fills `--accent`, icon `--accent-ink`. |
-| Contact tiles | Three equal tiles (LinkedIn, GitHub, Instagram): homepage icon, name, mono handle (hidden below 30rem), ↗ in the corner. Hover/focus: icon lifts 3px and scales 1.08 with `--ease-spring` / `--dur-spring`, settles with `--ease-exit` / `--dur-fast`; border tints accent. Press 0.97. Reduced motion: colour and border change only. |
+| Contact split (layout A, owner 2026-12-14) | `section.container.contact-split`: one column on phones (padding `--space-8` / `--space-9`), two equal columns from 60rem (gap `clamp(--space-8, 7vw, 7rem)`, padding `--space-10`). Left: H1 at `--fs-contact`, left-aligned; Email me (56px, not stretched on phones); address + Copy. Right: uppercase `--tracking-label` "Elsewhere" label in `--text-faint`, then `.links`: three 6rem rows on `--border-strong` hairlines, each a 48px `--surface-2` icon chip (`--r-sm`), name (`--fs-xl`, 600) over handle (`--fs-sm`, muted), and a 40px outlined arrow circle. Hover (mouse only) and focus: row `--surface`, chip fills `--accent` with `--accent-ink`, arrow circle turns accent and nudges 3px up-right with `--ease-spring`; press `--surface-2`; reduced motion: no nudge. |
+| Icon tiles (About credentials) | `.reach.reach--4`: homepage icon, name, handle, ↗ in the corner. Hover/focus: icon lifts 3px and scales 1.08 with `--ease-spring` / `--dur-spring`, settles with `--ease-exit` / `--dur-fast`; border tints accent. Press 0.97. Reduced motion: colour and border change only. |
 | Callout | End-of-page CTA panel with soft dual glow. |
 | Pills | Status only: "Open to Summer 2027 internships" (pulsing green dot). The "In progress" pill left the site with the in-progress project cards (2026-11-13). |
 
@@ -211,7 +213,7 @@ GSAP 3.15.1 is self-hosted in `site/assets/js/vendor/gsap-3.15.1/` (core, Scroll
 | Smooth scrolling (GSAP ScrollSmoother, `smooth: 1.1`) | Inertial, glide-to-stop wheel/trackpad scrolling. Desktop pointers only (`hover: hover` and `pointer: fine`); phones and tablets keep native scrolling. Same-page anchors glide and land under the header; deep links (`/tech/#…`) land under the header too |
 | Search palette open/close (CSS) | Spring open with staggered results (`--ease-spring`, `--dur-spring` 450ms), fast `--ease-exit` close, interruptible; reduced motion: opacity only |
 | Portrait halo (slow conic rotation) | Draws the eye to the one hero visual |
-| Home index emerald wipe, Contact tile spring, arrow nudge | Feedback that a row or tile is interactive. Home rows wipe `--accent` across on hover, focus and press (mouse-only hover). Contact tiles lift 3px and scale 1.08 with `--ease-spring`; reduced motion: color only |
+| Home index emerald wipe, tile spring, arrow nudge | Feedback that a row or tile is interactive. Home rows wipe `--accent` across on hover, focus and press (mouse-only hover). About credential tiles lift 3px and scale 1.08 with `--ease-spring`; Contact rows fill the icon chip with `--accent` and nudge the arrow 3px; reduced motion: color only |
 | Off the Clock slides (GSAP, `assets/js/off-the-clock.js`) | Wheel and swipe (ScrollTrigger's Observer, ignored over the header, search and cookie banner and while the menu or search is open), arrow keys / Page keys / space / Home / End, buttons and dots move one slide. A move: the old title's letters slide out, the tag, lede and links fade up, the background tint crossfades, the sticker flips (old icon turns away on Y, new one turns in with `back.out`), the disc pops with an elastic ease, the photo card wipes in with a clip-path, the counter scrambles; the Photography slide adds a small camera "click" bounce. At rest: the alarm clock's hands spin (only on the first slide), the sticker twitches a little on `steps(2)` like a flip-book, the disc and icon float 8px, and on desktop pointers they tilt toward the pointer. First load: the first slide's text is painted at once (it is the LCP) and a wave runs over its letters. Never animate `.otc-stage` itself: transforms on that fixed container were counted as layout shift (CLS 0.028); the disc and icon move instead. The URL hash follows the slide (`#coffee`, `#music`, `#photography`, `#back-to-work`), and a hash opens that slide. Reduced motion: no GSAP, a plain stack |
 | Cross-document View Transitions | Smooth page-to-page navigation where supported |
 | Pulse on the "Open to internships" dot | Signals live availability (the only perpetual loop besides the halo) |
