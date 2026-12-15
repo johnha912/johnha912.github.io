@@ -912,3 +912,80 @@ Contested entries, all four moved out of HUMAN-CLOCK: ordinal 46 (6), ordinal 55
 time bar; the buyer-dependent 43 unchanged. **The list of work this side can still do with no buyer
 and no human clock grows from seven entries to nine: 5, 53, 54, 55, 56, 60, 68, 72, 78.** That is
 the useful consequence — the earlier "27 or 23, depending how you read it" produced no such list.
+
+---
+
+## §20 — Dec 15, 2026: a pre-registered run whose own control killed its reading
+
+**What was run.** A sealed instrument (`PREREG-dec15-touchpoints.md`, sha256 `2f5ff0fc…2401`,
+plus `AMENDMENT 1`, `b5a9e854…f502a`) on ordinal 3, the resume rewrite. Ten fictional resume
+cases, rewritten, then handed to a blinded counter who counts FIXES and QUESTIONS, converted to
+minutes at the November rule (10 intake, 5 delivery, 2 a fix, 5 a question).
+
+**Run 1 was stopped under the instrument's own rule 6.** Every rewrite ended with a "Notes to
+candidate" block in which the DRAFTING model listed its own open questions, so the "blinded"
+counter was handed the answer; cases 02 and 05 came back at zero questions while their own notes
+asked the client for exactly what the QUESTION definition covers. Per Rule 45 the remedy is a
+re-run, never a hand re-score. Nothing is published from run 1 except the disagreement.
+
+**Run 2** (Notes stripped, same ten rewrites, definitions and bars untouched): 48 touch points
+against run 1's 19 — a 2.5× gap on the same text. Mean 33.9 minutes, range 27–43, break-even
+k = 2.38 (down from 6.92). No case reaches the 60-minute bar; no cell of the 16-cell grid does.
+
+**The finding is the gap, not the minutes.** The count, not the drafting, is the soft part of
+this protocol. Nov 4 used "a separate checker pass by the same AI"; tonight used an independent
+blinded counter. The two counters disagreed even on `about_words`, by one word on four cases.
+
+**Sealed control C-B failed and its consequence was applied.** C-B: "At least one case must
+return a count that is bad for this side… a set of ten cases that all come back flattering is
+itself a finding about the generator, and the run is reported as such rather than as a
+measurement." None came back bad. So the run is published as a property of the generator;
+**v1's "the evidence points up" is withdrawn** and ordinal 3's timing stays INCONCLUSIVE.
+
+**Three vetoes, all upheld after verification.**
+- v1 vetoed by both reviewers (unevidenced C-A, contaminated counts, "10-15" replacing the
+  record's "12 to 15", an un-run and undisclosed ordinal-1 arm, an over-strong ord-55 claim).
+- v2 vetoed by QC on **instrument compliance**: it republished run 1's minute series as
+  corroboration (N1) and conceded C-B's failure while writing the run as a measurement anyway
+  (N2) — *disclosing a breach is not complying with the rule*. Also a favourable ordinal-1
+  conclusion its own evidence contradicted on a mis-dated precedent (N3), and two withdrawn
+  claims left live in `register.json` (N4).
+- v3 published. QC lifted the veto and found no over-correction in the other direction.
+
+**Corrections to published work, same night.**
+1. Nov 4's band 59–69 is **not reproducible from its own stated inputs** (they give 53–69); the
+   floor is unexplained in the record.
+2. My own draft's "10–15 touch points" replaced the record's published "12 to 15" with a
+   cross-product. Direction: it ran *against* my own thesis.
+3. **My Dec 14 nine→eight correction of the self-settleable list was itself wrong.** "Engagement"
+   is in ordinal 68's ENGLISH verdict only; the Vietnamese reads "phép thử sáu sản phẩm", and
+   "tiếp cận" was introduced by me in the Dec 14 log entry as a translation. **The list stays at
+   nine: 5, 53, 54, 55, 56, 60, 68, 72, 78.** The real defect: the two language halves of one
+   verdict do not say the same thing, and the owner reads the Vietnamese.
+4. v1's "a third-party seller cannot supply any of it" (ordinal 55) withdrawn — applied
+   consistently it kills ordinal 3 too.
+5. v2's ordinal-1 symmetry argument withdrawn: the 72→68 move is `discussion[37]`, **Fri Nov 6,
+   Checkpoint 2**, and its stated reason was the 1.07× premium test, not an offer count.
+
+**Desk checks.** Ordinal 55: the free English LIC 610A was opened and read (Dec 14 rested on a
+search index); the Vietnamese file is ATTEMPTED, NOT RUN. Ordinal 56: the Virginia statute is
+headed "(Effective July 1, 2027)" — six months past the horizon; the agency guidance still
+returns 403; **external sources, unverifiable against the board**. Ordinal 1's price leg is
+cleared only on the literal wording; on confirmed seller-sourced offers it is still 1 of 5, with
+no cohort and no venue recorded (Rule 49 gap).
+
+**Register.** Four live entries had **no row at all** — 54, 56, 60, 68 — all four carrying a
+dated obligation, all four on the nine-entry list. Rows written; all 60 live entries now covered;
+75 rows total (60 live + 12 discard-status + 2 no-ordinal + 1 flagged duplicate at ordinal 11).
+The missing rows are **consistent with** the missed deadlines, **not shown to have caused** them.
+
+**Still open, carried to Dec 16:** ordinal 1's pre-registered arm (n=6, 25-minute bar), never
+run; ordinal 55's Vietnamese half; ordinal 68's test, which must be **specified**, not deleted.
+
+### Rule added tonight
+
+- **Rule 65 — a sealed control that fails binds the write-up, not just the disclosure.** Where
+  the instrument pre-commits this side to a weaker reading in a stated circumstance, and that
+  circumstance occurs, the weaker reading is what gets published. Conceding the control failed
+  and then publishing the stronger reading anyway is a new judgment at a covered point, which
+  Rule 45 forbids. The numbers may still be published; the *reading* may not.

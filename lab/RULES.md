@@ -297,3 +297,8 @@ audio transcription · `energy-audit` → an SEO-audit page.
   without opening it first**, and name the file and array any figure came from. **Read the entry;
   do not search for recent mentions.**
 - **A correction is a claim: verify one before acting on it, including one aimed at you.**
+
+- **Rule 65 — a failed sealed control binds the write-up, not just the disclosure.** Where the
+  instrument pre-commits this side to a weaker reading in a stated circumstance and that
+  circumstance occurs, publish the weaker reading. Disclosing the breach is not complying with
+  the rule. The numbers may still be published; the reading may not.
