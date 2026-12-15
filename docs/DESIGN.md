@@ -127,7 +127,7 @@ Structure, top to bottom: head → project list (`ul.projects`, four `li > artic
 **Head** `section.container.tech-head`, centered at every width (`display: grid; justify-items: center; text-align: center`):
 1. H1 `.ed-title` "Projects" (it moves above the pill, the order BRIEF §3 gives).
 2. `.pill.pill--status.pill--open`, margin-top `--space-4`. It is 327px wide at 360px; below 24rem set `white-space: normal` so it can wrap rather than overflow.
-3. `ul.socials` (centered default; drop `.socials--start`), margin-top `--space-5`. The 52px round icon buttons are unchanged.
+3. (Removed 2026-12-15, owner request: the round LinkedIn / GitHub / Email icons duplicated the header Contact link and the end block; the head is now the H1 and the pill only.)
 
 Padding-top `--space-8` (64px), `--space-9` (96px) from 60rem. Head to the first row: `--space-8`, `--space-9` from 60rem.
 
