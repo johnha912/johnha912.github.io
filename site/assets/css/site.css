@@ -1353,7 +1353,6 @@ main { flex: 1; padding-top: var(--nav-h); }
 /* ---------- /tech/ ---------- */
 .tech-head { display: grid; justify-items: center; padding-block: var(--space-8); text-align: center; }
 .tech-head .pill { margin-top: var(--space-4); }
-.tech-head .socials { margin-top: var(--space-5); }
 @media (max-width: 23.99rem) { .tech-head .pill { white-space: normal; } }
 @media (min-width: 60rem) { .tech-head { padding-block: var(--space-9); } }
 
