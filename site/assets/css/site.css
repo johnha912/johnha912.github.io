@@ -768,13 +768,13 @@ main { flex: 1; padding-top: var(--nav-h); }
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  background: var(--surface-2); /* no ring: the same filled chip as the Contact list (owner 2026-12-15) */
   color: var(--text);
-  transition: transform var(--dur) var(--ease-spring), background-color var(--dur-fast), border-color var(--dur-fast);
+  transition: transform var(--dur) var(--ease-spring), background-color var(--dur-fast), color var(--dur-fast);
 }
 .social svg { width: 20px; height: 20px; }
-.social:hover { transform: translateY(-3px); background: var(--surface-hover); border-color: var(--text-faint); }
+.social:focus-visible { background: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { .social:hover { transform: translateY(-3px); background: var(--accent); color: var(--accent-ink); } }
 
 /* The signature element: the section index (editorial rows on hairline rules) */
 .stack {
@@ -1813,7 +1813,7 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
   text-decoration: none;
   transition: background-color var(--dur-fast);
 }
-.links__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-sm); background: var(--surface-2); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.links__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); transition: background-color var(--dur-fast), color var(--dur-fast); }
 .links__icon svg { width: 22px; height: 22px; }
 .links__name { display: block; font-size: var(--fs-xl); font-weight: 600; line-height: var(--lh-snug); letter-spacing: var(--tracking-tight); }
 .links__handle { display: block; font-size: var(--fs-sm); line-height: var(--lh-ui); color: var(--text-muted); }
