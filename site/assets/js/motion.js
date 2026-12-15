@@ -1,78 +1,12 @@
-// johnha.info — GSAP motion layer: smooth scrolling (mouse/trackpad devices) and the Home intro.
-// Optional: the inline loader in <head> fetches GSAP + this file only where they are used (smooth scrolling on
-// fine pointers; the Home and Contact intros), never under reduced motion. Without GSAP the page scrolls natively.
+// johnha.info — GSAP motion layer: the one-time Home and Contact intros.
+// Optional: the inline loader in <head> fetches GSAP + this file only on those two pages, never under reduced
+// motion. Smooth scrolling (ScrollSmoother) was retired site-wide on 2026-12-15, so every page scrolls natively.
 // Ordered dynamic scripts can run before the body is parsed, so the work waits for the DOM.
 const motion = () => {
-  const { gsap, ScrollTrigger, ScrollSmoother } = window;
+  const { gsap } = window;
   if (!gsap) return;
-  if (ScrollTrigger && ScrollSmoother) {
-    gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-  }
-
   const root = document.documentElement;
   const mm = gsap.matchMedia();
-
-  /* ---------- Smooth scrolling: desktop pointers only, never on touch or reduced motion ---------- */
-  mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
-    if (!ScrollTrigger || !ScrollSmoother) return;
-    const main = document.querySelector("main");
-    if (!main) return;
-
-    // The fixed header, ambient glow, cookie banner and search dialog stay outside the moving layer.
-    const wrapper = document.createElement("div");
-    const content = document.createElement("div");
-    wrapper.id = "smooth-wrapper";
-    content.id = "smooth-content";
-    main.before(wrapper);
-    wrapper.append(content);
-    content.append(...document.querySelectorAll("body > main, body > .footer"));
-
-    const smoother = ScrollSmoother.create({ wrapper, content, smooth: 1.1, effects: false });
-    root.classList.add("is-smooth");
-    const offset = () => `top ${parseFloat(getComputedStyle(root).scrollPaddingTop) || 0}px`;
-    const glideTo = (target, smooth) => smoother.scrollTo(target === 0 ? 0 : smoother.offset(target, offset()), smooth);
-    const targetOf = (hash) => {
-      const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-      if (!el) return null; // "#" or an unknown id: leave the click to the browser
-      return content.contains(el) ? el : 0; // #top (the body) scrolls to 0
-    };
-
-    // The page behind the search palette or the open mobile menu stays still (GSAP docs: pause for modals).
-    const overlays = [document.querySelector("[data-search]"), document.querySelector("[data-nav]")].filter(Boolean);
-    const syncPause = () => smoother.paused(overlays.some((el) => el.open || el.hasAttribute("data-open")));
-    const watcher = new MutationObserver(syncPause);
-    overlays.forEach((el) => watcher.observe(el, { attributes: true, attributeFilter: ["open", "data-open"] }));
-
-    // Deep links (e.g. /tech/#join-order) land under the header, not behind it.
-    const initial = targetOf(location.hash);
-    if (initial) glideTo(initial, false);
-
-    // Same-page anchors glide instead of jumping. The skip link keeps its native focus behavior.
-    const onClick = (e) => {
-      const a = e.target.closest("a[href*='#']");
-      if (!a || a.matches(".skip-link") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
-      const target = targetOf(url.hash);
-      if (target === null) return;
-      e.preventDefault();
-      a.closest("dialog[open]")?.close();
-      syncPause(); // unpause now, not on the observer's next tick, so the glide isn't cut short
-      glideTo(target, true);
-      history.pushState(null, "", url.hash);
-    };
-    document.addEventListener("click", onClick);
-
-    return () => {
-      document.removeEventListener("click", onClick);
-      watcher.disconnect();
-      smoother.kill();
-      root.classList.remove("is-smooth");
-      wrapper.before(...content.children);
-      wrapper.remove();
-    };
-  });
 
   /* ---------- Home intro (start state comes from html.motion-intro, set in <head>) ---------- */
   const { SplitText, ScrambleTextPlugin } = window;

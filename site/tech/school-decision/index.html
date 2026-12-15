@@ -34,10 +34,10 @@
 <meta property="og:title" content="Where should a veteran study IT? | Nguyen “John” Ha">
 <meta property="og:description" content="A case study: profiling three public datasets, modeling them as SQL tables, turning a veteran’s wishes into rules and joining it all in pandas to shortlist IT and MIS programs: 7,804 universities down to 23 candidates in 4 cities.">
 <meta property="og:url" content="https://johnha.info/tech/school-decision/">
-<meta property="og:image" content="https://johnha.info/assets/img/og-image.jpg">
+<meta property="og:image" content="https://johnha.info/assets/img/og-school-decision.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nguyen “John” Ha, MSCS at Northeastern University with a data engineering focus">
+<meta property="og:image:alt" content="Scatter chart: startup rank against crime rate, with San Jose, Austin, Los Angeles and San Diego in the safe, top-startup corner">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/ai-income-lab/*"}}]},"eagerness":"moderate"}]}</script>
@@ -65,7 +65,7 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/tech/">Tech</a></li>
+        <li><a href="/tech/" aria-current="true">Tech</a></li>
         <li><a href="/off-the-clock/">Off the Clock</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -80,6 +80,7 @@
 
 <article class="case">
   <header class="case__head">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/tech/">Projects</a></li><li aria-current="page">Mini Wrangling for a School Decision</li></ol></nav>
     <h1 class="ed-title">Where should a veteran study IT?</h1>
     <p class="byline">By <a href="/about/">Nguyen “John” Ha</a> · Case study, personal project · 12&nbsp;min&nbsp;read</p>
   </header>
@@ -356,6 +357,21 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
       </ul>
     </div>
   </section>
+  <nav class="case__part case__more" aria-label="More case studies">
+    <div class="pager__grid">
+      <a class="pager-card sq" href="/tech/keeploop/">
+        <span class="pager-card__art sq"><img class="img-dark" src="/assets/img/tech-keeploop-dark-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><img class="img-light" src="/assets/img/tech-keeploop-light-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+        <span class="pager-card__text"><span class="pager-card__dir">Previous</span><span class="pager-card__title">keeploop</span></span>
+        <span class="stack__arrow is-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pager-card sq" href="/tech/join-order-bench/">
+        <span class="pager-card__art sq"><img class="img-dark" src="/assets/img/tech-join-order-dark-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><img class="img-light" src="/assets/img/tech-join-order-light-thumb-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+        <span class="pager-card__text"><span class="pager-card__dir">Next</span><span class="pager-card__title">JOIN Order Optimization</span></span>
+        <span class="stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <p class="case__all"><a class="btn btn--ghost" href="/tech/">All projects</a></p>
+  </nav>
 </article>
 </main>
 
@@ -363,7 +379,7 @@ startup_score = 1 for the #1 metro … 0 for the last-ranked metro</code></pre>
 <footer class="footer">
   <div class="container footer__inner">
     <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
-    <p>© <span data-year>2026</span> Nguyen 'John' Ha</p>
+    <p>© <span data-year>2026</span> Nguyen “John” Ha</p>
     <ul class="footer__links">
       <li><a href="/privacy/">Privacy</a></li>
       <li><button type="button" data-consent-open>Cookie settings</button></li>
