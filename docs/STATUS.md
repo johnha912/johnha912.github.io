@@ -20,6 +20,7 @@ _Last updated: 2026-12-14_
 
 ## Owner decisions (dated)
 
+- **2026-12-15 (case-study pager thumbs, owner: "Chưa bo tròn, và đang bị crop rất xấu"):** the Previous / Next thumbs on the four case studies now show the whole 16:10 Tech row image at 112 × 70 instead of a square crop, clipped by the frame so the rounded corners are clean (the old image kept its own radius inside a squircle frame, so the frame's glow showed at the corners).
 - **2026-12-15 (icon chips, owner: "Chỗ hình tròn bỏ viền ... và contact phải sửa shape tròn"):** the Home social circles lose their ring and use the Contact chip's fill (`--surface-2`, accent on hover and focus); the Contact list's icon chips are now circles instead of rounded squares.
 - **2026-12-15 (Off the Clock footer, owner: "2026, cookie, privacy phải để cố định và dưới cuối căn giữa như home"):** on the last slide the footer now sits at the bottom of the screen, centered, instead of left-aligned under the buttons; the chapter bar moves up above it. Slides still fit at 360×640, 390×780, 820×1180, 1280×720 and 1440×900.
 - **2026-12-15 (arrows, owner: "Các nút mũi tên chưa thống nhất với nhau"):** one arrow style site-wide (DESIGN.md "Link arrow"): brew cards and pager cards lose their grey circle; Music and Off the Clock's ↗ now use the same glyph and stroke as Contact and About; About's corner arrow grows from 16px to 20px; every arrow turns accent on hover and focus.

@@ -1159,7 +1159,10 @@ main { flex: 1; padding-top: var(--nav-h); }
 .pager-card__dir { font-size: var(--fs-xs); letter-spacing: var(--tracking-meta); color: var(--text-faint); }
 .pager-card__title { font-size: var(--fs-lg); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); }
 .stack__arrow.is-back svg { transform: rotate(180deg); }
-.pager-card__art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* Case studies: the whole 16:10 Tech row image, scaled down (no square crop). The frame clips it, so its corners
+   follow the frame's (squircle where supported) and nothing of the frame shows around the picture. */
+.pager-card__art--shot { width: 112px; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--ring-photo); border-radius: var(--r-sm); background: none; box-shadow: none; }
+.pager-card__art--shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Case studies end with the same Previous / Next cards (wrapping in Tech order) and a ghost "All projects" button. */
 .case__more { padding-top: var(--space-7); border-top: 1px solid var(--border); }
 .case__all { display: flex; justify-content: center; margin-top: var(--space-6); }
