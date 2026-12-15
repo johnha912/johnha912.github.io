@@ -38,6 +38,9 @@
 
     // Every slide must fit inside the screen; otherwise the stack reads better than a clipped slide.
     const fits = () => slides.every((s) => s.scrollHeight <= s.clientHeight + 1);
+    // The footer sits at the bottom of the last slide, centered as on every page; the chapter bar and the slide's
+    // text make room for it, so its height is measured rather than guessed (one row on desktop, two on phones).
+    const measureFoot = () => root.style.setProperty("--otc-foot", `${footer.offsetHeight}px`);
     // The open mobile menu and the search palette keep their own scrolling and keys.
     const blocked = () => nav?.hasAttribute("data-open") || $("dialog[open]");
 
@@ -77,6 +80,7 @@
         if (i === 3) tl.fromTo(".otc-emb", { scale: 1.15 }, { scale: 0.94, duration: 0.8, ease: "back.out(3)", immediateRender: false }, at + 0.1);
       });
       if (i === 0) hands.play(); else hands.pause();
+      root.classList.toggle("otc-end", i === last);
       dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")));
       prevBtn.setAttribute("aria-disabled", String(i === 0));
       nextBtn.setAttribute("aria-disabled", String(i === last));
@@ -87,7 +91,8 @@
 
     const enable = () => {
       root.classList.add("otc-on");
-      $(".otc-slide__text", slides[last]).append(footer);
+      slides[last].append(footer);
+      measureFoot();
       if (!fits()) { disable(); return; }
       const fromHash = slides.findIndex((s) => `#${s.id}` === location.hash);
       const first = fromHash > 0 ? fromHash : 0;
@@ -138,7 +143,8 @@
       obs = tl = hands = ctx = tilt = null;
       split = [];
       cur = -1;
-      root.classList.remove("otc-on", "otc-ready");
+      root.classList.remove("otc-on", "otc-ready", "otc-end");
+      root.style.removeProperty("--otc-foot");
       main.after(footer);
       slides.forEach((s, k) => s.classList.toggle("is-on", k === 0));
     };
@@ -164,6 +170,7 @@
     addEventListener("resize", () => {
       clearTimeout(wait);
       wait = setTimeout(() => {
+        if (ctx) measureFoot();
         if (ctx && !fits()) disable();
         else if (!ctx) enable();
       }, 250);

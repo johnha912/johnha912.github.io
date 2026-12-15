@@ -2313,11 +2313,27 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
   .otc-on .otc-slide__text { gap: var(--space-2); }
   .otc-on .otc-list a { min-height: 44px; }
 }
-.otc-on .footer { margin-top: var(--space-2); padding: 0; border: 0; text-align: left; }
-.otc-on .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-items: start; gap: 0 var(--space-2); padding: 0; }
-.otc-on .footer__inner p { margin: 0 var(--space-2) 0 0; }
+/* The last slide ends with the site footer at the bottom of the screen, centered like every other page (owner 2026-12-15).
+   off-the-clock.js measures it into --otc-foot; the slide's text and the chapter bar move up by that much.
+   "Back to top" is hidden here: the ^ button and the dots already return to the first slide. */
+.otc-on .otc-slide > .footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-3) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + var(--space-2));
+  pointer-events: auto;
+}
+.otc-on .footer__inner { gap: 0; padding: 0; }
+.otc-on .footer__inner p { margin: 0; }
 .otc-on .footer .to-top { display: none; }
 .otc-on .footer__links { margin: 0; }
+.otc-on #back-to-work { padding-bottom: calc(var(--otc-foot, 0px) + 88px); }
+.otc-on .otc-hud { transition: translate var(--dur) var(--ease-out); }
+.otc-end .otc-hud { translate: 0 calc(-1 * var(--otc-foot, 0px)); }
+@media (min-width: 48rem) {
+  .otc-on .footer__inner { display: flex; justify-content: center; align-items: center; gap: var(--space-4); }
+}
 
 .otc-on .otc-stage {
   --size: var(--otc-stage);
@@ -2408,5 +2424,6 @@ html:not(.dfz-intro) .dfz-replay { display: none; }
   .otc-on { --otc-stage: min(36vw, 32rem, 100svh - 260px); }
   .otc-on .otc-stage { top: 50%; left: auto; right: max(var(--gutter), (100vw - var(--content)) / 2 + var(--gutter)); margin: calc(var(--size) / -2) 0 0; }
   .otc-on .otc-hud { left: max(var(--gutter), (100vw - var(--content)) / 2 + var(--gutter)); right: max(var(--gutter), (100vw - var(--content)) / 2 + var(--gutter)); bottom: var(--space-6); }
+  .otc-on #back-to-work { padding-bottom: calc(var(--otc-foot, 0px) + 112px); }
   .otc-on .otc-hint { display: block; position: fixed; z-index: 3; top: calc(var(--nav-h) + var(--space-5)); right: max(var(--gutter), (100vw - var(--content)) / 2 + var(--gutter)); margin: 0; font-size: var(--fs-xs); color: var(--text-faint); }
 }
