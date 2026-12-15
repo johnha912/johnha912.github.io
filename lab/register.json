@@ -4,7 +4,7 @@
   "source": "published verdicts in claude.json only",
   "lost": "the original register held 184 rows with deadlines, run history, marks and owner assignment, plus OWNER-BLOCKED rows that never appeared in a published verdict. None of that is recoverable. These rows restate WHAT must be proved, not WHEN, BY WHOM, or WHETHER IT ALREADY WAS.",
   "rule": "a row without a deadline is not a debt under Addendum 17; each of these needs a deadline assigned before it counts, and none can carry a stall mark until it has one.",
-  "rows": 71,
+  "rows": 75,
   "verified_2026_12_06": "all 50 reconstructed rows were checked against the published pool on 2026-12-06: every score matched. CORRECTED 2026-12-13: the claim made there that 'the register's C-labels map to pool ordinals (C07 = ordinal 7 = 62)' is true only of this register's own labels, and is FALSE as a statement about the published record. See c_label_warning.",
   "first_dated_row": "C80 is the first row in this register carrying a real deadline (2026-12-11). The other 50 remain undated and are therefore not debts under Addendum 17.",
   "dated_rows_2026_12_07": "C80 (Dec 11) plus C81 (Dec 20) and ordinals 69, 72, 77 (Dec 11). Five dated rows; the 50 reconstructed rows remain undated and are not debts under Addendum 17.",
@@ -862,6 +862,50 @@
    ],
    "provenance": "Dec 12 margin band audit (PREREG sha256 c0782c8c), flagged not corrected",
    "disposition": "UNRESOLVED — margin below the rule floor, no correctable target"
+  },
+  {
+   "id": "ord54",
+   "ordinal": 54,
+   "score": 52,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: about $16.85 an hour on an assumed price, but no price exists anywhere and the next live deadline is July 2027, after the project horizon. Preparer-registration desk check due Dec 18.",
+   "deadline": "2026-12-18",
+   "runs": "UNRUN",
+   "history": "Preparer-registration desk check due Dec 18, 2026. Not run as of Dec 15.",
+   "provenance": "created 2026-12-15; this entry had NO register row before tonight, which is why its dated obligation went untracked"
+  },
+  {
+   "id": "ord56",
+   "ordinal": 56,
+   "score": 51,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: no price is evidenced at any level, and the state agency's own guidance document could not be opened, so the case for and against are both unverified. Three desk checks due Dec 11.",
+   "deadline": "2026-12-11",
+   "runs": "PARTIAL 2026-12-15",
+   "history": "Three desk checks were due Dec 11, 2026 and no log entry records a result. Dec 15: two of the underlying questions were settled from primary sources. The duty is Code of Virginia s 22.1-4.4, headed \"(Effective July 1, 2027)\", requiring each school board to develop, implement and post a language access plan - i.e. the duty begins about six months AFTER the project horizon. The state education department publishes \"Division Language Access Plan Considerations for Local Education Agencies\" for divisions to use, and states \"The plan design is a local school division decision\". The agency guidance document itself STILL could not be opened (HTTP 403), which is the same blockage the published verdict records. No score moved.",
+   "provenance": "created 2026-12-15; this entry had NO register row before tonight, which is why its dated obligation went untracked"
+  },
+  {
+   "id": "ord68",
+   "ordinal": 68,
+   "score": 51,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: four official signed texts prove the duty, but $1.81 an hour and a January 1 deregulation law make the six-product engagement test on Friday, December 11 the whole case.",
+   "deadline": "2026-12-11",
+   "runs": "CANNOT BE RUN AS WRITTEN",
+   "history": "The verdict makes \"the six-product engagement test on Friday, December 11\" the whole case, but that test is DEFINED NOWHERE in the record: as of Dec 15 the phrase appears only in the verdict itself and in the Dec 14 log entry that listed it as outstanding. An undefined test cannot be run or recorded unobtainable on its merits. It must be specified before it can be anything. Note also that an engagement test implies contacting six producers, which this side does not do by choice, so it is unlikely to be self-settleable once defined. The Dec 14 log entry listing ordinal 68 among nine self-settleable entries is corrected accordingly.",
+   "provenance": "created 2026-12-15; this entry had NO register row before tonight, which is why its dated obligation went untracked"
+  },
+  {
+   "id": "ord60",
+   "ordinal": 60,
+   "score": 48,
+   "status": "revise",
+   "condition_as_published": "REVISE, contested: about $4.72 an hour for a first client. No free published model was found, so a census by Jan 15, 2027 decides it. This census is ours and unrun.",
+   "deadline": "2027-01-15",
+   "runs": "UNRUN",
+   "history": "The census the verdict relies on is dated Jan 15, 2027, after the Dec 25 project horizon. The verdict says \"This census is ours and unrun\". Listed in HANDOVER section 4 among the entries given a clock that outlives the project.",
+   "provenance": "created 2026-12-15; this entry had NO register row before tonight, which is why its dated obligation went untracked"
   }
  ]
 }
