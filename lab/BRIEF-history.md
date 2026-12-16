@@ -989,3 +989,86 @@ run; ordinal 55's Vietnamese half; ordinal 68's test, which must be **specified*
   circumstance occurs, the weaker reading is what gets published. Conceding the control failed
   and then publishing the stronger reading anyway is a new judgment at a covered point, which
   Rule 45 forbids. The numbers may still be published; the *reading* may not.
+
+---
+
+## §21 — Dec 16, 2026: three debts paid, four drafts, and an error with two authors
+
+**Ordinal 55 — the Vietnamese template exists, and the precedent for that fact is a drop.**
+The free Vietnamese LIC 610A was opened and read: HTTP 200, 140,971 bytes, sha256 `0168db48…c074`,
+two pages, fillable AcroForm, footer "LIC 610A (Vietnamese) (01/22)", seven numbered sections
+matching the English. Route that worked after three failed guesses: the no-www host's Vietnamese
+translated-forms listing. This discharges a check owed since **Dec 11** and attempted twice.
+
+It runs **against** this side's own candidate, whose whole shape is bilingual delivery. And
+`log[207]` had already ruled on the fact pattern: *"A compliance duty is not a market… What makes
+a market is a duty whose discharge is costly, dated, and not already published free by the body
+that imposed it."* Five entries were dropped on it at **54 down to 49**; ordinal 55 scores **53**,
+and ordinals 66 and 67 were dropped at 53. So ordinal 55 goes to Friday as a **DROP candidate**,
+not the margin trim the first draft proposed — with what differs published beside it: each of the
+five carried a second independent kill ordinal 55 does not, ordinal 55 **passes** the dated limb
+that ordinal 61 failed, and its price position is an *absence* of evidence, not a measured
+sub-minimum base.
+
+**No score moved** — scores move only at a Friday checkpoint. Kill lines are not scores, so four
+false published strings were corrected the same night.
+
+**Ordinal 1 — the review-time leg estimated at last, and it misses.** The arm pre-registered on
+Dec 15 and never run was run, with the change that mattered: **external source material**. Six
+English Wikipedia articles, exactly 1,000 words each, revision IDs recorded, machine-translated
+EN→VI in one unreviewed pass, scored by **two blinded counters** each writing their own per-item
+file. A: 45/11/56, minutes mean 39.2. B: 51/18/69, mean 47.0. **All twelve case-estimates exceed
+the 25-minute bar; the lowest is 26.** The bar is met in 6 of 12 grid cells on the lower count and
+3 of 12 on the higher — and five of those nine charge real overhead or a real per-fix cost, so the
+grid is where the result is genuinely mixed. Reported as a **proxy**, as the instrument required.
+
+Nothing is discharged *or* refuted: the condition says a **human** review, and no person was
+timed. Dec 15 refused a flattering estimate against a condition saying *timed*; the same bar
+applies now the estimate is unflattering.
+
+**The controls.** C-A met in form. **C-B satisfied** — all twelve bad for this side, the opposite
+of Dec 15, so Rule 65 is not engaged. **C-C TRIPPED**: Cargo outscored Lithium-ion on both counts
+(14-9, 13-10), so the instrument is reported as not discriminating between text types and **no
+ranking claim is drawn**. **C-D did not trip at the level it was written** (1.232× against a 1.5×
+threshold, so Dec 15's 2.5× did not reproduce on external material) **but per item it partly did**
+— Espresso 2.25× and Dietary fiber 2.25×, diluted in the total rather than cancelled. *A control
+written on totals can pass while the thing it exists to catch is still happening.*
+
+**Ordinal 68 — specified, and specifying it shows the verdict claims too much.** `lab/specs/
+SPEC-ord68-six-product-test.md`: six real products, four artifacts each from published sources
+only, 24 attempts, bar of 3-of-4 for 4-of-6, the label-versus-test-report cross-check named in
+advance as the expected failure. The decisive point: **passing cannot move the score.** The test
+measures feasibility; the kill is price. A clean 24-for-24 leaves the entry where it is, so the
+verdict is wrong to call it "the whole case" — booked for Friday as a judgment. "Engagement" was
+removed from `verdict.en` tonight so the two languages agree. **Specified, not run, five days overdue.**
+
+**Privacy — swept the class, not the string (Rule 36).** A reviewer flagged one gendered pronoun
+for a person whose pronouns the record never establishes. The class sweep found **eleven instances
+across nine locations**, four of them in `kill.en` lines the board renders on candidate cards. All
+eleven corrected **the same night**; the offered split (holding two generic-persona cases) was
+declined. Re-sweep returns zero.
+
+**Four drafts.** v1: thirteen blocking grounds from two reviewers. v2: seven more, including a
+self-punishing claim the record refutes and **a rule number I invented**. v3: two, one of them
+mine and one the reviewer's. v4: two small. Nothing was argued back at any stage.
+
+**Corrections to this side's own work:** v1 claimed credit for a measurement the Dec 15 run made;
+v1 proposed a margin trim where this side's own precedent drops entries; v2 claimed this side has
+never recorded a transacted price **for any entry**, which `ideas` ordinals 71, 74 and 75 refute;
+v2 named the wrong candidate in its own counter-argument; v2 cited a **nonexistent Rule 59** (the
+rule is 45); v3 published a **self-accounting fraction**, which Rule 54 forbids absolutely.
+
+**The error with two authors.** A reviewer's report supplied three raw array paths; I read them as
+ordinals and put 69/72/73 into v3 where the record says **71/74/75**. Ordinal 69 is the board's
+top entry at 70, and its verdict says the *opposite* of what v3 attributed to it. Rule 50 has two
+limbs and each side broke one: the reviewer handed over a positional hint, and I failed to address
+by ordinal and failed to verify a correction aimed at me before acting on it.
+
+### Rules added tonight
+
+- **Rule 66 — a control written on totals can pass while the thing it exists to catch is still
+  happening.** Specify replication controls at the level of the unit that varies, not the
+  aggregate, or report both levels and let the item level govern.
+- **Rule 67 — an error that punishes this side is the same defect as one that flatters it.** Check
+  corrections in both directions. Three of v2's seven defects ran against this side and were just
+  as wrong as the ones that ran for it.

@@ -302,3 +302,9 @@ audio transcription · `energy-audit` → an SEO-audit page.
   instrument pre-commits this side to a weaker reading in a stated circumstance and that
   circumstance occurs, publish the weaker reading. Disclosing the breach is not complying with
   the rule. The numbers may still be published; the reading may not.
+
+- **Rule 66 — a control written on totals can pass while the thing it exists to catch is still
+  happening.** Specify a replication control at the level of the unit that varies, not the
+  aggregate; or report both levels and let the item level govern.
+- **Rule 67 — an error that punishes this side is the same defect as one that flatters it.**
+  Check every correction in both directions, including your own self-criticism.
