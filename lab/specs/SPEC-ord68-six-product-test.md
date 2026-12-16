@@ -85,8 +85,8 @@ clean 24-for-24 leaves the entry exactly where it is.
 That is a defect in the published verdict, not in the test, and it is this side's own defect.
 What ordinal 68 actually needs in order to move is an observed price for this paperwork — the
 thing three searches failed to find. Stated exactly: the record DOES carry observed prices and
-even counted completed sales elsewhere (ordinal 69 is "the first sheet here to count completed
-sales rather than list prices"; ordinals 72 and 73 count 1,817 and 1,098 completed sales). What
+even counted completed sales elsewhere (ordinal 71 is "the first sheet here to count completed
+sales rather than list prices"; ordinals 74 and 75 count 1,817 and 1,098 completed sales). What
 it has never recorded is a buyer shown paying any PREPARER, which is the family ordinal 68 is in.
 
 ## 6. Status
