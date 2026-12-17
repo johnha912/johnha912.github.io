@@ -162,7 +162,39 @@ instructions could not be reached.
 pattern that dropped five entries on Dec 11 and that has ordinal 55 on the table above. If it
 holds, Item C is not only a registration question.
 
-**Findings: see tonight's log entries.**
+### Findings, run Dec 17
+
+**The registration question is settled, and it clears the entry.** No state of the three requires
+a holder's paid preparer to register, be licensed, or be designated in a filed authorization.
+Washington says so affirmatively — RCW 63.30.220(2): a holder *"may contract with a third party
+to make the report"*, with subsection (3) keeping responsibility on the holder. Texas Prop. Code
+§ 74.102 opens *"a person preparing a property report"* and regulates only who **signs** (the
+individual, a partner, an officer, or a public corporation's chief fiscal officer). California
+CCP § 1530(e) ties verification to the same list and is silent on preparation. The finder and
+locator fee caps — CA 10% (CCP § 1582), TX 10% (§ 74.507), WA 5% (RCW 63.30.790) — are
+claimant-side by their own terms and do not reach holder-side preparation. No UPL or accountancy
+characterization found in any of the three.
+
+**The California negative-report leg is closer but not clean.** The Controller's host refused
+every path tonight, HTML and PDF, as it did on Nov 30; the archive route is blocked here. The
+answer — no nil report unless the Controller requests one in writing — comes from the search
+index of the Controller's own pages, corroborated by the national state-treasurers' table and a
+published tax alert. CCP § 1530 is silent either way. **Answered on secondary sources with the
+primary host still refusing.** Friday should record it as that, not as read.
+
+**The `log[207]` pattern applies here too, and it splits the product.** California and Washington
+print the prescribed owner-notice wording **in the statute** (CCP § 1520(b); RCW 63.30.290), both
+publish a free sample due-diligence letter, all three publish the calendar free, and all three
+run a free filing portal. None of the three gives away report-preparation software. So the
+**notice half** of this desk is published free by the bodies that imposed the duty; the
+**report-building half** is not. That is a cleaner split than ordinal 55 or ordinal 68 has, and
+it is the distinction Friday should weigh rather than applying the pattern whole.
+
+**Note for consistency.** Three entries now sit against the same `log[207]` test in one
+checkpoint: ordinal 55 (template free in both languages), ordinal 68 (both forms printed as
+annexes to the circular), ordinal 54 (notice wording in statute, report-building not given away).
+Decide them in one pass with the test stated once, or the board will have applied one rule three
+times at three strengths.
 
 ---
 
