@@ -44,7 +44,8 @@ from the published label or page plus the signed circular text.
 For P5 and P6 the tier sheet must also carry the transition in Thông tư 86/2025 Điều 3: a
 fertilizer already holding a circulation decision that does not fit QCVN 106 may keep declaring
 and labelling under the repealed QCVN 01-189:2019 until that decision expires. Both products'
-decisions run to 20/09/2027, so both sit inside the transition. That is determinable from
+decisions were current when checked and run past the QCVN 106 changeover, so both sit inside the
+transition. The dates themselves are not reproduced here, for the custody reason set out below. That is determinable from
 published sources and is included.
 
 ### (b) Document checklist — 6 of 6 COMPLETE
