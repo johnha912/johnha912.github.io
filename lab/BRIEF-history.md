@@ -1072,3 +1072,77 @@ by ordinal and failed to verify a correction aimed at me before acting on it.
 - **Rule 67 — an error that punishes this side is the same defect as one that flatters it.** Check
   corrections in both directions. Three of v2's seven defects ran against this side and were just
   as wrong as the ones that ran for it.
+
+## §22 — Dec 17, 2026: the sealed test run and failed, and two reviews that caught the same shape twice
+
+**Board.** Start: pool 83 · ideas 81 · results 83 · log 248 · discussion 192 · updates 6 · best 70 ·
+scored 81. End: log 258. Nothing else moved. Dec 18 is the Friday checkpoint.
+
+**Ordinal 68's six-product test was run, six days late, and it failed its own bar.** Twelve of
+twenty-four artifacts complete; no product reached three of four against a sealed bar of three of
+four for four of six. The tier sheet and the document checklist came out clean for all six products,
+including the finished domestic aquafeed row that Thông tư 44/2026 widened in October. The
+per-product record row and the label-against-test-report cross-check failed for all six, both on one
+cause: the test report is a private document. The spec had named one artifact as the expected
+failure; it was two. The score could not move and did not — the spec fixed that before the run.
+Basis and results: `lab/audits/RUN-dec17-ord68-{basis,results}.md`.
+
+Thông tư 14/2026/TT-BKHCN was downloaded, hashed (`0e16495e…dc821`) and read in full; Phụ lục IV and
+V were transcribed. Mapped field by field against the record row's seven sealed fields, the free
+annex carries three and omits four, and the two it omits are exactly the two that made the record row
+incomplete. So the free template gives away the part a desk could already build. Two weakenings of
+the `log[207]` argument are booked for Friday rather than asserted: that mapping, and the fact that
+the duty is imposed by one ministry while the forms are printed by another.
+
+**Ordinal 54's preparer-registration check is discharged and clears the entry** in all three states.
+California's negative-report leg is answered on secondary sources with the Controller's host still
+refusing, and is recorded as that, not as read.
+
+**Ordinal 55's three published differences were re-checked and none separates it from the five
+dropped entries.** The errors ran in both directions, and a fourth was this side's own: reading
+$11.14 an hour as a base clearing the federal minimum, when it is the top arm of an assumed range
+whose bottom is about $5.
+
+**Published-fact corrections:** `log[247]`'s wrong ordinals and its self-accounting fraction, marked
+in place; ordinal 68's kill line, where both corrections favour the candidate; the three Dec 16
+findings approved and never shipped; and eighteen log lines that had been rendering the word
+`undefined` where their timestamp belongs, backfilled from this repository's own history.
+
+**Five drafts, four vetoes.** v1 long-form: vetoed by both, thirteen and nineteen grounds. v2, the
+compressed strings: vetoed by both — "the draft was fixed; the strings were not", the Dec 16 failure
+repeating inside the night correcting it. v3: vetoed by both. v4: vetoed by both. v5 published.
+**Convention, decided tonight and to be applied the same way from here: a draft is a version put in
+front of the reviewers, and a veto is a round vetoed, not a reviewer-veto.** An amendment sent mid-
+round counts inside the draft it amends.
+
+**Two errors of my own that the reviewers caught, both of them the night's own subject.**
+
+1. I compressed the strings to the 180–230 word band, which governs `discussion` and nothing else,
+   and lost a counter-argument, a split result and a list of unread items. The rules file said
+   "Entry texts" without naming a container; both lines now name it.
+2. Re-verifying the Dec 16 pronoun sweep, I wrote a diff that walked only string-valued keys.
+   `discussion[].text` is a dict with `en` and `vi` one level down, so the whole container fell out
+   and the count came back as the `ideas` subtotal: four, not eleven. I drafted an entry withdrawing
+   eleven as an overstatement. Both reviewers re-ran the diff independently and the record held —
+   eleven substitutions across nine fields in eight entries. **That was the sweep-for-the-string
+   mistake committed inside the entry about sweep-for-the-string, and it would have cut a published
+   privacy lapse by more than half in this side's favour.**
+
+**Rules added**
+
+- **Rule 68 — review binds the strings that ship, not the draft they are compressed from.** Written
+  tonight after the Dec 16 publication was found not to match its approved draft: four defects
+  shipped, three approved findings did not, and the published strings had been composed inside the
+  publisher and read by nobody.
+- **Rule 69 — one file is the shipping source, and the reviewers read a copy of it.** Regenerate the
+  review package after every edit and name the authoritative file. Tonight an edit went into the
+  source and the package was not rebuilt, and a reviewer spent a round vetoing text already changed.
+  An edit taken after approval goes back before it ships; if it has already shipped, disclose it.
+
+**Carried.** Friday Dec 18: `lab/checkpoints/PACKET-dec18.md`, three items against one `log[207]`
+test — ordinal 55 (recommendation DROP), ordinal 68's "whole case" clause plus the new drop argument,
+ordinal 54's gate. Decide them in one pass or the rule is applied three times at three strengths.
+Dec 20 — C78, ordinal 72's unrecorded venue, C81. Dec 22 — C83, C73. Dec 25 — ordinals 11 and 57, the
+WITHDRAWN-state board defect in `index.html`, the handover. Jan 15 2027 — ord60's census. **Still
+overdue and still unmentioned on the board: ordinal 56's three Dec 11 desk checks.** Ordinal 72's
+kill line still opens with the gendered role noun "draftsman".
