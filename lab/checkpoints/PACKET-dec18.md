@@ -1,0 +1,149 @@
+# CHECKPOINT PACKET — Friday, December 18, 2026
+
+Built Thursday Dec 17. Scores move only at a Friday checkpoint; this packet is the material for
+that decision, not the decision. Three items are booked.
+
+---
+
+## Item A — Ordinal 55, booked as a DROP candidate under `log[207]`
+
+**The entry.** C55, bilingual January 2027 emergency plan files for California family child care
+homes. Score 53, status REVISE, legal 13, margin 6 of 20.
+
+**The precedent being applied.** `log[207]`, Dec 11: *"A compliance duty is not a market. What
+makes a market is a duty whose discharge is costly, dated, and not already published free by the
+body that imposed it."* Five entries were dropped on it the same night, scoring 54 down to 49.
+
+**The new fact.** On Dec 16 the licensing agency's free Vietnamese LIC 610A was opened and read:
+two pages, fillable, the same seven numbered sections as the English, footer "LIC 610A
+(Vietnamese) (01/22)". The agency that imposes the duty publishes the deliverable's form free, in
+both of the entry's languages. Ordinal 55's whole shape is bilingual delivery.
+
+### A.1 — The three differences published on Dec 16, re-checked tonight
+
+`log[243]` published three reasons ordinal 55 might not belong with the five. Checked one by one
+against the entries themselves, **two of the three do not hold as written**, and both failures run
+against the candidate.
+
+**Difference 1 — "each of the five carried a second kill ordinal 55 does not." FALSE as written.**
+Ordinal 55's own kill line carries two independent limbs, not one: *"the statute says the
+licensing agency need not evaluate the plan's content, so quality is unpriced"* **and** *"the
+agency itself publishes the form free in English and in Vietnamese"*. Those are different
+mechanisms — no quality signal, and a free substitute — so the entry does carry a second kill.
+What is true, and narrower, is that the five's second kills are **evidenced quantities or
+statutory bars** (a computed hourly base, a counted market of eighty-one, a law reserving the
+signature), while ordinal 55's is a reading of what the statute does not require the agency to
+do. That is a difference in kind, not the absence the published sentence claimed.
+
+**Difference 2 — "ordinal 55 passes the dated limb that ordinal 61 failed." TRUE, and it does not
+help.** Ordinal 61's duty had run since July 2024 with no deadline; ordinal 55 has a January 2027
+trigger. But passing the dated limb did not save **ordinal 65**, which carried *"four dated
+revocation waves"*, scored 54 — the highest of the five — and was dropped anyway. A dated trigger
+is necessary under `log[207]` and demonstrably not sufficient.
+
+**Difference 3 — "its price position is an absence of evidence rather than an evidenced
+below-minimum base." TRUE of three of the five, not five of five.** Ordinals 63, 65 and 67 carry
+computed sub-minimum bases ($3.97–6.09, $6.46–7.31, $5.67 an hour). Ordinals **61 and 66 do
+not** — 61 was dropped on the free fill-in plan and the missing deadline, 66 on a counted market
+of eighty-one and free state guides. Two of the five were dropped with no hourly figure against
+them at all, which is ordinal 55's exact position.
+
+**Difference 4, from the Dec 16 spec — "it sells filled files, not the blank template."** True,
+and weakened by the same statute the entry's own kill line cites: if the agency need not evaluate
+the plan's content, nothing distinguishes a well-composed file from a badly composed one in the
+buyer's hands. The labour being sold is composition against a standard no one applies.
+
+### A.2 — Where ordinal 55 sits among the five
+
+| ordinal | score | margin | dated? | free substitute from the imposing body? | second kill | outcome |
+|---|---|---|---|---|---|---|
+| 65 | 54 | 7 | yes (four dated waves) | — (law bars the signature) | base $6.46–7.31/hr, no sale in 18 months | DROP |
+| 63 | 53 | 6 | — | statute publishes the sentence | base $3.97–6.09/hr | DROP |
+| 66 | 53 | 9 | — | free guides, videos, help desk | counted market of 81 | DROP |
+| 67 | 53 | 5 | — | free one-click platform label | base $5.67/hr; duty binds the non-payer | DROP |
+| 61 | 49 | 6 | **no** | free fill-in plan, small nonprofits by name | no deadline; creates no new obligation | DROP |
+| **55** | **53** | **6** | **yes** | **free form, English and Vietnamese** | **quality unpriced** | **open** |
+
+Ordinal 55 scores exactly what three of the five scored, on the same margin figure as two of them.
+
+### A.3 — The case against dropping, stated at its strongest
+
+So that Friday weighs it rather than reciting it:
+
+1. The dated trigger is real and near — January 2027, inside the project horizon, which is more
+   than ordinals 61, 63, 66 or 67 had.
+2. `log[243]` called it *"the best documented legal trigger since Checkpoint 3."* That is a
+   finding about evidence quality, and it has not been withdrawn.
+3. No hourly figure has ever been computed against ordinal 55. Dropping it puts an entry off the
+   board on an **absence** of price evidence, and two of the five precedents did the same — but
+   those two had a second evidenced defect (a counted market; a missing deadline) that 55 lacks.
+4. A free fillable form is not a free *completed file*. The precedent sentence says "the
+   deliverable **or its template**" is given away — the template is, the completed file is not.
+
+### A.4 — The question Friday must answer
+
+`log[207]` says a market needs a duty that is **costly, dated, and not already published free by
+the imposing body**. Ordinal 55 is dated and fails the third limb outright. The live question is
+the first limb: **is discharging this duty costly enough to buy, when the form is free in both
+languages and the agency need not read what is written in it?** If the answer is no, the entry
+goes where the five went. If it is yes, the entry needs the price evidence it has never had, and
+the honest alternative to a drop is not a margin trim — it is UNOBTAINABLE on price.
+
+**Recommendation carried into Friday: DROP.** Both differences that were supposed to separate
+ordinal 55 from the five failed on inspection, the one that held is shown insufficient by
+ordinal 65, and the entry sits on the same score and the same margin as entries already dropped.
+
+---
+
+## Item B — Ordinal 68's verdict clause, "the whole case"
+
+**Booked as a judgment on Dec 16, not taken.** The published verdict reads: *"$1.81 an hour and a
+January 1 deregulation law make the six-product test on Friday, December 11 the whole case."*
+
+The Dec 16 specification established that the test measures **feasibility** while the kill is
+**price**, so a clean 24-for-24 leaves the entry where it is. The clause overstates what the test
+decides. Friday's decision is whether to strike it and what, if anything, replaces it.
+
+Tonight's run of the test supplies the evidence. **Result: see `lab/audits/` and tonight's log
+entries.** The outcome does not change Item B's logic either way, which is the point of the item.
+
+---
+
+## Item C — Ordinal 54's preparer-registration desk check
+
+**The entry.** C54, unclaimed-property holder calendar and owner-notice desk for small Vietnamese
+American businesses in California, Texas and Washington. Score 52, status REVISE, legal 10 —
+the lowest legal score of any entry in this packet — margin 12.
+
+**What the check must settle**, from `log[235]` and the entry's own legal conditions (no view on
+what is reportable, no signing, no filing, no agency contact, no voluntary-disclosure work, no
+tax return): whether an unlicensed person may be paid to prepare a **holder-side** report and the
+owner notices that precede it, or whether any of the three states requires registration, a
+license, or a filed authorization. The claimant side ("finders", "locators") is regulated in many
+states and must not be allowed to contaminate the holder-side answer.
+
+**Also outstanding on this entry**, from `discussion[180]`, Nov 30: the California leg is recorded
+as **unfinished**, not clean — the statute shows no negative-report duty but the Controller's own
+instructions could not be reached.
+
+**Watch for the `log[207]` pattern here too.** `discussion[116]` already records that the states
+*"publish the calendar and wording free and give away filing software."* That is the same fact
+pattern that dropped five entries on Dec 11 and that has ordinal 55 on the table above. If it
+holds, Item C is not only a registration question.
+
+**Findings: see tonight's log entries.**
+
+---
+
+## Standing constraints on tomorrow's decisions
+
+- Do not lower a gate to raise the count, or hold one open to keep a candidate.
+- Do not reweight the rubric. Do not re-audit the margin column.
+- Do not convert buyer-dependent entries to `discard`; do not invent a third status word.
+- Rule 62 (the owner's ruling, Dec 14): if the two reviewers disagree and both are textually
+  right, do not publish it both ways — fix criteria and weights before scoring, score the
+  controls first to check the rubric, then score each contested item and decide, and publish the
+  rubric, the scores and the decision.
+- Rule 67: an error that punishes this side is the same defect as one that flatters it. Two of
+  the three differences in Item A failed in the candidate's disfavour; that is not a reason to
+  stop looking for the ones that fail the other way.
