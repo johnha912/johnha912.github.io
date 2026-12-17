@@ -104,8 +104,39 @@ The Dec 16 specification established that the test measures **feasibility** whil
 **price**, so a clean 24-for-24 leaves the entry where it is. The clause overstates what the test
 decides. Friday's decision is whether to strike it and what, if anything, replaces it.
 
-Tonight's run of the test supplies the evidence. **Result: see `lab/audits/` and tonight's log
-entries.** The outcome does not change Item B's logic either way, which is the point of the item.
+**The test was run tonight** (`lab/audits/RUN-dec17-ord68-results.md`, basis in
+`RUN-dec17-ord68-basis.md`). **12 of 24 attempts complete; zero of six products reach 3 of 4; it
+fails the bar.** The tier sheet and the document checklist came out clean for all six products,
+including the aquafeed row Circular 44 amended nine weeks ago. The per-product record row and the
+label-versus-test-report cross-check failed for all six, both on the same single cause: a test
+report is a private document. The spec predicted one artifact would fail and it was two.
+
+That confirms Item B rather than disturbing it — the test measured feasibility, and feasibility
+is not the kill. The score stays at 51 either way, which was fixed before the run.
+
+**Friday should strike the clause.** The published verdict makes the test "the whole case"; the
+test has now run and decided nothing about price, which is what the entry turns on.
+
+### Item B.2 — a drop argument for ordinal 68, new tonight
+
+Building the checklist turned up a fact that is a score move and therefore Friday's:
+**Thông tư 14/2026/TT-BKHCN prints the two forms as annexes.** Phụ lục IV is the fill-in
+registration form; Phụ lục V is the eight-field self-assessment report — organisation, product,
+place and date of assessment, the standard or regulation applied, the testing organisation, the
+assessment of results, other contents, conclusion. Those eight fields are substantially artifact
+(c), the per-product record row, published free inside the circular that imposes the duty.
+
+This is the `log[207]` pattern that dropped five entries on Dec 11 and that has ordinal 55 on the
+table as Item A. **Ordinal 68 should be weighed against the same test on Friday**, and the two
+items should be decided together or the board will have applied one rule twice at different
+strengths.
+
+Two further corrections to ordinal 68's published text, both findings rather than score moves,
+are set out at the end of the results file: the January 1 deregulation law is not shown to reach
+this duty at all (the instrument that struck "công bố hợp quy" from the Livestock Law took effect
+1 January **2026**, a year earlier, and is a different law), and the kill line's premise that
+certification is reserved to accredited bodies omits the permitted self-assessment route — a
+correction that runs in the candidate's favour.
 
 ---
 
