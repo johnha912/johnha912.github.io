@@ -249,7 +249,8 @@ audio transcription · `energy-audit` → an SEO-audit page.
 - Machine time proves nothing about a human bar. **ATTEMPTED, NOT RUN** where the core step did
   not happen.
 - Never tag a source `[page opened]` unless opened — **content, not status code** — and hash it.
-- Entry texts 180–230 **English** words. Kill and verdict lines **220 characters, both languages**;
+- `discussion` entry texts 180–230 **English** words — that band governs `discussion` and nothing
+  else (see Rule 68). Kill and verdict lines **220 characters, both languages**;
   Vietnamese runs ≈1.056× the English, so keep English ≤185. `bin/lab.py` refuses a breach.
 - After changing a score, grep the entry block for the old number **and check `status.en` /
   `status.vi`**, which announce the best score.
@@ -314,4 +315,7 @@ audio transcription · `energy-audit` → an SEO-audit page.
   text that will appear on the board. The post-publish check compares the board's **text** to the
   approved text, not only its counts, shapes and invariants: on Dec 16 every structural check
   passed while four defects went out, two of them authored inside the publisher and read by
-  nobody. Entry texts are checked against the 180–230 word band before they ship.
+  nobody. `discussion` entry texts are checked against the 180–230 word band before they ship. That
+  band governs `discussion` and nothing else: log entries, `status`, `now`, kill lines and verdict
+  lines have no word band, and compressing one to fit this band drops content for no reason. On
+  Dec 17 that misreading cost a counter-argument, a split result and a list of unread items.
