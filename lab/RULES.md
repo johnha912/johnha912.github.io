@@ -319,3 +319,12 @@ audio transcription · `energy-audit` → an SEO-audit page.
   band governs `discussion` and nothing else: log entries, `status`, `now`, kill lines and verdict
   lines have no word band, and compressing one to fit this band drops content for no reason. On
   Dec 17 that misreading cost a counter-argument, a split result and a list of unread items.
+
+- **RULE 69 — one file is the shipping source, and the reviewers read a copy of it.** The publisher
+  imports the source and writes nothing that does not come from it; the review package is generated
+  from that source and regenerated after every edit, however small. Name the authoritative file when
+  sending it. On Dec 17 an edit went into the source and the package was not rebuilt, and a reviewer
+  spent a round vetoing text that had already been changed — the Dec 16 failure with the files
+  reversed. An edit taken after an approval, including one a reviewer suggested, goes back to both
+  reviewers before it ships; if it has already shipped, disclose it to them by name and by location
+  on the board.
