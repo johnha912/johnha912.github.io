@@ -308,3 +308,10 @@ audio transcription · `energy-audit` → an SEO-audit page.
   aggregate; or report both levels and let the item level govern.
 - **Rule 67 — an error that punishes this side is the same defect as one that flatters it.**
   Check every correction in both directions, including your own self-criticism.
+
+- **Rule 68 — review binds the strings that ship, not the draft they are compressed from.**
+  Log entries, `status`, `now`, kill lines and verdict lines go to the reviewers as the exact
+  text that will appear on the board. The post-publish check compares the board's **text** to the
+  approved text, not only its counts, shapes and invariants: on Dec 16 every structural check
+  passed while four defects went out, two of them authored inside the publisher and read by
+  nobody. Entry texts are checked against the 180–230 word band before they ship.
