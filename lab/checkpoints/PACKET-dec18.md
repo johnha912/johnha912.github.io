@@ -24,8 +24,11 @@ both of the entry's languages. Ordinal 55's whole shape is bilingual delivery.
 `log[243]` published three reasons ordinal 55 might not belong with the five. Checked one by one
 against the entries themselves, **none of the three holds as written**: the second-kill claim is
 false, the dated-limb claim is true but shown insufficient by a precedent, and the price claim is
-false. They fail in both directions: the second-kill and price claims ran the candidate's way,
-and the sub-minimum characterization inside the price claim ran against it.
+false. They fail in both directions: the second-kill claim ran the candidate's way, the
+"absence of evidence" half of the price claim ran against it, and the sub-minimum
+characterization of ordinal 65 inside the same claim ran against ordinal 65. A fourth error
+is this packet's own, found tonight and corrected below: reading ordinal 55's $11.14 as a
+base that clears the minimum, when it is the top arm of a range whose bottom does not.
 
 **Difference 1 — "each of the five carried a second kill ordinal 55 does not." FALSE as written.**
 Ordinal 55's own kill line carries two independent limbs, not one: *"the statute says the
@@ -52,19 +55,23 @@ below-minimum base." FALSE, and the search behind it was never run.** Checked ag
 | 63 | $3.97–6.09/hr | verdict | no |
 | 67 | $5.67/hr | verdict | no |
 | 65 | $7.74/hr at four orders, **$6.46–7.31** at the one or two expected | verdict; `discussion[147]` | **straddles it** |
-| 61 | **~$16/hr** at a $400 file; $6 at a $150 file | `discussion[136]` | **yes** |
-| 66 | **$15.36/hr** base; $7.76 at eighty outreach hours | `discussion[149]` | **yes** |
-| **55** | **$11.14/hr** (corrected from $16.72 in `log[101]`) | `discussion[118]`, `log[101]` | **yes** |
+| 61 | **~$16/hr** on an assumed $400 file; **$6** at $150 | `discussion[136]` | **straddles it** |
+| 66 | **$15.36/hr** base; **$7.76** at eighty outreach hours | `discussion[149]` | **yes, both ends** |
+| **55** | **$11.14/hr** on an assumed $120 file (corrected from $16.72 in `log[101]`); **about $5** at $60 | `discussion[118]`, `log[101]` | **straddles it** |
 
 Three things follow, and none of them was in the published difference.
 
-1. **Ordinal 55 has a computed base, and it is above the federal minimum.** Its price position is
-   not "an absence of evidence" at all. What it lacks is an **observed** price.
-2. **Ordinals 61 and 66 also had computed bases above the minimum and were dropped anyway**, and
-   both also lacked an observed price. So ordinal 55's position is not distinctive — it is the
-   position two of the five were in when they went off the board.
-3. **Ordinal 65's band straddles the minimum**, so calling it a sub-minimum base overstates the
-   price case against the highest-scoring of the five. Only 63 and 67 are wholly sub-minimum.
+1. **Ordinal 55 has a computed base.** Its price position is not "an absence of evidence" at
+   all. What it lacks is an **observed** price — and so did all five of the dropped entries,
+   every one of them priced from an assumption, an adjacent anchor or a published cap.
+2. **That base is a range, and the range straddles the minimum.** $11.14 is the top arm, from an
+   assumed $120 file; the same nine hours at $60 pay about $5, under $7.25. Ordinal 61 is the
+   same shape, ~$16 on an assumed $400 and $6 at $150. **Ordinal 66 is the only one of the three
+   with both ends above the line.** So ordinal 55's price position is not distinctive — it is
+   the position ordinal 61 was in when it went off the board.
+3. **Ordinal 65's band also straddles the minimum**, so calling it a sub-minimum base overstates
+   the price case against the highest-scoring of the five. Only 63 and 67 are wholly
+   sub-minimum. This error ran against a candidate; point 2's earlier reading ran for one.
 
 The published difference was a completeness claim about the record that was never checked against
 `discussion`. It is wrong in the candidate's favour on point 1 and against it on point 3.
@@ -80,10 +87,10 @@ buyer's hands. The labour being sold is composition against a standard no one ap
 |---|---|---|---|---|---|---|---|
 | 65 | 54 | 7 | yes (four dated waves) | — (law bars the signature) | $7.74 at four orders, $6.46–7.31 expected — straddles | no sale in 18 months | DROP |
 | 63 | 53 | 6 | — | statute publishes the sentence | $3.97–6.09 — below | — | DROP |
-| 66 | 53 | 9 | — | free guides, videos, help desk | $15.36 — **above** | counted market of 81 | DROP |
+| 66 | 53 | 9 | — | free guides, videos, help desk | $15.36 / $7.76 — **above at both ends** | counted market of 81 | DROP |
 | 67 | 53 | 5 | — | free one-click platform label | $5.67 — below | duty binds the non-payer | DROP |
-| 61 | 49 | 6 | **no** | free fill-in plan, small nonprofits by name | ~$16 — **above** | no deadline; creates no new obligation | DROP |
-| **55** | **53** | **6** | **yes** | **free form, English and Vietnamese** | **$11.14 — above** | **quality unpriced** | **open** |
+| 61 | 49 | 6 | **no** | free fill-in plan, small nonprofits by name | ~$16 / $6 — **straddles** | no deadline; creates no new obligation | DROP |
+| **55** | **53** | **6** | **yes** | **free form, English and Vietnamese** | **$11.14 / ~$5 — straddles** | **quality unpriced** | **open** |
 
 Ordinal 55 scores exactly what three of the five scored, on the same margin figure as two of them.
 
@@ -97,8 +104,9 @@ So that Friday weighs it rather than reciting it:
    own verdict**, not an independent finding — it appears nowhere else in any container, and the
    provenance is part of the point. It has not been withdrawn, but a candidate's self-description
    is not corroboration.
-3. Its computed base of **$11.14 an hour** is above the federal minimum, which is more than
-   ordinals 63 and 67 could say and is not a price kill on its face.
+3. The top of its assumed range, **$11.14 an hour**, is above the federal minimum, which is more
+   than ordinals 63 and 67 could say at either end. The bottom, about $5, is not; the entry is
+   not price-killed on its face, but neither is it price-cleared.
 4. A free fillable form is not a free *completed file*. The precedent sentence says "the
    deliverable **or its template**" is given away — the template is, the completed file is not.
 
@@ -111,9 +119,12 @@ languages and the agency need not read what is written in it?** If the answer is
 goes where the five went. If it is yes, the entry needs the price evidence it has never had, and
 the honest alternative to a drop is not a margin trim — it is UNOBTAINABLE on price.
 
-**Recommendation carried into Friday: DROP.** Both differences that were supposed to separate
-ordinal 55 from the five failed on inspection, the one that held is shown insufficient by
-ordinal 65, and the entry sits on the same score and the same margin as entries already dropped.
+**Recommendation carried into Friday: DROP.** Of the three published differences, two failed on
+inspection and the one that held — the dated trigger — is shown insufficient by ordinal 65,
+which carried four dated waves, scored higher than ordinal 55 and was dropped anyway. The fourth
+difference, from the Dec 16 spec, is weakened by the entry's own kill line. The corrected price
+reading moves against the entry rather than for it: its base straddles the minimum exactly as
+ordinal 61's did. And it sits on the same score and the same margin as entries already dropped.
 
 ---
 
@@ -141,17 +152,38 @@ test has now run and decided nothing about price, which is what the entry turns 
 
 ### Item B.2 — a drop argument for ordinal 68, new tonight
 
-Building the checklist turned up a fact that is a score move and therefore Friday's:
-**Thông tư 14/2026/TT-BKHCN prints the two forms as annexes.** Phụ lục IV is the fill-in
-registration form; Phụ lục V is the eight-field self-assessment report — organisation, product,
-place and date of assessment, the standard or regulation applied, the testing organisation, the
-assessment of results, other contents, conclusion. Those eight fields are substantially artifact
-(c), the per-product record row, published free inside the circular that imposes the duty.
+Building the checklist turned up a possible `log[207]` argument. It is weaker than it first
+looked, and both halves of the weakening are recorded here so Friday weighs the argument and not
+a summary of it.
 
-This is the `log[207]` pattern that dropped five entries on Dec 11 and that has ordinal 55 on the
-table as Item A. **Ordinal 68 should be weighed against the same test on Friday**, and the two
-items should be decided together or the board will have applied one rule twice at different
-strengths.
+**The fact.** Thông tư 14/2026/TT-BKHCN prints two fill-in forms as annexes: Phụ lục IV, the
+registration form, and Phụ lục V, the eight-field self-assessment report — organisation,
+product, place and date of assessment, the standard or regulation applied, the testing
+organisation, the assessment of results, other contents, conclusion. The circular was downloaded
+and read directly (sha256 in the basis file).
+
+**First weakening — the annex is not the artifact.** Mapped field by field against the record
+row's seven sealed fields, Phụ lục V **carries three** (product identity, applied standard,
+regulation) and **omits four**: the conformity-assessment route, which sits in Phụ lục IV; the
+test report reference, where the form names the testing *organisation* instead; the declaration
+date, where the form's date is the assessment date; and the expiry. The two omissions that
+matter are precisely the two that made artifact (c) incomplete in tonight's run. The free
+template therefore gives away only what a desk could already build from published sources.
+
+**Second weakening — two different ministries.** `log[207]`'s limb is a deliverable published
+free *by the body that imposed the duty*. The duty here is imposed by Thông tư
+27/2026/TT-BNNMT (Agriculture and Environment); the annexes are printed by Thông tư
+14/2026/TT-BKHCN (Science and Technology). Whether a form published by a second ministry
+satisfies that limb is an **open question**, not a matched pattern. The same question is
+live elsewhere in this packet: in the A.2 table, ordinal 67's free substitute is a **platform's**
+one-click label, not anything published by the body that imposed its duty, so that row too
+records a free substitute from a third party. Friday should settle whether `log[207]`'s limb
+means the imposing body specifically or any free substitute from any source, and should say
+which, because the answer either narrows the precedent or widens it for every entry it has
+already been applied to.
+
+**Ordinal 68 should still be weighed against the same test on Friday**, together with Items A
+and C, or the board will have applied one rule three times at three strengths.
 
 Two further corrections to ordinal 68's published text, both findings rather than score moves,
 are set out at the end of the results file: the January 1 deregulation law is not shown to reach
@@ -230,8 +262,10 @@ times at three strengths.
   controls first to check the rubric, then score each contested item and decide, and publish the
   rubric, the scores and the decision.
 - Rule 67: an error that punishes this side is the same defect as one that flatters it. Item A's
-  re-check produced errors in both directions — the second-kill claim and the dated-limb claim
-  ran the candidate's way, the sub-minimum characterization of ordinal 65 and the "no computed
-  base" claim ran against it — and all four were wrong.
+  re-check produced errors in both directions. Running the candidate's way and wrong: the
+  second-kill claim, and the reading of its $11.14 base as clearing the minimum. Running against
+  it and wrong: the sub-minimum characterization of ordinal 65, and the "absence of evidence"
+  claim about its own price. Running the candidate's way and **true**: the dated-limb claim,
+  which holds and is simply not sufficient. Four wrong, one right, in both directions.
 - Rule 54 is absolute. State the list of what held and what did not; publish no fraction over
   this side's own reasoning.

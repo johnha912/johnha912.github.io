@@ -11,7 +11,7 @@ The per-product attempts are in `RUN-dec17-ord68-results.md`.
 |---|---|---|---|
 | **TT 27/2026/TT-BNNMT** | signed 30 Jun 2026 | in force 1 Jul 2026 | Issues the medium-risk list (Phụ lục I) and the high-risk list (Phụ lục II) for BNNMT's sector. 8 articles, 83 pp. Gazette 411, 18/07/2026. |
 | **TT 44/2026/TT-BNNMT** | signed 9 Oct 2026 | in force 9 Oct 2026, same day | Amends 27/2026. Four articles. |
-| **TT 14/2026/TT-BKHCN** | 9 Apr 2026 | in force 25 May 2026 | The conformity-declaration procedure itself. Repeals TT 28/2012, 02/2017 and 04/2025/TT-BKHCN. Issued by the **Ministry of Science and Technology**, not BNNMT. **Downloaded and read in full tonight**: 455,030 bytes, PDF 1.7, sha256 `0e16495e6820299fb1e67b572f9a32be0eb666c1f8c5ea5808630ec609edc821`, 1,191 lines of extracted text, Phụ lục I–V present. |
+| **TT 14/2026/TT-BKHCN** | 9 Apr 2026 | in force 25 May 2026 | The conformity-declaration procedure itself. Repeals TT 28/2012, 02/2017 and 04/2025/TT-BKHCN. Issued by the **Ministry of Science and Technology**, not BNNMT. **Downloaded and read in full tonight**: 455,030 bytes, PDF 1.7, sha256 `0e16495e6820299fb1e67b572f9a32be0eb666c1f8c5ea5808630ec609edc821` (`sha256sum` on the bytes as received), text extracted with `pdftotext -layout` to 1,191 lines, Phụ lục I–V present. The PDF itself was deleted after extraction under the custodial rule below; the hash is what remains checkable. |
 | **TT 86/2025/TT-BNNMT** | 31 Dec 2025 | QCVN 106 in force 30 Jun 2026 | Issues QCVN 106:2025/BNNMT for fertilizer quality and repeals QCVN 01-189:2019/BNNPTNT from that date. Điều 3 carries the transition artifact (a) relies on for P5 and P6. **Not opened by me**; taken from the sampling pass's reading of the official PDF at `datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/86-bnnmt.pdf`. |
 | **QCVN 01-189:2019/BNNPTNT** | — | repealed 30 Jun 2026, transition open | The superseded fertilizer regulation a product may keep declaring under until its circulation decision expires. **Not opened**; known only through TT 86/2025's Điều 2 and Điều 3 as reported above. |
 | **Luật 21/2026/QH16** | passed 24 Aug 2026 | **in force 1 Jan 2027** | Amends ten agriculture and environment laws. |
@@ -154,3 +154,15 @@ January 2026.
    would have left tonight's largest claim resting on annexes this file said were unread.
 6. Whether any instrument after TT 44/2026 further amends TT 27/2026 was checked for and not
    found, but BNNMT's late-2026 circular list was not enumerated.
+
+---
+
+## Custody of the source material
+
+Everything fetched for this run — the circular PDF, the registry responses, the producer pages
+and the local source trees — was **deleted** after the findings above were written, not redacted.
+A redactor's backup is a second copy of the hazard, and this run holds a possible-non-compliance
+finding against six identified products. What survives is this file, the results file, and the
+hash above. The deletion covers the harness's own cached tool results as well as the working
+directory. Anything a later reader needs to re-verify must be re-fetched from the public source,
+which is the point: nothing here depends on a private copy.

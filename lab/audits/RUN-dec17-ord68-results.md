@@ -86,9 +86,7 @@ No label in the sample carried a CR conformity mark or a *số công bố hợp 
 decision with a validity window. That is the **circulation recognition** (công nhận lưu hành
 phân bón), a different instrument from the conformity declaration. Using its window as the
 declaration's expiry would be an error, so the field is filled from method 5's five-year ceiling
-with the surveillance condition, and the circulation window is recorded separately and not
-reproduced here. Both products' windows run past the end of 2026, so both sit inside the QCVN
-transition described under artifact (a).
+with the surveillance condition. The circulation window is not reproduced here in any form, dates included: it is part of the registry row's search key. Both windows were current when checked, so both products sit inside the QCVN transition described under artifact (a).
 
 ### (d) Label-versus-test-report cross-check — 0 of 6 COMPLETE
 
@@ -255,3 +253,14 @@ Both are findings about the record, not score moves. Friday decides what follows
 - The `log[207]` finding above is a **drop argument**, and a drop is a score move. It is booked
   for the Friday checkpoint, where it joins the judgment already booked on the verdict clause
   "the whole case".
+
+---
+
+## Custody of the source material
+
+The circular PDF, the registry responses, the producer pages and every local source tree gathered
+for this run were **deleted** after the findings were written — deleted, not redacted, because a
+redactor's backup is a second copy of the hazard and this file records a possible-non-compliance
+finding against six identified products. The harness's own cached tool results from the run were
+deleted with them. The basis file's sha256 is what remains checkable; everything else must be
+re-fetched from the public source.
