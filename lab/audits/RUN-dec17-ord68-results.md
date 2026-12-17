@@ -10,7 +10,7 @@ Products are P1–P6 with their category only.
 | | Category | Origin | Published material read |
 |---|---|---|---|
 | **P1** | animal feed — complete compound, grower pigs 30–60 kg | domestic | producer page with a six-line guaranteed analysis; published bag artwork |
-| **P2** | animal feed — complete compound, broilers 29–70 days | domestic (Vietnamese company, foreign group) | producer page with **no numbers at all**; published bag artwork, the most complete of the four feeds |
+| **P2** | animal feed — complete compound, broilers 29–70 days | domestic | producer page with **no numbers at all**; published bag artwork, the most complete of the four feeds |
 | **P3** | aquafeed — extruded floating pellet, pangasius grow-out 300–600 g, **finished feed** | domestic | producer page with a 13-parameter table; published bag artwork |
 | **P4** | aquafeed — floating pellet, tra/basa, **finished feed** | domestic | producer page with five parameters; published bag artwork |
 | **P5** | fertilizer — compound NPK with S and trace elements | domestic | both bag faces published; entry in the national fertilizer registry |
@@ -82,11 +82,13 @@ reference**, declaration date, expiry.
 Three of the four feeds publish a company standard number on the bag (P1, P2, P3); P4 does not.
 No label in the sample carried a CR conformity mark or a *số công bố hợp quy*.
 
-**On P5 and P6 the "expiry" field needs care.** The registry publishes a decision running
-21/09/2022 → 20/09/2027. That is the **circulation recognition** (công nhận lưu hành phân bón),
-a different instrument from the conformity declaration. Using it as the declaration's expiry would
-be an error, so the field is filled from method 5's five-year ceiling with the surveillance
-condition, and the circulation date is recorded separately.
+**On P5 and P6 the "expiry" field needs care.** The registry publishes, for each, a dated
+decision with a validity window. That is the **circulation recognition** (công nhận lưu hành
+phân bón), a different instrument from the conformity declaration. Using its window as the
+declaration's expiry would be an error, so the field is filled from method 5's five-year ceiling
+with the surveillance condition, and the circulation window is recorded separately and not
+reproduced here. Both products' windows run past the end of 2026, so both sit inside the QCVN
+transition described under artifact (a).
 
 ### (d) Label-versus-test-report cross-check — 0 of 6 COMPLETE
 
@@ -98,14 +100,32 @@ producer and the laboratory and is not published.
 
 **An observation that runs the other way, verified first-hand and not scored.** For P5 and P6 a
 *different* cross-check is possible and passes. The national fertilizer registry was queried
-directly tonight, by product code, and returns for each the decision number, the validity window
-21/09/2022 → 20/09/2027, and the full registered nutrient table. Checked against the published
-labels: P5's registry entry gives Nts 16%, P₂O₅hh 16%, K₂Ohh 8%, S 13%, Zn 50 ppm, B 50 ppm,
-moisture 5%, and P6's gives moisture 0.4% and biuret 1% — **identical to the label in both
-cases**. So a label-versus-**registry** check is buildable for the two fertilizers. It is not the
-artifact the spec defined, and the spec's scoring was sealed before the run, so it does not score.
-It is recorded because it is evidence in the candidate's favour and leaving it out would be the
-convenient version.
+directly tonight and returns, for each product, a decision reference, a validity window and the
+full registered parameter table. Checked against the published labels: **every published
+parameter matched the label, on both products, with no discrepancy.** So a label-versus-**registry**
+check is buildable for the two fertilizers. It is not the artifact the spec defined, and the
+spec's scoring was sealed before the run, so it does not score. It is recorded because it is
+evidence in the candidate's favour and leaving it out would be the convenient version.
+
+*The registered values, the decision reference and the validity window are deliberately not
+reproduced here. Those values are the registry row's own search key and resolve in one query to a
+named producer, and this file elsewhere records that no label in the sample carried a conformity
+mark — a possible-non-compliance finding. Publishing the key would name the business as surely as
+writing its name.*
+
+**The same fact also reads against the candidate, and both readings belong here.** A free, public
+government registry that lets anyone check a label against the registered specification is itself
+a free substitute published by an imposing body. Offering it only as favourable evidence would be
+a lean.
+
+**Rule 30: these two zeros are uncontrolled, and are published as uncontrolled.** (c) and (d) both
+fail on a not-found — no published test report for any of the six. Rule 30 requires a zero to
+carry a positive control in the same source layer, asserted to fire first, through the same fetch
+and extraction pipeline. Neither the sealed spec nor this run declared one, and the fertilizer
+registry is a different source layer and was queried after the result was known, so it does not
+serve. No product class whose test report is published was identified in advance. The two zeros
+are therefore **not-founds without a positive control**, and the conclusion drawn from them is
+weaker than a controlled zero would support.
 
 ## Result against the bar
 
@@ -125,11 +145,17 @@ products.**
 
 ## What the failure is, and what it is not
 
-The spec predicted (d) would fail and said that if it did, "C68 sells three artifacts, not four,
-and the fourth was never the operator's to sell." **That prediction was half right and understated
-the problem.** (c) failed too, for the same single cause: the test report. Two of the four
-artifacts turn on one private document, not one. The desk product is **two artifacts and a
-partially fillable third**, not three.
+The spec's §4 named the expected failure in advance and fixed what follows from it. Pasted:
+
+> **Expected failure, named in advance so it cannot be presented as a surprise:** (d) should fail
+> for most or all products, because a test report is a private document held by the producer and
+> the laboratory. If (d) fails across the board, the honest conclusion is that C68 sells three
+> artifacts, not four, and the fourth was never the operator's to sell.
+
+(d) did fail across the board, so that sealed conclusion is engaged and stands. **The run goes one
+step past it**, and only because (c) failed as well, for the same single cause. Two of the four
+artifacts turn on one private document, not one, so the desk product is **two artifacts and a
+partially fillable third** rather than the three the sealed sentence allows for.
 
 The failure is **not** that the work is hard. (a) and (b) came out clean for all six, including
 the row Circular 44 amended nine weeks ago. The regulation is public, the routes are public, the
@@ -157,13 +183,41 @@ organisation and contact details, product name, place and date of assessment, th
 technical regulation number applied, the name of the testing organisation, the assessment of the
 test results against that regulation, other contents, and a conclusion with two tick options.
 
-Phụ lục V's eight fields are substantially the per-product record row of artifact (c), published
-free by the ministry that imposed the duty, inside the circular that imposes it.
+**How much of artifact (c) the free form actually gives away, field by field.** The spec fixed
+seven fields; Phụ lục V was read from the circular tonight and mapped against them:
 
-This is `log[207]`'s pattern exactly: *"a duty whose discharge is costly, dated, and **not already
-published free by the body that imposed it**."* Four of the five entries dropped on Dec 11 died
-because a government body gave away the deliverable or its template. Here the body gives away two
-templates, and they are the templates for the parts of the file a desk could actually produce.
+| spec field | in Phụ lục V? |
+|---|---|
+| product identity | **yes** — field 2, product name |
+| applied standard | **yes** — field 4, standard/technical regulation number applied |
+| regulation | **yes** — field 4, same |
+| route | **no** — the route appears in Phụ lục IV, not here |
+| test report reference | **no** — field 5 names the *testing organisation*, not a report reference |
+| declaration date | **no** — field 3 is the date of *assessment* |
+| expiry | **no** |
+
+So the free form carries three of the seven fields and omits four. **The two it omits that
+matter most are the test report reference and the declaration date — precisely the two that made
+artifact (c) INCOMPLETE for all six products.** The template gives away the part a desk could
+already build from published sources and none of the part it could not. That is a weaker finding
+than "substantially the record row", which is what a first pass over this said, and the weaker
+version is the true one.
+
+**And the two ministries are not the same ministry, which is the whole of `log[207]`'s limb.**
+The precedent reads: *"a duty whose discharge is costly, dated, and **not already published free
+by the body that imposed it**."* The duty on these rows is imposed by TT 27/2026's Phụ lục I,
+issued by **BNNMT**, under the Law on Standards and Technical Regulations and the Law on Product
+and Goods Quality. Phụ lục IV and Phụ lục V are annexes to **TT 14/2026/TT-BKHCN**, issued by the
+Ministry of Science and Technology, which owns the declaration *procedure* rather than the duty.
+Whether one ministry's free forms satisfy the limb for another ministry's duty is an open
+question on the face of the precedent, and it is not answered here. It goes to Friday as a
+question, not as a matched pattern.
+
+**A counter-point that belongs with it.** The same distinction the Dec 18 packet states for
+ordinal 55 applies here: `log[207]` speaks of "the deliverable **or its template**", and what is
+given away is a blank template, not a completed file. Phụ lục IV and Phụ lục V are blank forms.
+Stating that counter for ordinal 55 and withholding it here would be applying one rule at two
+strengths inside one checkpoint.
 
 ## Two corrections this run makes to ordinal 68's own published text
 

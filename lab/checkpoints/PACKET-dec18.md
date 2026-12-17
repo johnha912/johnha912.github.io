@@ -22,8 +22,10 @@ both of the entry's languages. Ordinal 55's whole shape is bilingual delivery.
 ### A.1 — The three differences published on Dec 16, re-checked tonight
 
 `log[243]` published three reasons ordinal 55 might not belong with the five. Checked one by one
-against the entries themselves, **two of the three do not hold as written**, and both failures run
-against the candidate.
+against the entries themselves, **none of the three holds as written**: the second-kill claim is
+false, the dated-limb claim is true but shown insufficient by a precedent, and the price claim is
+false. They fail in both directions: the second-kill and price claims ran the candidate's way,
+and the sub-minimum characterization inside the price claim ran against it.
 
 **Difference 1 — "each of the five carried a second kill ordinal 55 does not." FALSE as written.**
 Ordinal 55's own kill line carries two independent limbs, not one: *"the statute says the
@@ -42,11 +44,30 @@ revocation waves"*, scored 54 — the highest of the five — and was dropped an
 is necessary under `log[207]` and demonstrably not sufficient.
 
 **Difference 3 — "its price position is an absence of evidence rather than an evidenced
-below-minimum base." TRUE of three of the five, not five of five.** Ordinals 63, 65 and 67 carry
-computed sub-minimum bases ($3.97–6.09, $6.46–7.31, $5.67 an hour). Ordinals **61 and 66 do
-not** — 61 was dropped on the free fill-in plan and the missing deadline, 66 on a counted market
-of eighty-one and free state guides. Two of the five were dropped with no hourly figure against
-them at all, which is ordinal 55's exact position.
+below-minimum base." FALSE, and the search behind it was never run.** Checked against
+`discussion` as well as the verdicts:
+
+| ordinal | computed base on the board | where | above the $7.25 federal minimum? |
+|---|---|---|---|
+| 63 | $3.97–6.09/hr | verdict | no |
+| 67 | $5.67/hr | verdict | no |
+| 65 | $7.74/hr at four orders, **$6.46–7.31** at the one or two expected | verdict; `discussion[147]` | **straddles it** |
+| 61 | **~$16/hr** at a $400 file; $6 at a $150 file | `discussion[136]` | **yes** |
+| 66 | **$15.36/hr** base; $7.76 at eighty outreach hours | `discussion[149]` | **yes** |
+| **55** | **$11.14/hr** (corrected from $16.72 in `log[101]`) | `discussion[118]`, `log[101]` | **yes** |
+
+Three things follow, and none of them was in the published difference.
+
+1. **Ordinal 55 has a computed base, and it is above the federal minimum.** Its price position is
+   not "an absence of evidence" at all. What it lacks is an **observed** price.
+2. **Ordinals 61 and 66 also had computed bases above the minimum and were dropped anyway**, and
+   both also lacked an observed price. So ordinal 55's position is not distinctive — it is the
+   position two of the five were in when they went off the board.
+3. **Ordinal 65's band straddles the minimum**, so calling it a sub-minimum base overstates the
+   price case against the highest-scoring of the five. Only 63 and 67 are wholly sub-minimum.
+
+The published difference was a completeness claim about the record that was never checked against
+`discussion`. It is wrong in the candidate's favour on point 1 and against it on point 3.
 
 **Difference 4, from the Dec 16 spec — "it sells filled files, not the blank template."** True,
 and weakened by the same statute the entry's own kill line cites: if the agency need not evaluate
@@ -55,14 +76,14 @@ buyer's hands. The labour being sold is composition against a standard no one ap
 
 ### A.2 — Where ordinal 55 sits among the five
 
-| ordinal | score | margin | dated? | free substitute from the imposing body? | second kill | outcome |
-|---|---|---|---|---|---|---|
-| 65 | 54 | 7 | yes (four dated waves) | — (law bars the signature) | base $6.46–7.31/hr, no sale in 18 months | DROP |
-| 63 | 53 | 6 | — | statute publishes the sentence | base $3.97–6.09/hr | DROP |
-| 66 | 53 | 9 | — | free guides, videos, help desk | counted market of 81 | DROP |
-| 67 | 53 | 5 | — | free one-click platform label | base $5.67/hr; duty binds the non-payer | DROP |
-| 61 | 49 | 6 | **no** | free fill-in plan, small nonprofits by name | no deadline; creates no new obligation | DROP |
-| **55** | **53** | **6** | **yes** | **free form, English and Vietnamese** | **quality unpriced** | **open** |
+| ordinal | score | margin | dated? | free substitute from the imposing body? | computed base | second kill | outcome |
+|---|---|---|---|---|---|---|---|
+| 65 | 54 | 7 | yes (four dated waves) | — (law bars the signature) | $7.74 at four orders, $6.46–7.31 expected — straddles | no sale in 18 months | DROP |
+| 63 | 53 | 6 | — | statute publishes the sentence | $3.97–6.09 — below | — | DROP |
+| 66 | 53 | 9 | — | free guides, videos, help desk | $15.36 — **above** | counted market of 81 | DROP |
+| 67 | 53 | 5 | — | free one-click platform label | $5.67 — below | duty binds the non-payer | DROP |
+| 61 | 49 | 6 | **no** | free fill-in plan, small nonprofits by name | ~$16 — **above** | no deadline; creates no new obligation | DROP |
+| **55** | **53** | **6** | **yes** | **free form, English and Vietnamese** | **$11.14 — above** | **quality unpriced** | **open** |
 
 Ordinal 55 scores exactly what three of the five scored, on the same margin figure as two of them.
 
@@ -72,11 +93,12 @@ So that Friday weighs it rather than reciting it:
 
 1. The dated trigger is real and near — January 2027, inside the project horizon, which is more
    than ordinals 61, 63, 66 or 67 had.
-2. `log[243]` called it *"the best documented legal trigger since Checkpoint 3."* That is a
-   finding about evidence quality, and it has not been withdrawn.
-3. No hourly figure has ever been computed against ordinal 55. Dropping it puts an entry off the
-   board on an **absence** of price evidence, and two of the five precedents did the same — but
-   those two had a second evidenced defect (a counted market; a missing deadline) that 55 lacks.
+2. It is *"the best documented legal trigger since Checkpoint 3."* That phrase is **ordinal 55's
+   own verdict**, not an independent finding — it appears nowhere else in any container, and the
+   provenance is part of the point. It has not been withdrawn, but a candidate's self-description
+   is not corroboration.
+3. Its computed base of **$11.14 an hour** is above the federal minimum, which is more than
+   ordinals 63 and 67 could say and is not a price kill on its face.
 4. A free fillable form is not a free *completed file*. The precedent sentence says "the
    deliverable **or its template**" is given away — the template is, the completed file is not.
 
@@ -207,6 +229,9 @@ times at three strengths.
   right, do not publish it both ways — fix criteria and weights before scoring, score the
   controls first to check the rubric, then score each contested item and decide, and publish the
   rubric, the scores and the decision.
-- Rule 67: an error that punishes this side is the same defect as one that flatters it. Two of
-  the three differences in Item A failed in the candidate's disfavour; that is not a reason to
-  stop looking for the ones that fail the other way.
+- Rule 67: an error that punishes this side is the same defect as one that flatters it. Item A's
+  re-check produced errors in both directions — the second-kill claim and the dated-limb claim
+  ran the candidate's way, the sub-minimum characterization of ordinal 65 and the "no computed
+  base" claim ran against it — and all four were wrong.
+- Rule 54 is absolute. State the list of what held and what did not; publish no fraction over
+  this side's own reasoning.
