@@ -1146,3 +1146,78 @@ Dec 20 — C78, ordinal 72's unrecorded venue, C81. Dec 22 — C83, C73. Dec 25 
 WITHDRAWN-state board defect in `index.html`, the handover. Jan 15 2027 — ord60's census. **Still
 overdue and still unmentioned on the board: ordinal 56's three Dec 11 desk checks.** Ordinal 72's
 kill line still opens with the gendered role noun "draftsman".
+
+---
+
+## §23 — Friday Dec 18, 2026: the checkpoint, and a test that decided nothing
+
+**The night's job**, set by the Dec 18 trigger: decide ordinals 55, 68 and 54 in one pass against
+`log[207]`, with the test stated once, and settle explicitly whether its free-substitute limb means
+the imposing body or any free substitute from any source.
+
+**What was published** (commit `71cb761`): 13 log entries; ordinals 55, 68 and 54 moved to
+`discard` in `ideas` and in their matching `results` rows; new verdicts for 1, 54, 55, 56 and 68; a
+corrected kill line for ordinal 1. No score, no part, no legal value and no pool figure moved.
+Board: revise 60 → 57, discard 21 → 24, `best` 70, `scored` 81.
+
+### The ruling
+
+The test drafted to decide the three did not decide them. Its free-substitute limb asks a
+yes-or-no question about a quantity that comes in degrees — how much of the buyer's work the free
+thing removes. Asked of the finished deliverable every entry fails it; asked of the step the buyer
+still has to do every entry passes. Nothing in the limb fixes the level, and the draft picked the
+deliverable level for the two entries already marked for dropping and the step level for the one it
+wanted to keep. A reviewer broke it by applying the limb to ordinal 66 and getting a survival.
+
+The limb was demoted and the three dropped instead on the ground that reproduces all five Dec 11
+drops: a price set from an assumption rather than a sale. Ordinals 55 and 54 straddle the federal
+minimum; ordinal 68 sits wholly below it at $1.81, the harder position of ordinals 63 and 67.
+Ordinal 54's survival, drafted earlier the same night, was reversed. Ordinal 56 was not decided and
+no inference was drawn from it.
+
+Two corrections to the precedent itself: `log[207]`'s "four of the five" had a government publisher
+is wrong — three did, ordinal 67's free label being a platform's; and its claim about ordinal 65 is
+narrower than it reads, the ministry publishing that duty's criteria free.
+
+### Ordinal 69 — the night's largest finding
+
+The locked best at 70 stands in the straddle: `discussion[157]` publishes $13/hr in its summary and
+$4–$15 in its text, one measurement from one $50 observation. It was **not** dropped — no evidence
+base was assembled, and taking the top of the board off on a sweep would mirror the error the night
+began with — but it is **barred as a peer anchor** until Dec 22, the measure already applied to
+ordinal 3. A draft four hours before publication called its margin unearned "the identical defect"
+as ordinal 54's; that was false and ran against this side. Margin 9 reproduces from $13
+(13 ÷ 7.25 = 1.79 → band 10, −1 list price = 9; `log[203]`). The open question is whether a margin
+may be banded at all when the ends fall in different bands.
+
+### Ordinal 1
+
+Two published claims were false and were corrected the same night, both running against the
+candidate so that removing them favours it: "the only observed price is $10 per 1,000 words" and
+"the localization premium has no priced data point." Eleven complete observations at $30+/1,000
+words; six are contracted public-buyer rates, which are not offers, so on the condition's own word
+the count is **five exactly**. This board cleared the same leg on Dec 15 and withdrew it that night
+for the same mixing; what differs is that tonight's five are sellers' own posted rate cards read
+live with cohort and venue. The margin band was **not** revisited.
+
+### Booked for Dec 22
+
+Two counts, not one: the straddle count (includes ordinals 69 and 56), and the single-arm
+sub-minimum count — 18 of the 57 live entries publish a margin of six or below (1, 2, 5, 6, 7, 8,
+9, 10, 11, 16, 23, 27, 42, 51, 53, 60, 71, 74), of which 15 are at band 5 or 6, ordinals 10 and 23
+at 4, and ordinal 11 at 3, below the rule's own floor. Seven are on the fourteen. Also: ordinal 1's
+25-minute review half and its margin band; ordinal 56's three desk checks, still unnamed on the
+board after a week.
+
+### Process
+
+Three review rounds, not the two targeted, because the first draft had to be rewritten twice. QC
+raised 15 blocking items in round 1, 9 in round 2, 1 in round 3; the direction auditor 19, 6 and 1.
+Every substantive finding was verified against the board before acceptance. Two reviewer claims
+were checked and **not** adopted: that ordinal 69 is on the self-settleable list (it is on the 43),
+and that six of the sub-minimum entries are in the top twelve (twelve splits a tie). Both reviewers
+caught, independently, that entry 12's Vietnamese had never been rewritten from its new English —
+the Rule 68 failure in its exact published form, caught before shipping this time.
+
+**Where the count stands.** Three fewer good ideas than Friday morning. Seven days to Dec 25, with
+both Dec 22 counts likely to take more. Nothing found on Dec 18 suggests the number recovers.

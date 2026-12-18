@@ -55,13 +55,15 @@ project quotes the top seven; it is valid but **not the deepest**, and `STATE.md
 
 ## 3. Most of the board cannot be settled by anyone here
 
-**43 of the 60 live verdicts name a condition only a paying customer can settle** — the frame is the
-live `revise` set, and the 21 `discard` entries are excluded because their verdicts are already
+**43 of the 57 live verdicts name a condition only a paying customer can settle** — the frame is the
+live `revise` set, and the 24 `discard` entries are excluded because their verdicts are already
 settled.
 
 - **Buyer-dependent (43):** 8, 9, 10, 11, 16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31,
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 69, 71, 74, 77
-- **Settleable by this side (17):** 1, 2, 3, 4, 5, 6, 7, 17, 53, 54, 55, 56, 60, 68, 72, 78, 81
+- **Settleable by this side (14):** 1, 2, 3, 4, 5, 6, 7, 17, 53, 56, 60, 72, 78, 81
+  (was 17; ordinals 54, 55 and 68 were dropped on 2026-12-18 and left this list, so the
+  numerator held while the denominator fell and the published ratio got worse for this side.)
 
 A sealed machine screen returned **34**. The published 43 is a hand count that **removed one**
 (ordinal 2, whose verdict offers a non-buyer alternative) and **added ten** (9, 11, 21, 25, 37, 39,
