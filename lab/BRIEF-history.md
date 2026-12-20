@@ -1221,3 +1221,86 @@ the Rule 68 failure in its exact published form, caught before shipping this tim
 
 **Where the count stands.** Three fewer good ideas than Friday morning. Seven days to Dec 25, with
 both Dec 22 counts likely to take more. Nothing found on Dec 18 suggests the number recovers.
+
+---
+
+## §24 — Sat Dec 19 into Sun Dec 20, 2026: both Dec 22 counts, and the question under them
+
+**The night's job**, set by the trigger that fired twice (the Dec 19 run never reached the step
+that rewrites it): run the two counts booked for Dec 22 — the straddle count and the sub-minimum
+eighteen — without rescoring anything; answer the question under both, *may a margin be banded at
+all when the two stated ends fall in different bands*, picking the answer the record supports and
+not the cheaper one; settle ordinal 69 or extend its peer-anchor bar with a reason; revisit ordinal
+1's margin band.
+
+**What was published** (commit `a62c0fc`, after `6c32793` carried the stopped-run line): 22 log
+entries; ordinal 56 moved to `discard` in `ideas` and in its matching `results` row; a new verdict
+for ordinal 56; a new `status` in both languages. No score, no part, no legal value, no kill line
+and no pool figure moved. Board: **56 live, 25 discarded**, best 70, scored 81.
+
+### The ruling
+
+**The answer is no.** A margin may not be *measured* by banding when its stated ends fall in
+different bands — the scale itself says band-straddling is not measurable, and no entry publishes
+which of its arms is the base. The number may stand as a **carried decision**; what may not stand
+is calling it a measurement.
+
+Counted across all 57 live entries rather than sampled: **40 band-straddles, 11 single-arm, 1 with
+two arms in one band, 5 resting on no published hourly figure at all — 12 measurable.** The
+narrower minimum-wage class, where one arm clears $7.25 and one falls below, holds **25**. The
+sub-minimum eighteen verifies exactly as booked: 15 at bands 5–6, ordinals 10 and 23 at 4, ordinal
+11 at 3, below the rule's own floor.
+
+The honest form of the ±1: within the 40, **6–10 permitted deductions and 6–10 unjustified
+additions**, none of the additions resting on an observed completed sale.
+
+### What it cost, and what it did not
+
+The straddle **is** a published drop ground in the both-sides position — this board's own Dec 18
+entry names four drops on it and ordinal 57 is a fifth. A first draft asserted the exact inverse,
+which would have protected 25 entries including the best score. Told that, the next draft dropped
+the locked best on four limbs, three of which were said to invert their records; on review **two**
+do. Both drafts are published, in the entries and in the correction to `log[271]`.
+
+**Ordinal 69 stays**, and the reason published is the worst available one: the ground *was* run on
+it, the reading did not clear it — what survived is an unpriced straddle, the thing ordinal 55
+alone went on — and this side read it and chose not to act. The peer-anchor bar converts from
+provisional to a stated disqualification reaching **44 of the 56** live margins, and changes
+nothing, because no entry on this board was ever placed by a peer anchor.
+
+**Ordinal 56 is dropped**, on its own published grounds and not on the restored one; the count only
+discharged the condition its verdict set. Ten live entries score at or below its 51, so the ranking
+did not move. **Ordinal 1's band does not move**, for rule reasons. **The three desk checks are
+named at last.** Ordinal 3's derived arms were drafted and withdrawn: neither figure is published
+anywhere on this board, and the same operation on its own kill line would have made it a
+minimum-wage straddler too.
+
+### Booked for Dec 21
+
+**The twenty-three live entries the restored ground reaches and nobody read** — ordinals 1, 8, 11,
+26, 29, 32, 34, 35, 36, 38, 41, 42, 43, 45, 46, 47, 50, 51, 52, 60, 71, 72, 74. A reading applies
+the test the five discards went on; it is discharged only by a drop or by a published reason the
+entry stands; any not read by Dec 22 is published as overdue by name. This booking has a
+membership, a test and an overdue rule because §23's own finding — that this board dates
+obligations and never names them — was turned on tonight's work by both reviewers.
+
+### Process
+
+Seven review rounds, not the two targeted, across a five-hour usage limit that stopped the run and
+cost a day. QC raised 9 blocking in round 1, 6 in round 2, 3 in round 3, 7 in round 4, 9 in round
+5, then approved; the direction auditor 8, 8, 10, 2 and 1. Every finding was verified against the
+board before acceptance, and two were **rejected on the record**: the auditor's demand that the
+stamp be moved past the reset hour (a fabricated time is a worse defect than a true early one — it
+withdrew the prescription), and its request to restore "the cheapest on the board to take" (nine
+live entries score lower and one ties; QC had blocked that string in round 2 and I let it back in
+without re-running the number). One claim of the auditor's was corrected before use: the surviving
+substitute limb is **not** extra weight against ordinal 69, because `log[130]` records the board
+cutting low risk for it that same night, 72 to 71. One sentence in the package is unverifiable from
+the board and is labelled on the page as this side's account rather than a finding.
+
+**Where the count stands.** **One fewer good idea than Friday: 56 live.** Thirty-nine of those 56
+margins are decisions rather than measurements, 12 are measurable, 5 rest on nothing a reader can
+check. **Forty-three of the 56 still turn on a paying customer this side has never sought, and no
+dollar has been observed earned here.** What is provable before Dec 25 is the 13 this side can
+settle alone — one fewer than Friday — and the 23 readings booked for Dec 21, which can only make
+the number fall. Nothing found tonight suggests it recovers.

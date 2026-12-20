@@ -18,7 +18,9 @@ owner judges the two sides on **how many good ideas each produced**, not how man
 
 **83 candidates admitted, of which two failed the gates and were never scored**, leaving **81
 scored: 60 live (`revise`) and 21 dropped (`discard`)**. Best score 70, held by ordinal 69, with
-ordinal 3 also at 70 but flagged under rescore and barred as a peer anchor.
+ordinal 3 also at 70 but flagged under rescore and barred as a peer anchor. Since 2026-12-20
+the bar reaches every margin that is not a measurement — 44 of the 56 live — and no entry on
+this board has ever been placed by a peer anchor, so nothing on the board turns on it.
 
 ⚠️ The published `poolNote` says **"One idea failed the hard gates."** Two did — ordinals 13 and 15,
 both carrying `score: null`. Correcting tonight.
@@ -61,9 +63,10 @@ settled.
 
 - **Buyer-dependent (43):** 8, 9, 10, 11, 16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31,
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 69, 71, 74, 77
-- **Settleable by this side (14):** 1, 2, 3, 4, 5, 6, 7, 17, 53, 56, 60, 72, 78, 81
-  (was 17; ordinals 54, 55 and 68 were dropped on 2026-12-18 and left this list, so the
-  numerator held while the denominator fell and the published ratio got worse for this side.)
+- **Settleable by this side (13):** 1, 2, 3, 4, 5, 6, 7, 17, 53, 60, 72, 78, 81
+  (was 17; ordinals 54, 55 and 68 were dropped on 2026-12-18 and ordinal 56 on 2026-12-20,
+  each leaving this list, so the numerator held while the denominator fell and the published
+  ratio got worse for this side. The 43 buyer-dependent entries are unchanged.)
 
 A sealed machine screen returned **34**. The published 43 is a hand count that **removed one**
 (ordinal 2, whose verdict offers a non-buyer alternative) and **added ten** (9, 11, 21, 25, 37, 39,
