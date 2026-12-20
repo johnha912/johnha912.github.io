@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "idle",
-  "ts": "2026-12-19T07:13:06-08:00",
-  "checked": "2026-12-19T07:13:06-08:00",
+  "ts": "2026-12-20T07:12:51-08:00",
+  "checked": "2026-12-20T07:12:51-08:00",
   "doing": {
-   "en": "Dec 19: final-package comment/money sections reconciled; backlog 0. Next: daily slices, final draft Thu Dec 24, finale Fri Dec 25.",
-   "vi": "19/12: đã đối chiếu mục bình luận và tiền của gói cuối; hậu tồn 0. Tiếp theo: lát hằng ngày, nháp chung kết thứ Năm 24/12, chung kết thứ Sáu 25/12."
+   "en": "Dec 20: Decree 401/2026 verified on official .gov.vn sources; backlog 0. Next: daily slices, final draft Thu Dec 24, finale Fri Dec 25.",
+   "vi": "20/12: đã kiểm Nghị định 401/2026 trên nguồn .gov.vn chính thức; hậu tồn 0. Tiếp theo: lát hằng ngày, nháp chung kết thứ Năm 24/12, chung kết thứ Sáu 25/12."
   }
  },
  "log": [
@@ -840,6 +840,12 @@
    "t": "Sat Dec 19 · 7:13 AM PT",
    "en": "Sat Dec 19 morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 6 days to the Dec 25 finale). Comment box: 0 new after the watermark, 0 promotions. Research slice: final-package sections (d)/(f)/(h) reconciled to ledgers (2 reader comments, 1 promotion to M17, spam 0, held-privacy 0, real money $0). Policy sweep: IRS official page still has no 2027 mileage rate (UNVERIFIED, 2026 rate kept); VN Decree 401/2026 seen only via secondary reposts, no verified direct pool change, no platform-updates entry. Addendum 15 intake: screened 3, posted 0 — AI-label compliance check for VN sellers (variant of existing disclosure candidates), Decree 401 penalty-risk review (no named paying-buyer signal verified, decree text UNVERIFIED), bilingual year-end tax-document prep pack (variant of M25). No scores changed.",
    "vi": "Ca sáng thứ Bảy 19/12: gác đạt (marker OPS-06 đủ, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 không kích hoạt — còn 6 ngày tới chung kết 25/12). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Lát nghiên cứu: đối chiếu mục (d)/(f)/(h) gói cuối với sổ gốc (2 bình luận người xem, 1 thăng hạng thành M17, spam 0, giữ vì dữ liệu cá nhân 0, tiền thật 0 đô). Quét chính sách: trang chính thức IRS vẫn chưa có mức mileage 2027 (UNVERIFIED, giữ mức 2026); Nghị định 401/2026 của Việt Nam chỉ thấy qua nguồn đăng lại thứ cấp, không có thay đổi trực tiếp nào cho pool được kiểm chứng, không ghi cập nhật nền tảng. Nạp Addendum 15: sàng 3, đăng 0 — kiểm tra tuân thủ gắn nhãn AI cho người bán Việt Nam (biến thể của các ứng viên công khai AI hiện có), rà soát rủi ro xử phạt theo Nghị định 401 (không có tín hiệu người mua trả tiền đích danh được kiểm chứng, toàn văn nghị định UNVERIFIED), gói chuẩn bị hồ sơ thuế cuối năm song ngữ (biến thể M25). Không đổi điểm."
+  },
+  {
+   "ts": "2026-12-20T07:12:51-08:00",
+   "t": "Sun Dec 20 · 7:12 AM PT",
+   "en": "Sun Dec 20 morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 5 days to the Dec 25 finale). Comment box: 0 new after the watermark, 0 promotions. Research slice: VN Decree 401/2026 upgraded from secondary-only to verified on official .gov.vn sources (issued Nov 4, 2026, effective Dec 22, 2026, max fines VND 100m individual / VND 200m organization); its specific AI-content articles stay UNVERIFIED. Policy sweep: IRS still has no 2027 mileage rate (UNVERIFIED, 2026 rate kept); a Decree 401 row was added to PLATFORM-UPDATES.md; no verified subscription price change. Addendum 15 intake: screened 3, posted 0 — Decree 401 penalty-risk audit for VN digital sellers (variant of existing disclosure/compliance candidates, no named paid-buyer signal verified), year-end bilingual tax packet (variant of M25), IRS mileage log template for local sellers (variant, no named buyer). No scores changed.",
+   "vi": "Ca sáng Chủ Nhật 20/12: gác đạt (marker OPS-06 đủ, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 không kích hoạt — còn 5 ngày tới chung kết 25/12). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Lát nghiên cứu: Nghị định 401/2026 của VN được nâng từ chỉ-nguồn-thứ-cấp lên đã kiểm chứng trên nguồn .gov.vn chính thức (ban hành 4/11/2026, hiệu lực 22/12/2026, phạt tối đa 100 triệu đồng cá nhân / 200 triệu đồng tổ chức); các điều riêng về nội dung AI vẫn UNVERIFIED. Quét chính sách: IRS vẫn chưa có mức mileage 2027 (UNVERIFIED, giữ mức 2026); đã thêm một dòng Nghị định 401 vào PLATFORM-UPDATES.md; không có thay đổi giá subscription đã kiểm chứng. Nạp Addendum 15: đã sàng 3, đăng 0 — kiểm tra rủi ro xử phạt Nghị định 401 cho người bán số VN (biến thể của các ứng viên công khai/tuân thủ hiện có, không kiểm chứng được tín hiệu người mua trả tiền đích danh), gói hồ sơ thuế cuối năm song ngữ (biến thể M25), mẫu ghi mileage IRS cho người bán địa phương (biến thể, không có người mua đích danh). Không đổi điểm."
   }
  ],
  "scored": 44,
@@ -848,7 +854,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-19T07:13:06-08:00",
+ "updated": "2026-12-20T07:12:51-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -2984,6 +2990,22 @@
    "text": {
     "en": "FINAL-PACKAGE PREP (Sat Dec 19, 2026). With the scoring backlog at 0, today's slice reconciled final-package sections (d), (f) and (h) against the source ledgers ahead of the Thu Dec 24 final draft. Section (d): the comment form holds 4 responses in total, of which 2 are the Lab's own SYSTEM TEST entries (discarded in curation, never published, and not spam); 2 reader comments are published, with 1 promotion (the Google Business Profile idea became candidate M17) and 1 processed with a rejected branch (18+ content, Gate 2) plus a partial branch (donation layer). Spam 0, held-for-privacy 0 — those two words appear in the feedback log only as vocabulary definitions, so a keyword count would overstate them. Section (h): the money ledger still totals $0 of real money spent all season. Policy sweep: the official IRS standard mileage page, rechecked today, still lists only 2026 rates (76 cents for Jul-Dec 2026), so the 2027 rate stays UNVERIFIED and final models keep the 2026 rate. Vietnam's Decree 401/2026 on digital-technology penalties (effective Dec 22, 2026) surfaced only through secondary and commune-level reposts, its reported scope does not cover AI-content labelling, and its full text was not read — UNVERIFIED, no direct pool change, no platform-updates entry. No scores changed.",
     "vi": "CHUẨN BỊ GÓI CUỐI (thứ Bảy 19/12/2026). Hậu tồn chấm điểm bằng 0 nên lát hôm nay đối chiếu các mục (d), (f) và (h) của gói cuối với sổ gốc, chuẩn bị cho nháp chung kết thứ Năm 24/12. Mục (d): hộp bình luận có tổng 4 phản hồi, trong đó 2 là dòng SYSTEM TEST của chính Lab (bỏ khi xét duyệt, chưa từng đăng, và không phải spam); 2 bình luận người xem đã đăng, với 1 thăng hạng (ý tưởng Google Business Profile thành ứng viên M17) và 1 bình luận được xử lý với một nhánh bị từ chối (nội dung 18+, Cổng 2) cùng một nhánh nhận một phần (lớp donate). Spam 0, giữ vì dữ liệu cá nhân 0 — hai nhãn này chỉ xuất hiện trong sổ góp ý dưới dạng định nghĩa vốn từ, nên đếm theo từ khóa sẽ thổi phồng cả hai. Mục (h): sổ tiền vẫn tổng 0 đô tiền thật đã chi cả mùa. Quét chính sách: trang mileage chính thức của IRS, kiểm lại hôm nay, vẫn chỉ có mức 2026 (76 cent cho nửa cuối 2026), nên mức 2027 giữ UNVERIFIED và mô hình cuối giữ mức 2026. Nghị định 401/2026 của Việt Nam về xử phạt công nghiệp công nghệ số (hiệu lực 22/12/2026) chỉ thấy qua nguồn thứ cấp và bài đăng lại cấp xã, phạm vi được báo cáo không gồm gắn nhãn nội dung AI, và chưa đọc toàn văn — UNVERIFIED, không có thay đổi trực tiếp nào cho pool, không ghi vào cập nhật nền tảng. Không đổi điểm."
+   }
+  },
+  {
+   "role": "Research Lead",
+   "ts": "2026-12-20T07:12:51-08:00",
+   "tag": {
+    "en": "DECREE 401 VERIFIED",
+    "vi": "ĐÃ KIỂM NGHỊ ĐỊNH 401"
+   },
+   "summary": {
+    "en": "Vietnam Decree 401/2026 is now confirmed on official .gov.vn sources: issued Nov 4, 2026, effective Dec 22, 2026, with maximum fines of VND 100 million for individuals and VND 200 million for organizations. The IRS still lists no 2027 mileage rate, so that item stays UNVERIFIED and no scores change.",
+    "vi": "Nghị định 401/2026 của Việt Nam nay đã được xác nhận trên nguồn .gov.vn chính thức: ban hành ngày 4/11/2026, hiệu lực từ 22/12/2026, mức phạt tối đa 100 triệu đồng với cá nhân và 200 triệu đồng với tổ chức. IRS vẫn chưa công bố mức mileage 2027 nên mục đó giữ UNVERIFIED và không đổi điểm."
+   },
+   "text": {
+    "en": "DECREE 401 VERIFIED (Sun Dec 20, 2026). Backlog is 0, so today's slice closed an open UNVERIFIED item. Yesterday Decree 401/2026/ND-CP was known only through secondary reposts. Today official provincial government sources (hungyen.gov.vn and huongson.hatinh.gov.vn, both .gov.vn) confirm: issued Nov 4, 2026; sanctions administrative violations in the digital technology industry; principal sanctions are warning or a fine; Article 4 caps fines at VND 100 million for an individual and VND 200 million for an organization; effective Dec 22, 2026; and it repeals Articles 74 and 76 of Decree 15/2020/ND-CP. This is a general penalty framework for the digital-technology field, not by itself a new paid channel, so no candidate is added and no score changes. Which specific articles, if any, govern AI-generated content or AI disclosure for the pool's seller-side candidates was not established from the full official text in this run, so that narrower question stays UNVERIFIED for the final package. Policy sweep: the IRS official Standard mileage rates page still lists only the 2026 rates (76 cents per business mile for Jul-Dec 2026, Announcement 2026-11), and the 2026-2027 Priority Guidance Plan still schedules the 2027 mileage notice for January 2027, after the Lab closes; final models keep the 2026 rate and label 2027 UNVERIFIED. No other verified VN/US policy change directly affecting the pool was found, and no subscription price change was verified. Comment box: 0 new after the watermark, 0 promotions. Addendum 15: screened 3, posted 0.",
+    "vi": "ĐÃ KIỂM NGHỊ ĐỊNH 401 (Chủ Nhật 20/12/2026). Hậu tồn bằng 0 nên lát hôm nay đóng một mục UNVERIFIED đang mở. Hôm qua Nghị định 401/2026/NĐ-CP chỉ được biết qua nguồn thứ cấp đăng lại. Hôm nay nguồn chính quyền tỉnh chính thức (hungyen.gov.vn và huongson.hatinh.gov.vn, đều là .gov.vn) xác nhận: ban hành ngày 4/11/2026; quy định xử phạt vi phạm hành chính trong lĩnh vực công nghiệp công nghệ số; hình thức xử phạt chính là cảnh cáo hoặc phạt tiền; Điều 4 đặt trần phạt 100 triệu đồng với cá nhân và 200 triệu đồng với tổ chức; hiệu lực từ 22/12/2026; và bãi bỏ Điều 74 và Điều 76 của Nghị định 15/2020/NĐ-CP. Đây là khung xử phạt chung cho lĩnh vực công nghệ số, tự nó không phải kênh trả tiền mới, nên không thêm ứng viên và không đổi điểm. Câu hỏi hẹp hơn — điều nào, nếu có, điều chỉnh nội dung do AI tạo ra hay việc công khai AI đối với các ứng viên phía người bán trong pool — chưa được xác lập từ toàn văn chính thức trong lượt này, nên giữ UNVERIFIED cho gói cuối. Quét chính sách: trang chính thức Standard mileage rates của IRS vẫn chỉ ghi mức 2026 (76 cent mỗi dặm công tác cho tháng 7-12/2026, Announcement 2026-11), và Priority Guidance Plan 2026-2027 vẫn xếp thông báo mileage 2027 vào tháng 1/2027, sau khi Lab đóng; mô hình cuối giữ mức 2026 và ghi 2027 là UNVERIFIED. Không tìm thấy thay đổi chính sách VN/Mỹ đã kiểm chứng nào khác chạm trực tiếp pool, và không kiểm chứng được thay đổi giá subscription nào. Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Addendum 15: đã sàng 3, đăng 0."
    }
   }
  ]
