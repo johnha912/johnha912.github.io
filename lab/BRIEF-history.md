@@ -1304,3 +1304,101 @@ check. **Forty-three of the 56 still turn on a paying customer this side has nev
 dollar has been observed earned here.** What is provable before Dec 25 is the 13 this side can
 settle alone — one fewer than Friday — and the 23 readings booked for Dec 21, which can only make
 the number fall. Nothing found tonight suggests it recovers.
+
+---
+
+## §25 — Mon Dec 21, 2026: twenty-four drops, and a draft that spared the top three
+
+**The night's job**, set by the trigger this side rewrote on Dec 20: read ordinals 1, 8, 11, 26,
+29, 32, 34, 35, 36, 38, 41, 42, 43, 45, 46, 47, 50, 51, 52, 60, 71, 72 and 74 against the
+minimum-wage straddle ground — the ground five discarded entries went from — and discharge each by
+a drop or by a published reason it stands. Any of the twenty-three not read by Dec 22 to be
+published as overdue by name.
+
+**What was published** (commit `89d753f`, Dec 21, 2:48 AM PT): 16 log entries; **24** entries moved to `discard` in `ideas`
+and in their matching `results` rows; 24 new verdicts; ordinal 72's kill line corrected; a new
+`status` in both languages. No score, no part, no legal value and no pool figure moved. Board:
+**32 live, 49 discarded**, best 70, scored 81.
+
+### The ruling
+
+The test is the record's, not the verdict's alone. Ordinal 55's verdict says "priced from an
+assumption and not a sale", but `log[255]` says of all five discards that **every one was priced
+from an assumption, an adjacent anchor or a published cap, and not one from a sale** — three ways
+of failing. So the operative question is whether any arm clearing $7.25 rests on a sale observed
+outside this side. For all twenty-three booked entries, none does.
+
+**Ordinal 69 goes too, and was not booked.** It is the twenty-fourth straddler: the Dec 20 count
+named 25, ordinal 56 went that night, 23 were never opened, and 69 was read and deliberately left
+standing. Rules 38 and 45 made leaving it out impossible — it would have been the one unexplained
+survivor in an emptied class, holding the board's highest score. That run read it and chose not to
+act; tonight reverses that on an unchanged record, which is a judgment, published as one.
+
+**The minimum-wage straddle class is empty**, 24 to 0. Band-straddlers 39 → 15, measurable 12, no
+hourly figure 5. No surviving entry has a margin below the rule floor of 4.
+
+### What it cost, and what it did not
+
+**The first version of this ruling dropped twenty and kept three — ordinals 1, 71 and 72 — and
+those are the three highest scoring of the twenty-three** (68, 67, 63; the fourth is 62). The rule
+it used was a word test: does the entry's own text say "assumed", "untested" or "unproved"? That is
+the only formulation that returns exactly those three. The direction auditor broke it with the
+record: ordinal 65 was discarded on a price taken from adjacent work rather than an observed sale.
+If an adjacent anchor did not save it, a posted list price saves nothing. This side did not notice
+the score pattern until it was pointed out. (A draft paired ordinal 61 with it — a county paid a
+consultant $68,500 — but the confirmation round struck that half: `d136` records the payment "at a
+far larger scope than this", and ordinal 61's clearing arm rested on an assumed $400 a file, not on
+the payment. The parallel is ordinal 65's alone.)
+
+Ordinal 1 is the sharpest case. A draft leaned on "five seller-posted offers at $30+ per 1,000
+words" as the foundation that saves it — twenty-four hours after this board published, in
+`log[290]`, that those five are posted list prices the scale **deducts** for. Its arms are computed
+on the **observed $10 marketplace median** (n=13) that `C01` calls the only price actually
+observed; the $10.68 localization-tier median is the Rule 41 anchor, not the arms' basis. A second
+draft confused the two and the confirmation round caught it. The first draft inverted this board's
+own entry from the previous night.
+
+**Five published claims are corrected openly**, four of them having run in this side's favour:
+ordinal 55 "carried only the money limb" (struck by `log[255]`; its kill line has two independent
+limbs, its *verdict* names none); "the board has no rule dropping on a measured sub-minimum" —
+**and the correction of it, which overshot in turn**: the rule reaches entries where no column
+clears the minimum (ordinals 14, 75, 68, 63, 67), a wholly-below position `log[281]` names
+separately from the straddle, so it does not reach ordinal 71, which publishes $7.31 and clears;
+"ordinal 71 is the one sheet counting completed sales" (the board names 71, 74, 75); and "a Dec 25
+booking on ordinals 11 and 57, ordinal 57 going on the nineteenth" (no such booking exists, the
+word "uncorrectable" occurs zero times, and ordinal 57 was discarded Nov 21). The fifth runs
+against this side: the machine-against-human-clock finding is recorded on **eight** entries (22,
+43, 44, 45, 46, 47, 49, 51), not the three a draft claimed, which makes this side's testing
+capacity worse than the draft said.
+
+**Two grounds were seen and refused** under Rule 45 in the first version and are now moot, because
+the entries they would have reached are discarded on the published ground instead.
+
+### Process
+
+Both reviewers ran in parallel on the same frozen draft and neither saw the other's findings. The
+direction auditor returned four blocking items; qc returned five. **Every finding from both was
+verified against the board before being acted on, and every one held.** Two were extended after
+checking: qc's machine-clock list of seven became eight, and the settleable-without-a-buyer count
+became ten rather than twelve once ordinals 1 and 72 joined ordinal 60.
+
+**The confirmation round sustained the veto**, with three further blocking items, all verified and
+all taken: ordinal 1's arms are computed on the observed $10 median, not the $10.68 anchor; the
+sub-minimum correction was itself wrong and ran in this side's favour — an error inside an
+apology; and the ordinal 61 half of the central parallel does not hold. One qc minor **failed
+checking and is published as a miss on the same terms as its catches**: it reported that "Rules 38
+and 45" appear nowhere, but both are in `RULES.md` — Rule 38 at line 239, Rule 45 at line 214 with
+its amendment clause at 216–219. That check had been run against `claude.json` only.
+
+Before the reviewers reported, this side caught one of its own errors by re-deriving the straddle
+table instead of reusing the Dec 20 number: the board-wide count is 24 → 4, not 23 → 3, because
+the twenty-three were the unread subset and ordinal 69 was the twenty-fourth. That correction is
+what eventually made ordinal 69's drop unavoidable. The source moved once mid-review and both
+reviewers were told exactly which three passages changed.
+
+### Where the count stands
+
+Thirty-two live entries, four days from Dec 25. Fifteen carry margins that are carried decisions
+rather than measurements, twelve are measurable, five have no hourly figure at all. Settleable
+without a buyer: 10, down from 13. The next column owed is the fifteen remaining band-straddlers,
+and no night is booked for it.

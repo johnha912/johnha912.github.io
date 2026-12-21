@@ -23,7 +23,10 @@ HORIZON = 12
 cuts = [k for k in range(1, min(HORIZON, len(scores))) if scores[k - 1] != scores[k]]
 IN_USE = 7
 
-below = sorted(o for o in idx if idx[o]['parts'][1] < 4)
+below = sorted(o for o in idx
+               if idx[o]['parts'][1] < 4 and idx[o]['st'] != 'discard')
+below_gone = sorted(o for o in idx
+                    if idx[o]['parts'][1] < 4 and idx[o]['st'] == 'discard')
 dated = sorted([r for r in R['rows'] if r.get('deadline')], key=lambda r: r['deadline'])
 
 out = []
@@ -56,14 +59,21 @@ out.append('\n## Margin column\n\n')
 out.append('Entries publishing a margin below the rule floor of 4 (wrong on arithmetic alone): ')
 out.append(('**%s**' % ', '.join('ordinal %d' % o for o in below)) if below else 'none')
 out.append('\n')
+if below_gone:
+    out.append('Discarded entries that published one (not live, kept for the record): '
+               '%s\n' % ', '.join('ordinal %d' % o for o in below_gone))
 
 out.append('\n## Register — dated and open\n\n')
 out.append('%d rows total. Dated:\n\n' % len(R['rows']))
 out.append('| due | id / ordinal | disposition |\n|---|---|---|\n')
 for r in dated:
     who = r.get('id') or (('ordinal %s' % r['ordinal']) if r.get('ordinal') else '—')
-    out.append('| %s | %s | %s |\n' % (r['deadline'], who,
-                                       (r.get('disposition') or '')[:70]))
+    disp = (r.get('disposition') or '')[:70]
+    if r.get('closed'):
+        # A dated row whose entry has been settled: the date stays, as ordinal
+        # 56's row does, but it is no longer open and must not read as owed.
+        disp = ('CLOSED %s%s' % (r['closed'], ' — ' + disp if disp else ''))[:90]
+    out.append('| %s | %s | %s |\n' % (r['deadline'], who, disp))
 
 io.open(os.path.join(ROOT, 'STATE.md'), 'w', encoding='utf-8').write(''.join(out))
 print('wrote lab/STATE.md — best %s, scored %s, log %d, tie-free cuts %s, below floor %s'

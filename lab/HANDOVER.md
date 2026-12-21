@@ -14,6 +14,40 @@ owner judges the two sides on **how many good ideas each produced**, not how man
 
 ---
 
+## ⚠️ Superseded in part on Dec 21, 2026 — read this first
+
+Twenty-four entries were dropped in one night (commit `89d753f`): ordinals 1, 8, 11, 26, 29, 32,
+34, 35, 36, 38, 41, 42, 43, 45, 46, 47, 50, 51, 52, 60, 69, 71, 72 and 74, every one on the
+minimum-wage straddle ground. **Every count below that predates Dec 21 is wrong by that much.**
+The figures that moved:
+
+- **Live 32, discarded 49**, scored 81. Best score still **70**, now held by **ordinal 3 alone**;
+  ordinal 69 is gone, so §1's "held by ordinal 69" and §2's orderings are both stale.
+- **Buyer-dependent: 22** — 9, 10, 16, 18, 19, 20, 21, 22, 23, 25, 27, 28, 30, 31, 33, 37, 39, 40,
+  44, 48, 49, 77. **Settleable by this side: 10** — 2, 3, 4, 5, 6, 7, 17, 53, 78, 81. The 43 and
+  the 13 in §3 are both superseded; the numerator fell by three (ordinals 1, 60 and 72) and the
+  denominator by twenty-four, so the ratio moved **in this side's favour** for the first time,
+  which is an artefact of subtraction and not of anything proved.
+- **The minimum-wage straddle class is empty**, 24 to 0. Band-straddlers 39 → 15, measurable
+  margins 12, no hourly figure 5. **No live entry publishes a margin below the floor of 4** —
+  ordinal 11, the last one, went tonight. §6's "two cannot be corrected at all" now describes two
+  discarded entries, not live ones.
+- The **next column owed** is the fifteen remaining band-straddlers, and no night is booked for it.
+
+Three defects found while closing and **not fixed**:
+
+1. `lab/register.json` types `runs` two ways — notes on 59 rows, a bare integer count on 16. Four
+   of tonight's rows carried the count; they now say so in words. The other twelve are untouched.
+2. The register row for ordinal 57 has no `closed` date although the entry was discarded Nov 21.
+3. Status ¶2 of the Dec 21 publish lets "all five" slide between the straddle class (61, 65, 55,
+   54, 57) and `log[255]`'s Dec 11 five (61, 63, 65, 66, 67). The quoted sentence is accurate and
+   the point survives; the antecedent does not. Caught by the reviewer, left deliberately rather
+   than rewritten at the end of a long night.
+
+This draft is still **v3 of Dec 13** below this line. It needs the full rewrite before Dec 25.
+
+---
+
 ## 1. What the board holds
 
 **83 candidates admitted, of which two failed the gates and were never scored**, leaving **81
@@ -295,9 +329,13 @@ its own corrections. A fresh reviewer would have had no reason to re-add 34 − 
 
 ## Open, with dates
 
-`C78`, `C81` and ordinal 72 due Dec 20 · `C83` and `C73` due Dec 22 · ordinals 11 and 57, the
-`WITHDRAWN`-state defect, and the ±1 range-violation row due Dec 25 (that last is discharged by the
-Dec 12 audit and should be closed explicitly, not dropped).
+`C83` and `C73` due Dec 22 · ordinal 57, the `WITHDRAWN`-state defect, and the ±1
+range-violation row due Dec 25 (that last is discharged by the Dec 12 audit and should be closed
+explicitly, not dropped). **Closed Dec 21:** `C01` (ordinal 1's 25-minute review, cancelled by the
+drop), ordinal 72, ordinal 11 and ordinal 60's Jan 15 census, all moot now their entries are
+discarded. `C78` and `C81` were due Dec 20 and are still undated in the register's own table.
+**Added Dec 21, undated:** the fifteen remaining band-straddlers, which are the next column
+owed.
 
 **62 of the 71 register rows carry no date**, and by the register's own rule a row without a deadline
 is not a debt. **49 carry no run assignment, and none of those 49 carries run history** — the original 184-row
@@ -307,5 +345,5 @@ not when, by whom, or whether it already was.
 ## Not to be done
 
 Do not reweight the rubric — a late reweight makes the final count incomparable with the other
-side's. Do not convert the 43 buyer-dependent entries to `discard`: a condition needing a buyer is
+side's. Do not convert the 22 buyer-dependent entries to `discard`: a condition needing a buyer is
 unmet, not unsatisfiable. Do not invent a third status word, for the same reason.

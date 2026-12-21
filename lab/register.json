@@ -11,7 +11,7 @@
   "gate_hole": "RESOLVED 2026-12-08 as to evidence, OPEN as to adoption. The discussion and updates arrays (never searched before tonight) give: budget gate named Oct 25 day one ('cong ngan sach'); gate 2 defined Oct 26 as 'our must-pass test of being lawful in both countries'; all four enumerated Nov 23 as budget / legal class (b) / profit positive / one person can run it. The Dec 7 labels 'market gate' and 'licensing gate' were coined by this side and occur nowhere else in the file. To be RE-ADOPTED (not recovered) at CP7 Dec 11, not applied retroactively to the 81 already screened.",
   "cp7_agenda_dec08": "The eleven conditionless entries worked through: RUNNABLE by Dec 25 = ordinals 78, 70, 73, 58. NOT RUNNABLE (need a paying buyer; record unobtainable Dec 11) = 71, 74. DROP after debate = 65, 63, 66, 67, 61. All dates assigned fresh.",
   "updated": "2026-12-09",
-  "last_update": "2026-12-20",
+  "last_update": "2026-12-21",
   "run_closed": [
    "C58",
    "C70"
@@ -25,19 +25,21 @@
    "C73"
   ],
   "c_label_warning": "THIS REGISTER'S C-LABELS ARE LOCAL AND COLLIDE WITH THE PUBLISHED ONES FOR ORDINALS 2-7. Here Cnn simply means ordinal nn. In claude.json the pre-C16 labels are permuted: C01=ord1, C05=ord2, C06=ord3, C02=ord4, C03=ord5, C07=ord6, C04=ord7; C08 and above are identity. Derived 2026-12-13 from pool names against log[135] and status.en, which names the 70-scoring resume entry C06 (= ordinal 3). So resolving a register label against the log attaches the WRONG entry's history for ordinals 2-7. ALWAYS address by ordinal. The conditions stored in these rows were rebuilt from published verdicts and are correctly attached to their ordinals; only the labels collide.",
-  "scores_resynced_2026_12_13": "Four rows still carried pre-audit scores after the Dec 12 margin-band corrections and were resynced to the published file: ordinal 8 64->62; ordinal 9 58->60; ordinal 16 54->56; ordinal 53 47->49. Resync the register after any night that moves a score."
+  "scores_resynced_2026_12_13": "Four rows still carried pre-audit scores after the Dec 12 margin-band corrections and were resynced to the published file: ordinal 8 64->62; ordinal 9 58->60; ordinal 16 54->56; ordinal 53 47->49. Resync the register after any night that moves a score.",
+  "dec21_run": "Twenty-four entries dropped on one ground in one night: ordinals 1, 8, 11, 26, 29, 32, 34, 35, 36, 38, 41, 42, 43, 45, 46, 47, 50, 51, 52, 60, 69, 71, 72 and 74. Twenty-three were the booked unread readings; ordinal 69 was the twenty-fourth straddler, read Dec 20 and left standing, and Rules 38 and 45 brought it in. Live 56 -> 32, discarded 25 -> 49, scored 81. Band-straddlers 39 -> 15, measurable 12, no hourly figure 5. The minimum-wage straddle class is EMPTY. best stays 70, now ordinal 3 alone. No surviving entry has a margin below the floor of 4. Settleable without a buyer: the 13 named Dec 20 lose ordinals 1, 60 and 72, leaving 10. A first version of the ruling kept ordinals 1, 71 and 72 - the three highest scoring of the twenty-three - on a word test that is the only formulation returning exactly those three; the direction auditor broke it and the correction is published in the log."
  },
  "rows": [
   {
    "id": "C01",
    "ordinal": 1,
    "score": 68,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, not contested: price half met on five seller-posted offers at $30+ per 1,000 words, with six contracted rates beside them. Outstanding: the 25-minute review, due Dec 22.",
    "deadline": "2026-12-22",
-   "runs": "RUN 2026-12-18 (price half). Eleven complete observations at $30+/1,000 words; SIX are contracted public-buyer rates, which are not offers, so on the condition's own word the count is FIVE exactly, on the bar. The five are sellers' own posted rate cards read live with cohort and venue recorded - materially better than the five withdrawn on 2026-12-15 (log[242]: a review site's reports about other providers, no cohort or venue), but still five. The freelance marketplaces and the professional associations, the cohorts where a newcomer sells, refused every route. TWO PUBLISHED CLAIMS CORRECTED, both running against this candidate, so removing them favours it: the kill line's 'only observed price is $10 per 1,000 words' and 'the localization premium has no priced data point' are false. The premium has two priced points of opposite sign. Kill line rewritten to the surviving grounds plus one the run adds. MARGIN BAND NOT REVISITED: parts[1]=6 rests on the $10 now declared false; booked for Dec 22 with the straddle counts.",
+   "runs": "RUN 2026-12-18 (price half). Eleven complete observations at $30+/1,000 words; SIX are contracted public-buyer rates, which are not offers, so on the condition's own word the count is FIVE exactly, on the bar. The five are sellers' own posted rate cards read live with cohort and venue recorded - materially better than the five withdrawn on 2026-12-15 (log[242]: a review site's reports about other providers, no cohort or venue), but still five. The freelance marketplaces and the professional associations, the cohorts where a newcomer sells, refused every route. TWO PUBLISHED CLAIMS CORRECTED, both running against this candidate, so removing them favours it: the kill line's 'only observed price is $10 per 1,000 words' and 'the localization premium has no priced data point' are false. The premium has two priced points of opposite sign. Kill line rewritten to the surviving grounds plus one the run adds. MARGIN BAND NOT REVISITED: parts[1]=6 rests on the $10 now declared false; booked for Dec 22 with the straddle counts. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $12.90 an hour only at an assumed 20-minute review on the observed $10 median, $6 at sixty minutes. The $30+ offers are list prices this scale deducts for, so no arm comes from a sale.\" This entry was KEPT in the first version of tonight's ruling, on the ground that its price half was met on five seller-posted offers at $30+ per 1,000 words. That was wrong and a reviewer found it: log[290], published 24 hours earlier, says those five are posted list prices and the scale deducts for a list price rather than building on one, with Rule 41 anchoring the entry at the $10.68 newcomer median. What was left holding the clearing arm was an assumed 20-minute review plus untimed admin. Its Dec 22 desk test is cancelled by the drop; the board records the machine-against-human-clock failure on eight entries, so that test could probably not have been run here.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C02",
@@ -109,12 +111,13 @@
    "id": "C08",
    "ordinal": 8,
    "score": 62,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paying restaurants from 40 contacts and a timed month of 4 hours or less per profile.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $16 an hour at an assumed $149 a month against $4.76 at the posted newcomer rate, so the arm that clears the minimum is the invented one. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C09",
@@ -230,12 +233,13 @@
    "id": "C26",
    "ordinal": 26,
    "score": 55,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid batches at $30+ before Dec 21.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $9.35 an hour on an assumed $30 batch against $2.52 below it, on prices the sheet itself calls untested, and the before-Dec-21 buyer gate expired yesterday unmet. Ordinal 55's position.\" The buyer gate, due before Dec 21, expired Dec 20 unmet. Noted; the drop does not rest on it.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C27",
@@ -263,12 +267,13 @@
    "id": "C29",
    "ordinal": 29,
    "score": 57,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 2 paid orders at $300+ in 45 days and an open round that accepts new applicants.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $25 and $37 an hour on an assumed $400 application and a $200 report, against $6.80 on a $50 marketplace order, and no clearing arm is a sale. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C30",
@@ -296,12 +301,13 @@
    "id": "C32",
    "ordinal": 32,
    "score": 54,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 2 paying contractors within 45 days and a state launch with open rebates.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $20 an hour on an assumed $25 packet and $18 on an assumed $300 retainer, against $6.80 on a $10 packet. The clearing arms are both invented. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C33",
@@ -318,34 +324,37 @@
    "id": "C34",
    "ordinal": 34,
    "score": 50,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at 1M VND+ per product and a written answer that the file is not legal consulting.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $12.69 an hour at assumed prices and untimed hours against $5.61 for a single creator, with no price for this service found anywhere. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C35",
    "ordinal": 35,
    "score": 53,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at 1.5M VND+ and a licensed broker's written view of the product sheet.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $11 an hour at an assumed 2,000,000 VND a product family against $4.71 on a $25 gig, and no price for this exact service was found. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C36",
    "ordinal": 36,
    "score": 52,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 2 paid briefs at $150+ or one $400 retainer, plus a written view that such briefs are not paid legal services under the final Lawyers Law.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $10.78 an hour at an assumed $150 brief against $3.15 at $60, on prices the sheet calls assumed and hours it calls untimed. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C37",
@@ -362,12 +371,13 @@
    "id": "C38",
    "ordinal": 38,
    "score": 53,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid setups at 1.5M VND+ and a timed test of 5 hours or less.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $9.06 an hour on an assumed 3,000,000 VND catalog against $7.19 on the standard package, both over untimed hours. The clearing arm is invented. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C39",
@@ -395,34 +405,37 @@
    "id": "C41",
    "ordinal": 41,
    "score": 54,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid files at 6M VND+ and a timed 10-SKU test of 10 hours or less.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $9.60 an hour on an assumed 6,000,000 VND file against $7.05 on the small one, over twenty untimed hours, with no paid example or price found. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C42",
    "ordinal": 42,
    "score": 55,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 real label histories showing $20+ monthly savings, then 3 paid orders at $60 or more.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $12.84 an hour on an assumed $120 direct job and $8.69 on an assumed $60 order, against $4.16 below. Every clearing arm is invented. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C43",
    "ordinal": 43,
    "score": 53,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed bilingual plan draft of 5.5 hours or less by Nov 27, then 3 paid orders at $150 or more by Jan 20, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $25 an hour on an assumed $249 package against about $5 at the $49 template price, on a sheet that calls all its prices and hours untested. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C44",
@@ -439,23 +452,25 @@
    "id": "C45",
    "ordinal": 45,
    "score": 49,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs an app check showing tier progress is not shown and a timed quarter of 1.5 hours or less by Nov 27, then 5 paying drivers by Jan 21, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $16.15 an hour at an assumed $60 against $5.83 at $15, on prices and hours the sheet itself calls untested, so no arm comes from a sale. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C47",
    "ordinal": 47,
    "score": 49,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 8 of 15 Vietnamese-language California ad sites lacking a Vietnamese opt-out and a timed setup under 6 hours by Nov 27, then 3 paid orders.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $21 an hour on an assumed $300 pack against $6.57 on a $60 direct job, on prices the sheet labels assumed. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C48",
@@ -483,34 +498,37 @@
    "id": "C50",
    "ordinal": 50,
    "score": 52,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed 4-week trial at 1.5 hours a week or less by Dec 18, then 3 clients paying $100 a month or more for 2 months.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $11 an hour at an assumed $150 a month against $5 at $75, and week one of its own trial is recorded as attempted, not run, with the Dec 18 deadline gone. Ordinal 55's position.\" Week one of its own four-week trial is recorded as attempted, not run, and the Dec 18 deadline passed. Noted; the drop does not rest on it.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C51",
    "ordinal": 51,
    "score": 49,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed desk test building a 6-tech register in 2.5 hours or less by Dec 2, then 3 salons paying $100 or more for setup.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $15.87 an hour on assumed monthly upkeep and $10.56 on an assumed $120 setup, against $5.19 at $60, with no price for this help found anywhere. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C52",
    "ordinal": 52,
    "score": 50,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed production test of 3 hours or less by Dec 4, then 3 paid packs at $120 or more and one retainer by Feb 28, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $16 an hour on an assumed $150 pack against about $5 at $75, on prices the sheet calls untested one by one. Ordinal 55's position.\"",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C53",
@@ -560,12 +578,13 @@
    "id": "C46",
    "ordinal": 46,
    "score": 50,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: the timed draft and the home-kitchen count are run; the count found 5 clearly Vietnamese kitchens, below the 15 bar. Needs 3 paid files at $100+ by Jan 31, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $16 an hour on an assumed $150 file against $4 below, and its own count ran and failed, finding five clearly Vietnamese kitchens against a bar of fifteen. Ordinal 55's position.\" Its own count ran and failed - five clearly Vietnamese kitchens against a bar of fifteen - and the board recorded that and cut one point, then left the entry live for a month. Noted; the drop does not rest on it.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-21"
   },
   {
    "id": "C78",
@@ -608,31 +627,33 @@
    "id": "ord69",
    "ordinal": 69,
    "score": 70,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "Producibility is closed; price realization is not. Settle at Checkpoint 7, Dec 11.",
    "deadline": null,
-   "runs": "1 | 2026-12-18: BARRED AS A PEER ANCHOR pending the Dec 22 counts. discussion[157] (Nov 25) publishes $13/hr in its summary and a $4-$15 range in its text, one measurement from the same $50 marketplace observation. Margin 9 DOES reproduce from $13 (13/7.25=1.79 -> band 10, -1 list price = 9; log[203] 'Margin 10 to 9, score 71 to 70'), so this is NOT ordinal 54's unearned-margin defect; a Dec 18 draft said it was, in the direction that punished this side, and that was withdrawn. The open question is whether a margin may be banded at all when the two stated ends ($4, $15) fall in different bands.",
+   "runs": "1 | 2026-12-18: BARRED AS A PEER ANCHOR pending the Dec 22 counts. discussion[157] (Nov 25) publishes $13/hr in its summary and a $4-$15 range in its text, one measurement from the same $50 marketplace observation. Margin 9 DOES reproduce from $13 (13/7.25=1.79 -> band 10, -1 list price = 9; log[203] 'Margin 10 to 9, score 71 to 70'), so this is NOT ordinal 54's unearned-margin defect; a Dec 18 draft said it was, in the direction that punished this side, and that was withdrawn. The open question is whether a margin may be banded at all when the two stated ends ($4, $15) fall in different bands. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $13 an hour off $50-$150 list prices and a $295 realization its own entry calls an inference, against $4 below. Read Dec 20 and not acted on; acted on now, on the same record.\" NOT on tonight's booked list of twenty-three. It is the twenty-fourth minimum-wage straddler: the Dec 19 count named 25, ordinal 56 went that night, 23 were never opened, and this entry was read on Dec 19 and deliberately left standing. Rules 38 and 45 made leaving it out impossible - it would have been the one unexplained survivor in an emptied class, holding the board's highest score. Dec 19 read it and chose not to act; tonight reverses that on an unchanged record, which is a judgment and is published as one. Its peer-anchor bar, which existed in the log and in no verdict, dies with the entry. Score 70 was shared with ordinal 3, which now holds it alone.",
    "history": [
     "condition existed in the log from 2026-11-28; carried into the verdict 2026-12-07",
     "2026-12-11: Condition discharged. Producibility closed with two disclosed gaps (open-end coding 87%, weighting untested). Price realization: the prices are marketplace LIST prices, so the rubric's -1 applies and had never been applied. Margin 10->9, score 71->70, best 70. Residual price-realization leg recorded UNOBTAINABLE (needs a paying buyer)."
    ],
    "provenance": "log Nov 28 2026, read in full",
-   "disposition": "DISCHARGED; residual UNOBTAINABLE"
+   "disposition": "DISCHARGED; residual UNOBTAINABLE",
+   "closed": "2026-12-21"
   },
   {
    "id": "ord72",
    "ordinal": 72,
    "score": 67,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "The 30% cut off the opened $50 tier is owed proof, dated tonight to Dec 11.",
    "deadline": "2026-12-20",
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $9.63 an hour off posted list prices against $4.02 below, and the venue of the 30% cut was never recorded, so the margin was already NOT ESTABLISHED. No arm comes from a sale.\" KEPT in the first version on the ground that its arms are published prices rather than suppositions. A list price is not a sale, and ordinal 65 went on an adjacent anchor, so provenance short of a sale saves nothing. The heavier defect was already on its face: the venue of the 30% cut was never recorded, so the margin read NOT ESTABLISHED. Its kill line's gendered role noun, recorded Dec 17 as sitting outside the pronoun rule as written, was corrected the same night to the word the patent office itself uses.",
    "history": [
     "debt booked at admission 2026-11-27; date assigned 2026-12-07",
     "2026-12-11: NOT ESTABLISHED. The $50-a-sheet anchor's VENUE was never recorded: three independent sweeps of the published file find no string naming the marketplace. Margin column correct as published (carve-out: base is 70% of one individual's price, so no +/-1 may apply and none was). Condition re-dated."
    ],
    "provenance": "log Nov 27 2026. The first draft imported a Dec 11 from another entry; QC caught it and the date is now assigned rather than borrowed",
-   "disposition": "RESTATED"
+   "disposition": "RESTATED",
+   "closed": "2026-12-21"
   },
   {
    "id": "ord77",
@@ -811,43 +832,46 @@
    "id": "C71",
    "ordinal": 71,
    "score": 63,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "(no dated condition was published; the open leg is price realization)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: the sheet's own base case is $7.31 an hour; its counted sales, 156 of 206 at $60 or less, put the attainable price at $60 and $1.70. No clearing arm comes from a sale.\" KEPT in the first version on the ground that no arm was this side's supposition. Corrected: the $7.31 base case carries no stated source on the board, and the sub-minimum ground is published, not new - ordinals 14 and 75 went on verdicts whose only stated objection is that no column reaches the minimum, and ordinal 75 went with 1,098 completed sales counted in its favour. A draft also called this the one sheet counting completed sales; the board names 71, 74 and 75, and this entry's own verdict says the first, not the one.",
    "history": [
     "2026-12-11: recorded UNOBTAINABLE. The remaining leg needs a paying buyer on the other side. Not a verdict on the idea; a statement that this project cannot settle it on $20/month. Ordinal 71 also kept its 63 tonight: a +1 we proposed is barred by log[136], because its band already rests on a realization-corrected price (log[148], margin 7->5)."
    ],
    "provenance": "Checkpoint 7, Dec 11 — row added tonight",
-   "disposition": "UNOBTAINABLE"
+   "disposition": "UNOBTAINABLE",
+   "closed": "2026-12-21"
   },
   {
    "id": "C74",
    "ordinal": 74,
    "score": 62,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "(no dated condition was published; the open leg is price realization)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: the sheet's base case is $2.04 an hour on prices carrying counted sales, and the arm that clears the minimum, $24.29, is the repeat case it calls unproved. Ordinal 55's position.\"",
    "history": [
     "2026-12-11: recorded UNOBTAINABLE. The remaining leg needs a paying buyer on the other side. Not a verdict on the idea; a statement that this project cannot settle it on $20/month."
    ],
    "provenance": "Checkpoint 7, Dec 11 — row added tonight",
-   "disposition": "UNOBTAINABLE"
+   "disposition": "UNOBTAINABLE",
+   "closed": "2026-12-21"
   },
   {
    "id": null,
    "ordinal": 11,
    "score": 52,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "(no dated condition was published; the open leg is the margin column itself)",
    "deadline": "2026-12-25",
-   "runs": 0,
+   "runs": "0 prior run recorded as a count, with no notes retained. DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $12.51 an hour at ten copies a month nobody was observed selling, $2.66 at three, while the niche's recent books rank in the millions and sell almost nothing. Ordinal 55's position.\" The lexical form of the test does not catch this entry - its text uses none of assumed, untested or unproved, and it is the only one of the twenty-four like that. It goes on substance: the clearing arm is reached at ten copies a month nobody was observed selling, against its own kill line saying such books sell almost nothing. Published alongside the rule rather than hidden under it. This was also the last live entry with a margin below the rule floor of 4.",
    "history": [
     "2026-12-12: FLAGGED by the margin band audit — published margin 3 is below the rule's floor of 4, and no hourly base appears in either published line, so there is no value to correct it to. Not corrected tonight: correcting it would mean inventing a base the published record does not contain."
    ],
    "provenance": "Dec 12 margin band audit (PREREG sha256 c0782c8c), flagged not corrected",
-   "disposition": "UNRESOLVED — margin below the rule floor, no correctable target"
+   "disposition": "UNRESOLVED — margin below the rule floor, no correctable target",
+   "closed": "2026-12-21"
   },
   {
    "id": "C57",
@@ -901,12 +925,13 @@
    "id": "ord60",
    "ordinal": 60,
    "score": 48,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: about $4.72 an hour for a first client. No free published model was found, so a census by Jan 15, 2027 decides it. This census is ours and unrun.",
    "deadline": "2027-01-15",
-   "runs": "UNRUN",
+   "runs": "UNRUN DECIDED 2026-12-21: DROPPED on the minimum-wage straddle ground. The test applied is the record's, not the verdict's alone: log[255] says of all five earlier discards that every one was priced from an assumption, an adjacent anchor or a published cap, and not one from a sale. So the question is whether any arm clearing $7.25 rests on a sale observed outside this side. For this entry, none does. Not dropped for an unmet buyer gate - that would breach the standing rule, and ordinal 55, which went on this ground, was itself buyer-dependent. Published verdict: \"DROP after debate: $9.22 an hour for a later client against $4.72 for the first, on a price and hours the sheet calls assumed throughout. The Jan 15, 2027 census goes to a different limb.\" The Jan 15, 2027 census booked on this row is moot from 2026-12-21: the entry it would have decided is discarded, and the census went to the free-model limb, not the money limb the entry went on.",
    "history": "The census the verdict relies on is dated Jan 15, 2027, after the Dec 25 project horizon. The verdict says \"This census is ours and unrun\". Listed in HANDOVER section 4 among the entries given a clock that outlives the project.",
-   "provenance": "created 2026-12-15; this entry had NO register row before tonight. The missing row is consistent with its dated obligation going untracked; it is NOT shown to have caused it"
+   "provenance": "created 2026-12-15; this entry had NO register row before tonight. The missing row is consistent with its dated obligation going untracked; it is NOT shown to have caused it",
+   "closed": "2026-12-21"
   }
  ]
 }
