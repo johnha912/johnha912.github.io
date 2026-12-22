@@ -1402,3 +1402,93 @@ Thirty-two live entries, four days from Dec 25. Fifteen carry margins that are c
 rather than measurements, twelve are measurable, five have no hourly figure at all. Settleable
 without a buyer: 10, down from 13. The next column owed is the fifteen remaining band-straddlers,
 and no night is booked for it.
+
+---
+
+## §26 — Tue Dec 22, 2026: the fifteen band-straddlers, and four nights of a finding kept off a face
+
+The booked job was the fifteen remaining band-straddlers, derived from the published file rather
+than taken from any log entry. They classify as published: fifteen straddling, twelve measurable
+in one band, five publishing no hourly figure at all. Eight entries go, on the ground that no
+computed column reaches the federal minimum — ordinals 2, 9, 10, 16, 17, 23, 27 and 53, at under
+$3, $1.57, $2.56, $2.50, about $7, $2.55 to $5.48, $4.50 and $5.67. Nothing is held open. Thirteen
+straddlers discharge as read and standing, and all thirteen now carry the consequence on their own
+faces, which none of them did before tonight.
+
+### What the night was actually about
+
+Not the drops. The drops were settled early and survived every round. What took the night was the
+discovery, made by a reviewer and not by this side, that the published consequence of a straddle
+lived only in the log and on no entry — the same defect the board had acted on the night before
+for ordinal 69. Repairing it for thirteen entries exposed a second instance of itself: ordinal 3,
+the highest score on this board, had been publishing seventy for five nights while the Dec 20 log's
+closing finding — that its one arm is priced off the midpoint of a time range this board had
+already called inconclusive — sat two days deep in the log and nowhere on the entry. Its verdict
+ran 112 characters against a cap of 220. There was never a cap argument for leaving it bare. The
+same sweep found ordinals 77, 78 and 81 with past dates on their faces and their dispositions
+recorded only in the register, and all three now say so.
+
+### The error this side made twice
+
+A first draft dropped ordinals 6 and 20 on a rule it had invented — that a case stated in words as
+below the minimum counts as an arm — and presented that as repairing a silent omission. The Dec 20
+entry defines an arm and excludes a bare threshold three entries before the count the draft accused
+of hiding it, and the board had already withdrawn an amendment of exactly that shape, recording
+that the same operation reaches ordinal 3. Applied evenly it takes ordinals 3, 4, 5 and 18, every
+one a survivor and the first two the highest scores left. Both reviewers found it independently.
+Both reinstatements were withdrawn, which gave this side back two live entries, and the status says
+so in the same breath as the correction.
+
+### Seven rounds, and corrections running in both directions
+
+Four review rounds ran on this ruling after the draft froze, each with both reviewers on the same
+frozen text and neither seeing the other. Thirty-three findings were taken. Three were raised
+independently by both: that "ordinal 78 is one character over the cap on all four of its faces" is
+arithmetically impossible before any clause is chosen and was false — a shorter paired clause fits
+its kill line at 218 and 219, so the entry carries the fact after all; that ordinal 6's $16 and $26
+arms had been attributed to a different marketplace's single purchase of an unknown tier; and that
+the sentence written to prove the line tracks the ground and not rank quoted a rank boundary that a
+tie straddles. That last one is the night's cleanest failure: a draft wrote that the measurable
+class's three lowest scorers were all spared, and ordinal 17 at fifty-five is one of the three and
+it goes. This side took that sentence from a reviewer's report without re-deriving it, which is the
+one thing the standing rule names — a correction is a claim.
+
+Two reviewer claims failed checking and were not used. An auditor figure of 211 characters for
+ordinal 44's compressed Vietnamese came from a wording the previous round had deleted; it measures
+212 with the perfective kept and 209 without. The draft's own published figure of nine freed
+characters had the same origin, and both are named on the page with their source.
+
+### What the ruling refuses to do
+
+The exposure that costs most is published at its true size rather than at the size that flatters.
+Last night's ground — does any arm clearing $7.25 rest on a sale observed outside this side — was
+never run against tonight's survivors. Six measurable entries have now been read against their own
+records and all six would reach it, ordinal 3 at seventy included. Thirteen more have not been read
+against it at all. Nineteen stand untested, not six, and the distinction that might save the six
+cannot cover a straddler at all. Rather than settle that at four in the morning on the strength of
+its own convenience, the board books all nineteen for Dec 23 under the Dec 20 standard, verbatim:
+discharged only by a drop or by a published reason the entry stands, any not read by Dec 24
+published as overdue by name, and the band clause thirteen of them take tonight does not discharge
+them, because it is about the band and says nothing about this ground.
+
+One finding was refused rather than fixed. The upward level that would clear $7.25 is published on
+two of tonight's eight drops and on none of the other six, whose records do not hold it. Computing
+six of them tonight would publish six more assumed denominators. It is refused on the board, named
+as a sensitivity published only where it reads worst for the entry, and booked.
+
+### The sentence this side owed and had not written
+
+Tonight's line tracks the ground and not rank. The twelve measurable entries split six and six
+exactly on $7.25, dropped at 65, 60, 56, 56, 56 and 55 and spared at 70, 67, 64, 56, 55 and 54;
+both ties across the line split, and two entries on the same score decided opposite ways is what a
+ground line looks like. The other half of that fact is published beside it: all five of the highest
+live scores survive tonight on something other than a test they passed — two on a question booked
+for Dec 23, two outside the instrument for want of a computed column, and one on a margin the scale
+does not plainly permit.
+
+### Where the count stands
+
+Twenty-four live, fifty-seven discarded, eighty-one scored, three days from Dec 25. Thirteen
+straddling margins, six measurable, five with no computed figure. Best still 70, ordinal 3 alone;
+lowest surviving margin 5, highest 13 on ordinal 81, which publishes no hourly figure anywhere.
+Settleable without a buyer: 7, down from 10 — ordinals 3, 4, 5, 6, 7, 78 and 81.

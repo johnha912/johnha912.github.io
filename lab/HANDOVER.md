@@ -44,7 +44,36 @@ Three defects found while closing and **not fixed**:
    the point survives; the antecedent does not. Caught by the reviewer, left deliberately rather
    than rewritten at the end of a long night.
 
-This draft is still **v3 of Dec 13** below this line. It needs the full rewrite before Dec 25.
+## ⚠️ Superseded again on Dec 22, 2026 — the Dec 21 block above is itself now out of date
+
+Eight more entries went on the night of Dec 22: ordinals **2, 9, 10, 16, 17, 23, 27 and 53**, all
+on the ground that no computed column reaches $7.25. Nothing was held open. What moved:
+
+- **Live 24, discarded 57**, scored 81. Best still **70**, ordinal 3 alone.
+- **Settleable by this side: 7** — ordinals 3, 4, 5, 6, 7, 78 and 81. The Dec 21 block's ten is
+  superseded; ordinals 2, 17 and 53 went tonight.
+- Band-straddlers **15 → 13**, measurable margins **12 → 6**, no hourly figure **5**. Lowest
+  surviving margin 5; **highest surviving margin 13, ordinal 81**, which publishes no hourly
+  figure anywhere.
+- **Thirteen entries now carry the straddle consequence on their own faces** — ten long-form on
+  the verdict, two short-form after a trailing history clause was compressed, and ordinal 44 on
+  its kill line. Before Dec 22 it was on none of them.
+- Four more faces were corrected: **ordinal 3** carries the Dec 20 standing-check finding on its
+  verdict, **ordinal 77** its UNOBTAINABLE disposition, and **ordinals 78 and 81** their overdue
+  state, on their kill lines.
+- `lab/register.json` types `runs` as notes on **63** rows and a bare integer on **12**,
+  re-derived. The Dec 21 block's 59 and 16 above were carried, not derived, and are wrong.
+  **Fifteen** discard rows carry no closed date, not ordinal 57 alone as defect 2 above says.
+
+Booked for **Dec 23**: nineteen entries untested against the Dec 21 ground (the six measurable
+survivors and the thirteen discharged straddlers), discharged only by a drop or by a published
+reason the entry stands, and any not read by Dec 24 published as overdue by name; the computed
+column owed by ordinals 4, 5, 7, 18 and 81; the overdue tests on 78 and 81; the four impermissible
+margin points on 25, 28, 33 and 48; the clearing level on six of tonight's eight drops; the
+register defects; and **this rewrite**.
+
+This draft is still **v3 of Dec 13** below this line. It needs the full rewrite before Dec 25, and
+that rewrite is booked for the night of Dec 23.
 
 ---
 
