@@ -18,10 +18,12 @@ live = sorted(((x['s'], x['i']) for x in D['ideas']
                if x['st'] == 'revise' and x['s'] is not None), reverse=True)
 scores = [s for s, _ in live]
 # A cut after k is tie-free only when slot k and slot k+1 differ. Report every such k in
-# shortlist range; the project uses 7. Never assert a cut the scores do not permit.
+# shortlist range; the project used 7. Never assert a cut the scores do not permit.
 HORIZON = 12
 cuts = [k for k in range(1, min(HORIZON, len(scores))) if scores[k - 1] != scores[k]]
-IN_USE = 7
+# A shortlist of 7 needs at least 7 live entries to cut. Below that the device is retired,
+# not merely invalid: there is no shortlist to quote. (Dec 23, 2026: live fell to 5.)
+IN_USE = 7 if len(scores) >= 7 else None
 
 below = sorted(o for o in idx
                if idx[o]['parts'][1] < 4 and idx[o]['st'] != 'discard')
@@ -49,8 +51,12 @@ out.append('Top twelve, ordinal:score — ')
 out.append(' · '.join('**%d:%d**' % (o, s) for s, o in live[:12]))
 out.append('\n\nTie-free cut positions within the top %d: **%s**. ' % (
     HORIZON, ', '.join(str(k) for k in cuts) or 'none'))
-out.append('The project quotes the **top %d**%s.\n' % (
-    IN_USE, ' (valid)' if IN_USE in cuts else ' — ⚠️ NO LONGER TIE-FREE, requote'))
+if IN_USE is None:
+    out.append('The **top-7 shortlist is RETIRED**: %d live entries cannot yield a cut of 7. '
+               'Do not requote it.\n' % len(scores))
+else:
+    out.append('The project quotes the **top %d**%s.\n' % (
+        IN_USE, ' (valid)' if IN_USE in cuts else ' — ⚠️ NO LONGER TIE-FREE, requote'))
 out.append('\nAny k not listed splits a tie and must not be published as a cut.\n')
 out.append('\n⚠️ Check `status.en` before quoting the top: entries under an open rescore are '
            'barred as peer anchors.\n')

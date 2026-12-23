@@ -11,7 +11,7 @@
   "gate_hole": "RESOLVED 2026-12-08 as to evidence, OPEN as to adoption. The discussion and updates arrays (never searched before tonight) give: budget gate named Oct 25 day one ('cong ngan sach'); gate 2 defined Oct 26 as 'our must-pass test of being lawful in both countries'; all four enumerated Nov 23 as budget / legal class (b) / profit positive / one person can run it. The Dec 7 labels 'market gate' and 'licensing gate' were coined by this side and occur nowhere else in the file. To be RE-ADOPTED (not recovered) at CP7 Dec 11, not applied retroactively to the 81 already screened.",
   "cp7_agenda_dec08": "The eleven conditionless entries worked through: RUNNABLE by Dec 25 = ordinals 78, 70, 73, 58. NOT RUNNABLE (need a paying buyer; record unobtainable Dec 11) = 71, 74. DROP after debate = 65, 63, 66, 67, 61. All dates assigned fresh.",
   "updated": "2026-12-09",
-  "last_update": "2026-12-22",
+  "last_update": "2026-12-23",
   "run_closed": [
    "C58",
    "C70"
@@ -27,7 +27,11 @@
   "c_label_warning": "THIS REGISTER'S C-LABELS ARE LOCAL AND COLLIDE WITH THE PUBLISHED ONES FOR ORDINALS 2-7. Here Cnn simply means ordinal nn. In claude.json the pre-C16 labels are permuted: C01=ord1, C05=ord2, C06=ord3, C02=ord4, C03=ord5, C07=ord6, C04=ord7; C08 and above are identity. Derived 2026-12-13 from pool names against log[135] and status.en, which names the 70-scoring resume entry C06 (= ordinal 3). So resolving a register label against the log attaches the WRONG entry's history for ordinals 2-7. ALWAYS address by ordinal. The conditions stored in these rows were rebuilt from published verdicts and are correctly attached to their ordinals; only the labels collide.",
   "scores_resynced_2026_12_13": "Four rows still carried pre-audit scores after the Dec 12 margin-band corrections and were resynced to the published file: ordinal 8 64->62; ordinal 9 58->60; ordinal 16 54->56; ordinal 53 47->49. Resync the register after any night that moves a score.",
   "dec21_run": "Twenty-four entries dropped on one ground in one night: ordinals 1, 8, 11, 26, 29, 32, 34, 35, 36, 38, 41, 42, 43, 45, 46, 47, 50, 51, 52, 60, 69, 71, 72 and 74. Twenty-three were the booked unread readings; ordinal 69 was the twenty-fourth straddler, read Dec 20 and left standing, and Rules 38 and 45 brought it in. Live 56 -> 32, discarded 25 -> 49, scored 81. Band-straddlers 39 -> 15, measurable 12, no hourly figure 5. The minimum-wage straddle class is EMPTY. best stays 70, now ordinal 3 alone. No surviving entry has a margin below the floor of 4. Settleable without a buyer: the 13 named Dec 20 lose ordinals 1, 60 and 72, leaving 10. A first version of the ruling kept ordinals 1, 71 and 72 - the three highest scoring of the twenty-three - on a word test that is the only formulation returning exactly those three; the direction auditor broke it and the correction is published in the log.",
-  "dec22_run": "Eight entries closed on the wholly-below-$7.25 ground (ordinals 2, 9, 10, 16, 17, 23, 27, 53); nothing held open. Thirteen band-straddlers discharged as read and standing and all annotated the same night: ten in the long form on the verdict (6, 19, 22, 25, 28, 31, 33, 37, 39, 40), two in a short form after a trailing history clause was compressed (48, 49), and ordinal 44 on its kill line for want of room outside a published condition. Ordinal 3 took the Dec 20 standing-check finding on its face; ordinal 77 took its UNOBTAINABLE disposition on its kill line. Ordinals 78 and 81 published overdue by name, two days past, neither run, both booked for Dec 23. C83 and C73 published not run and not overdue, both scores open, both now carrying the fact on their own faces."
+  "dec22_run": "Eight entries closed on the wholly-below-$7.25 ground (ordinals 2, 9, 10, 16, 17, 23, 27, 53); nothing held open. Thirteen band-straddlers discharged as read and standing and all annotated the same night: ten in the long form on the verdict (6, 19, 22, 25, 28, 31, 33, 37, 39, 40), two in a short form after a trailing history clause was compressed (48, 49), and ordinal 44 on its kill line for want of room outside a published condition. Ordinal 3 took the Dec 20 standing-check finding on its face; ordinal 77 took its UNOBTAINABLE disposition on its kill line. Ordinals 78 and 81 published overdue by name, two days past, neither run, both booked for Dec 23. C83 and C73 published not run and not overdue, both scores open, both now carrying the fact on their own faces.",
+  "runs_typing_2026_12_23": "REPAIRED. Every row now types `runs` as a string. Measured before the repair: a string on 65 rows and a bare integer on 10 (C80, C82, DEF-RANGE, DEF-WITHDRAWN, C61, C63, C65, C66, C67, C57). The figure published in the log of December 22, 63 and 12, was true when it was measured and was changed by that same night's register close, which ran after the log was written. Re-derive, never carry.",
+  "identifiers_2026_12_23": "REPAIRED. The three rows carrying no identifier now have one: DEF-RANGE and DEF-WITHDRAWN, the two rows that are not candidate conditions and therefore carry no ordinal either, and C11-margin. Ordinal 11 legitimately appears on two rows — C11, the candidate condition, and C11-margin, the margin defect the Dec 12 audit flagged and could not correct — so the rows are labelled rather than merged.",
+  "undated_discard_rows_2026_12_23": "NOT REPAIRABLE, and recorded rather than invented. 15 discard rows carry no closing date (C55, C57, C58, C61, C63, C65, C66, C67, C70, C73, C80, C82, C83, ord54, ord68). The published file does not carry drop dates and the original register was destroyed on 2026-12-04, so a date for these rows could only be guessed. The register's own rule is that a row without a deadline is not a debt; these rows are closed entries, not open debts, and the missing field is a provenance gap rather than an unpaid obligation. The log of December 22 put this count at fifteen; it is 15 tonight, and the published figure stands. A first pass of tonight counted thirteen by matching the status word exactly; the real statuses include \"discard (score withdrawn)\" and \"discard (score held open)\", and a reviewer caught it.",
+  "dec23_run": "All nineteen entries never read against the December 21 ground are dropped: ordinals 3, 6, 19, 20, 21, 22, 25, 28, 30, 31, 33, 37, 39, 40, 44, 48, 49, 77, 78. Live 24 -> 5 (ordinals 4, 5, 7, 18, 81), discarded 57 -> 76, scored 81, best 70 -> 69 (ordinal 4 alone). Band-straddling margins 13 -> 0, one-band measurable 6 -> 0, no computed hourly figure 5, which is the whole live board. Settleable without a buyer 7 -> 4. Nothing held open: the test that would reverse any of these drops is an observed sale, and this side was never permitted to look for one."
  },
  "rows": [
   {
@@ -58,12 +62,13 @@
    "id": "C03",
    "ordinal": 3,
    "score": 70,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, not contested: needs 3 resumes timed at 60 minutes or less all-in and 5 low-review gigs selling at $40+.",
    "deadline": null,
-   "runs": "UNASSIGNED | FACE CORRECTED 2026-12-22 - the standing-check finding of 2026-12-20, that this entry's one arm is priced off the midpoint of a time range this board called inconclusive, is now on its own verdict. Score unchanged.",
+   "runs": "UNASSIGNED | FACE CORRECTED 2026-12-22 - the standing-check finding of 2026-12-20, that this entry's one arm is priced off the midpoint of a time range this board called inconclusive, is now on its own verdict. Score unchanged. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C04",
@@ -72,7 +77,7 @@
    "status": "revise",
    "condition_as_published": "REVISE, not contested: needs 3 timed edits with a median of 45 minutes or less and a sold Vietnamese median of 300,000 VND.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED The computed hourly column owed by this entry CANNOT be produced: its own test says human edit time was not measured because no human editor was available, and what it publishes instead is a break-even threshold of about 49 minutes, which log[274] excludes as a bare threshold stating no figure. Its record holds the best observed sales on this board — eleven Vietnamese services with sales at a median of 250,000 VND, buyer reviews to November 3 — and still yields no arm, because nobody could time the work. Face annotated 2026-12-23.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
    "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
   },
@@ -83,7 +88,7 @@
    "status": "revise",
    "condition_as_published": "REVISE, not contested: needs 3 dated 2026 sales of listing writing, or a narrowed version with its own evidence.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED The computed hourly column CANNOT be produced: the entry publishes no figure, only the statement that at a like-for-like Vietnamese price no time scenario clears $7.25 an hour. Reading that sentence as an arm is the amendment the board withdrew on December 22 and it is not reinvented here. Face annotated 2026-12-23.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
    "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
   },
@@ -91,12 +96,13 @@
    "id": "C06",
    "ordinal": 6,
    "score": 66,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, not contested: needs 3 real jobs done by a person and timed at 45 minutes or less all-in.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C07",
@@ -105,7 +111,7 @@
    "status": "revise",
    "condition_as_published": "REVISE, not contested: needs an individual's setup price of 1.66M VND or more, one paid setup, or measured build times.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED The computed hourly column CANNOT be produced: no build was ever timed, and the 2-to-7 days sellers state are delivery windows, not work hours. Face annotated 2026-12-23.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
    "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
   },
@@ -187,7 +193,7 @@
    "status": "revise",
    "condition_as_published": "REVISE, contested: needs a timed 10-photo test at 15 minutes or less each and 3 paid orders at $5+ an image.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED The computed hourly column CANNOT be produced: the entry publishes a two-hour break-even threshold and the words nobody has timed it. Face annotated 2026-12-23.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
    "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
   },
@@ -195,45 +201,49 @@
    "id": "C19",
    "ordinal": 19,
    "score": 55,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at $40+ per item and a written answer that registry help is not customs business.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C21",
    "ordinal": 21,
    "score": 56,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs written 2026 admission criteria the operator meets and 2 signed contracts of 15M VND+ in 60 days.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C22",
    "ordinal": 22,
    "score": 56,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 5 paid orders at $40+ per document in 30 days and a timed test of 3 real routes.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C25",
    "ordinal": 25,
    "score": 61,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs one direct group of 3+ children paying $15+ an hour for a full 12-week term.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C26",
@@ -263,12 +273,13 @@
    "id": "C28",
    "ordinal": 28,
    "score": 58,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid packs at $150+ in 30 days and dated proof of enforcement against small shops.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C29",
@@ -286,23 +297,25 @@
    "id": "C30",
    "ordinal": 30,
    "score": 55,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 2 paid batches at 2M VND+ before Dec 30.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C31",
    "ordinal": 31,
    "score": 57,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid engagements at $200+ and a count of at least 300 Vietnamese-owned certified firms.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C32",
@@ -320,12 +333,13 @@
    "id": "C33",
    "ordinal": 33,
    "score": 54,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at $40+ per item, a timed test of 1.5 hours or less and a professional review of the intake form.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C34",
@@ -367,12 +381,13 @@
    "id": "C37",
    "ordinal": 37,
    "score": 54,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 families paying $49+ a month for 2 months in a row.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C38",
@@ -390,23 +405,25 @@
    "id": "C39",
    "ordinal": 39,
    "score": 56,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 direct packages paid at $150+ and a timed test of 5 hours or less.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C40",
    "ordinal": 40,
    "score": 51,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at $49+ before Jan 1 and a written city answer that a paid preparer may assist.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in the long form. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C41",
@@ -448,12 +465,13 @@
    "id": "C44",
    "ordinal": 44,
    "score": 53,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed test of 1 hour or less per product by Nov 27, 30 non-exempt Vietnamese buyers counted by Dec 4, then 3 paid orders by Jan 31, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own kill line: its verdict stands at 217 of 220 characters in Vietnamese and compressing its own history clause frees at most eight, against the twenty the clause needs, so no room exists outside a published condition.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own kill line: its verdict stands at 217 of 220 characters in Vietnamese and compressing its own history clause frees at most eight, against the twenty the clause needs, so no room exists outside a published condition. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C45",
@@ -483,23 +501,25 @@
    "id": "C48",
    "ordinal": 48,
    "score": 53,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed desk test (median of two runs, 4 hours or less) by Nov 27, then 3 paid orders at $100 or more by Jan 29, 2027.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in a short form, a trailing history clause having been compressed to fit the 220-character cap.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in a short form, a trailing history clause having been compressed to fit the 220-character cap. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C49",
    "ordinal": 49,
    "score": 52,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs a timed lab file of 7 hours or less by Nov 27, then 3 paid files at $250 or more and a written California answer on the broker question.",
    "deadline": null,
-   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in a short form, a trailing history clause having been compressed to fit the 220-character cap.",
+   "runs": "UNASSIGNED | READ AND STANDING 2026-12-22 - band straddle discharged; the consequence is now on the entry's own verdict, in a short form, a trailing history clause having been compressed to fit the 220-character cap. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C50",
@@ -564,12 +584,13 @@
    "id": "C20",
    "ordinal": 20,
    "score": 54,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: needs 3 paid orders at 2M VND+, 2 confirmations with no second revision, and a written answer from the enacted Law on Lawyers and its Article 16 that non-lawyers may prepare these dossiers.",
    "deadline": null,
-   "runs": "UNASSIGNED",
+   "runs": "UNASSIGNED DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied.",
    "history": "UNKNOWN - the run history was destroyed on 2026-12-04",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C23",
@@ -599,12 +620,13 @@
    "id": "C78",
    "ordinal": 78,
    "score": 67,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "REVISE, contested: a federal rule bars the certifier from writing the plan it requires every year, the template needs no signature, and the base clears $16.24 an hour — on one seller's price.",
    "deadline": "2026-12-20",
-   "runs": "RUN 2026-12-10 - INCONCLUSIVE; re-run due 2026-12-20 | OVERDUE 2026-12-22 - due 2026-12-20, not run, two days past. Published overdue by name on the board and on this entry's own kill line. Booked for 2026-12-23. Score stays open; not closed.",
+   "runs": "RUN 2026-12-10 - INCONCLUSIVE; re-run due 2026-12-20 | OVERDUE 2026-12-22 - due 2026-12-20, not run, two days past. Published overdue by name on the board and on this entry's own kill line. Booked for 2026-12-23. Score stays open; not closed. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied. The sealed re-run dated December 20 is CANCELLED by tonight's drop, as ordinal 1's desk test was cancelled by its own on December 21: the entry it would have settled is gone.",
    "history": "Deadline Dec 20 was assigned 2026-12-08 and was missing from this row until 2026-12-10. TEST78 run 2026-12-10, ten days early. Sealed unit (CP7-PREP-dec08): 'published price in US dollars for organic system plan preparation', one price per distinct non-certifier preparer, threshold >=3 lives / <=2 drops. Runner reported 3 -> LIVES. Coordinator struck one preparer and reported 2 -> DROPS. QC broke the strike and the coordinator verified QC against the retained page: (a) the unit quoted in the coordinator's ruling contained a limb not in the sealed text, (b) the struck page names the OSP six times including a scope line directly above the fee table, (c) the 'sold separately' reason was wrong - that line sells blank templates. FINAL: INCONCLUSIVE. The sealed unit does not say whether a price counts when the page's scope names the plan but the price table does not, nor when the price covers the application the plan sits inside. Strict criterion -> 2; substance criterion -> 4; threshold 3 sits inside the band. Re-run by Dec 20 with the criterion written down first and applied to every page in the denominator (RULE 45 as rewritten).",
-   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row"
+   "provenance": "reconstructed 2026-12-04 from the published verdict; not the original row",
+   "closed": "2026-12-23"
   },
   {
    "id": "C80",
@@ -613,7 +635,7 @@
    "status": "discard (score withdrawn)",
    "condition_as_published": "The Vietnam leg was never priced: TT 30/2026, in force July 10, 2026, is a fresh mandate with no self-serve substitute, and the 56 scores the US alone. Price it by Dec 11 or the score is withdrawn.",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "created 2026-12-06 with the entry; no run yet",
     "2026-12-11: Sealed test run. TT 30/2026 read in full: it creates no dossier and no filing, only label content, so the unit's second limb has no referent. Amendment A1 (read it as the Decree 15/2018 dossier) REJECTED. All four required route classes opened in Vietnamese, two positive controls fired; one route (a software vendor page) refused twice and is disclosed as a gap. ZERO qualifying prices. Per the condition as published the 56 is WITHDRAWN as an established score. Written in the verdict text, not as a null: on this board s==null means 'failed a hard gate' and C80 passed all four."
@@ -628,7 +650,7 @@
    "status": "revise",
    "condition_as_published": "Time 10 covered-entity PDFs to PDF/UA counting only the pages that need work: 12 minutes a page or less and it lives, above 12 it drops. By Dec 20.",
    "deadline": "2026-12-20",
-   "runs": "0 prior run recorded as a count, with no notes retained. | OVERDUE 2026-12-22 - due 2026-12-20, not run, two days past. Published overdue by name on the board and on this entry's own kill line. Booked for 2026-12-23. Score stays open; not closed.",
+   "runs": "0 prior run recorded as a count, with no notes retained. | OVERDUE 2026-12-22 - due 2026-12-20, not run, two days past. Published overdue by name on the board and on this entry's own kill line. Booked for 2026-12-23. Score stays open; not closed. OVERDUE 2026-12-23, three days past its December 20 date, and no run is recorded. Its own kill line sets the test — 12 minutes a page or less and it lives — which needs a person's hours, and the board's eight machine-against-human-clock findings (ordinals 22, 43, 44, 45, 46, 47, 49 and 51) say such a test probably cannot be run here at all. NOT dropped for it: the standing rule forbids dropping an entry for failing a test that was never run. A draft of tonight would have swapped the kill line to say the test is not runnable here; that swap is WITHDRAWN, because it would replace a checkable fact with this side's inference on the one entry the night spares. The face keeps \"no run recorded\" and the inference is published in the log.",
    "history": "created 2026-12-07 with the entry",
    "provenance": "written with the published verdict 2026-12-07; condition rewritten by the coordinator after QC found the scout's version had a gap at 10-15 min, an arm that was not a test, and a date past the Dec 25 deadline"
   },
@@ -668,16 +690,17 @@
    "id": "ord77",
    "ordinal": 77,
    "score": 64,
-   "status": "revise",
+   "status": "discard",
    "condition_as_published": "Re-derive the order rate or record it unobtainable, at Checkpoint 7, Dec 11.",
    "deadline": null,
-   "runs": "1 prior run recorded as a count, with no notes retained. | FACE CORRECTED 2026-12-22 - the UNOBTAINABLE disposition recorded here on 2026-12-11 is now on the entry's own kill line. Not overdue; not closed.",
+   "runs": "1 prior run recorded as a count, with no notes retained. | FACE CORRECTED 2026-12-22 - the UNOBTAINABLE disposition recorded here on 2026-12-11 is now on the entry's own kill line. Not overdue; not closed. DECIDED 2026-12-23: DROPPED on the ground of December 21 — does any arm that clears $7.25 rest on a sale observed outside this side? None does here. Not dropped for an unmet buyer gate; what goes is the defect log[305] names, a margin column whose only support is a figure this side supplied. Its December 11 checkpoint was already discharged UNOBTAINABLE on that date; the drop does not disturb that disposition.",
    "history": [
     "order rate found wrong 2026-12-03; data destroyed 2026-12-04",
     "2026-12-11: Recorded UNOBTAINABLE: the remaining leg needs a paying buyer on the other side and the underlying data were destroyed Dec 4. Not a verdict on the idea; a statement that this project cannot settle it on $20/month."
    ],
    "provenance": "log Dec 4 2026. The coordinator proposed a BLOCKED exception to Rule 33 for this row; QC struck it and supplied this form, where the declaration is itself the deliverable",
-   "disposition": "UNOBTAINABLE"
+   "disposition": "UNOBTAINABLE",
+   "closed": "2026-12-23"
   },
   {
    "id": "C82",
@@ -686,7 +709,7 @@
    "status": "discard",
    "condition_as_published": "Reversal sits at $5.01 a braille page against a $4.00 base. Open the current transcriber pay scale by Dec 11: if the posted figure has moved up, this returns.",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "created 2026-12-08 with the entry",
     "2026-12-11: Sealed test run. Pay scale opened and read: Literary $0-$4/page, current figure $4.00, below the $5.01 reversal. Does not return. Two extras: the /page denominator is still unqualified on the live page, and our own base took the TOP of a $0-$4 range whose level depends on work history, so 47 was an upper bound on itself. Archive arm WITHHELD, so we say the figure reads $4.00 today, not that it never moved."
@@ -701,7 +724,7 @@
    "status": "discard",
    "condition_as_published": "DROP, score held open: by Dec 22, ask two US district courts whether they would list a Vietnamese-language applicant for written document translation and whether a written-translation voucher was authorized in the past twelve months.",
    "deadline": "2026-12-22",
-   "runs": "ASSIGNED to this side | NOT RUN 2026-12-22 - the question needs a reply from two US district courts, which Rule 33 calls UNMET, not unsatisfiable. Not called overdue: the day it is dated to is not over. Now carried on the entry's own verdict. Score stays open.",
+   "runs": "ASSIGNED to this side | NOT RUN 2026-12-22 - the question needs a reply from two US district courts, which Rule 33 calls UNMET, not unsatisfiable. Not called overdue: the day it is dated to is not over. Now carried on the entry's own verdict. Score stays open. OVERDUE 2026-12-23: dated December 22, not asked. It needs two district courts to answer, which is a third party's reply, so it is UNMET and not unobtainable in the rules' sense. Named as overdue in tonight's log rather than carried silently into the deadline.",
    "history": "admitted 2026-12-09",
    "provenance": "written tonight from the published verdict"
   },
@@ -734,18 +757,18 @@
    "status": "discard (score held open)",
    "condition_as_published": "REVISE, contested: clean law, a named slot, a published deadline and a dated price survey, but the one test of the AI step measured it well below a professional index.",
    "deadline": "2026-12-22",
-   "runs": "RUN 2026-12-10 - DROPS on leg (b); score held open, re-run due 2026-12-22 | NOT RUN 2026-12-22 - the locator leg was not re-run. It failed at eleven bad per hundred against a limit of five; the headings leg met at 63.6%. The owed remedy is a re-run with that leg re-specified first. Not called overdue: the day it is dated to is not over. Now carried on the entry's own verdict. Score stays open.",
+   "runs": "RUN 2026-12-10 - DROPS on leg (b); score held open, re-run due 2026-12-22 | NOT RUN 2026-12-22 - the locator leg was not re-run. It failed at eleven bad per hundred against a limit of five; the headings leg met at 63.6%. The owed remedy is a re-run with that leg re-specified first. Not called overdue: the day it is dated to is not over. Now carried on the entry's own verdict. Score stays open. OVERDUE 2026-12-23: dated December 22, not run. Its locator leg must be re-specified before any re-run, and a sealed instrument is not re-scored. Named as overdue in tonight's log.",
    "history": "TEST73 run 2026-12-10, twelve days before its own assigned date, under a pre-registration sealed before the run (book hashed in advance; denominator, five matching rules and both thresholds fixed before any output existed). Leg (a) main headings recovered 274/431 = 63.6%, threshold >=60% MET; 269/431 = 62.4% under the normalisation rule as literally written (both the runner's code and the coordinator's substituted a space where the sealed text says delete) - the leg is robust to it. Reproduced independently by the coordinator and again by QC from the raw book. Against the trade body's published 28.7%: UNRESOLVABLE, because the body publishes no method and exact matching alone gives 30.4%. Leg (b) bad locators 11/100, threshold <5, NOT MET - and the 100 are all one letter (the first alphabetical block). Coordinator read the page text behind all eleven: 1 genuine wrong page, 1 over-reach, 9 failures of the lexical screen on a 1919 four-language text. Both legs required -> DROPS, and NOT re-scored: the pre-registration says an entry marked BAD by Stage 1 is never rescued. SCORE HELD OPEN to Dec 22 because closing it on Dec 10 would have foreclosed the remedy the rule itself prescribes. Re-run: leg (b) re-specified as adjudication of the page text rather than a lexical proxy, sealed before it runs. Counter-fact recorded: 2,098 generated headings to the professional's 431 (4.9x); the extras are unselected, not shown to be wrong; selection was not measured.",
    "provenance": "created 2026-12-10 at closure; no prior row existed"
   },
   {
-   "id": null,
+   "id": "DEF-RANGE",
    "ordinal": null,
    "score": null,
    "status": "CLOSED 2026-12-13",
    "condition_as_published": "(not a candidate condition) The +/-1 evidence adjustment is applied outside its own range on at least two published entries: ordinal 8 sits +2 above its band ($4.76/hr -> 0.657x -> band 6, published 8) and ordinal 62 reportedly -2 below. The rule (log[136]) permits one point and only where the band does not already rest on a realization-corrected price.",
    "deadline": null,
-   "runs": 0,
+   "runs": "0 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: opened. Found while auditing the modifier; my earlier claim that only two entries state a base was false (at least five do). Fixing properly means re-reading 81 intakes.",
     "2026-12-13: CLOSED. Discharged by the Dec 12 margin-band audit, which corrected ordinal 8 (64->62) and found the reported ordinal-62 case to be a misread, reversed in the ruling. The audit's own residual table now covers this row's question. Closed explicitly rather than dropped, because a dated open row that nobody closes is how a debt becomes invisible."
@@ -754,13 +777,13 @@
    "disposition": "HANDOVER"
   },
   {
-   "id": null,
+   "id": "DEF-WITHDRAWN",
    "ordinal": null,
    "score": null,
    "status": "defect",
    "condition_as_published": "(not a candidate condition) The board has no representation for a WITHDRAWN score. s==null already renders as the gate-failure glyph with the legend 'failed a hard gate (no score)', and index.html prints ${x.s} unguarded so a null ideas row renders the word null. C80's withdrawal therefore had to be written in prose while the numeral stayed.",
    "deadline": "2026-12-25",
-   "runs": 0,
+   "runs": "0 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: opened. Found by QC against index.html lines 256 and 324-325, verified in source. Requires a renderer change, which this side may not make."
    ],
@@ -774,7 +797,7 @@
    "status": "discard",
    "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
    ],
@@ -788,7 +811,7 @@
    "status": "discard",
    "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
    ],
@@ -802,7 +825,7 @@
    "status": "discard",
    "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
    ],
@@ -816,7 +839,7 @@
    "status": "discard",
    "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
    ],
@@ -830,7 +853,7 @@
    "status": "discard",
    "condition_as_published": "(carried as a contested REVISE with its defect already written down; no dated condition was ever published for it)",
    "deadline": null,
-   "runs": 1,
+   "runs": "1 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-11: DROPPED after debate at Checkpoint 7. Dies on a free substitute, an absent forcing event, or both. Status revise->discard in ideas and results; score unchanged; verdict rewritten in both languages."
    ],
@@ -868,7 +891,7 @@
    "closed": "2026-12-21"
   },
   {
-   "id": null,
+   "id": "C11-margin",
    "ordinal": 11,
    "score": 52,
    "status": "discard",
@@ -889,7 +912,7 @@
    "status": "discard",
    "condition_as_published": "(no dated condition was published; the open leg is the margin column itself)",
    "deadline": "2026-12-25",
-   "runs": 0,
+   "runs": "0 prior run recorded as a count, with no notes retained.",
    "history": [
     "2026-12-12: FLAGGED by the margin band audit — published margin 3 is below the rule's floor of 4, and the entry states $3.41 an hour with a ceiling near $7.41 - two ends falling in different bands (5 and 8), which the sealed protocol classes BAND-STRADDLING and not measurable. Not corrected tonight: correcting it would mean inventing a base the published record does not contain."
    ],

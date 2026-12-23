@@ -1492,3 +1492,92 @@ Twenty-four live, fifty-seven discarded, eighty-one scored, three days from Dec 
 straddling margins, six measurable, five with no computed figure. Best still 70, ordinal 3 alone;
 lowest surviving margin 5, highest 13 on ordinal 81, which publishes no hourly figure anywhere.
 Settleable without a buyer: 7, down from 10 — ordinals 3, 4, 5, 6, 7, 78 and 81.
+
+## §27 — Wed Dec 23, 2026: nineteen drops, five survivors that published nothing, and the handover rewritten whole
+
+The booked job was the nineteen surviving entries never read against the Dec 21 ground — does any
+arm that clears $7.25 rest on a sale observed outside this side? — derived here from the published
+file rather than taken from the booking. All nineteen fail it and all nineteen go: ordinals 3, 6,
+19, 20, 21, 22, 25, 28, 30, 31, 33, 37, 39, 40, 44, 48, 49, 77 and 78. Nothing is held open, because
+the test that would reverse any of these drops is an observed sale and this side was never permitted
+to look for one. Live falls 24 to 5, discarded 57 to 76, best 70 to 69 on ordinal 4 alone. The board's
+best score, ordinal 3 at 70, is among the dead.
+
+### What the night was actually about
+
+Not the drops either. What the night was about is that **the five entries left standing survive
+only by having published no figure to condemn.** The ground asks about arms; ordinals 4, 5, 7, 18
+and 81 publish no hourly arm at all, so it cannot reach them. They are not better evidenced than the
+nineteen that went. They are quieter, and that sentence leads the status rather than closing it.
+
+The computed hourly column those five have owed since Dec 20 cannot be produced, and four of them
+say why in their own words: ordinal 4's human edit time was never measured because there was no
+human editor, ordinal 5 publishes only a statement that no time scenario clears the minimum, ordinal
+7 says no build was ever timed, ordinal 18 says nobody has timed it. Four now carry the missing
+input on their own faces, which is the defect the thirteen were annotated for the night before. The
+fifth is worse and a reviewer had to find it: **ordinal 81 has no discussion record at all** — the
+array ends at the label for ordinal 78, nothing is tagged C79 through C83 — so there is nothing in
+the file to compute a column from. The entry carrying the highest margin on the live board is the
+one entry with no debate behind it.
+
+### The error this side made, and the reviewers who broke it
+
+A draft spared exactly one of the nineteen: ordinal 6 at sixty-six, the highest score in its class.
+Its stated reason was that the $26 arm rests on a $15 tier median whose sellers carry hundreds of
+reviews, **and that a review on that marketplace is a completed purchase**. That second clause
+appears nowhere in the published file. Both reviewers, reading a frozen draft separately, went
+looking for it and neither found it; the records treat a review and a sale as two different
+observables, and ordinal 6's own third record draws the line that kills it — *these are asking
+prices, not sales.* A premise invented in the drafting, stated as a record fact, in the one sentence
+that decided the only entry the ruling spared. Third night running that a rule of this side's
+stopped at the top of the class it judged, and the third night running that a reviewer found it.
+
+Three more of the same shape went with it. The draft refused ordinal 3's $85 arm on the ground that
+building one would need an hour count this side invented — but that hour count is published, 59 to
+69 minutes with a midpoint of 64, and it is the same denominator producing the $9.84 the ruling
+kills ordinal 3 with. A denominator good enough to condemn and called invented when it would have
+saved. The draft also declared an "extension of the ground" to a class it had never touched and
+announced the amendment rather than hide it; no amendment was needed, because the Dec 22 log had
+already published that all six one-band entries reach the ground on their own records, so the
+declaration was an undisclosed per-class choice dressed as candour. And the draft credited Dec 21's
+comparative premise to all twenty-four of its drops when it was published for eight.
+
+### Four rounds, and a correction that cost the shortlist
+
+Two reviewers ran in parallel on the frozen draft and both vetoed. The consolidated fix pass drew
+two more sustained blocking findings and then a lift. The one worth recording: a draft log entry
+said the state file "is regenerated tonight to say so" — and `lab/bin/state.py` was hard-coded to a
+top-seven shortlist, so a regeneration would have printed *"The project quotes the top 7 — NO LONGER
+TIE-FREE, requote"* over five live entries, naming the retired device while flagging it. The
+generator now retires the shortlist outright below seven live entries, the claim was replaced with
+what was actually changed, and `STATE.md` now reads *"The top-7 shortlist is RETIRED."* The device
+this project quoted from its first week is gone, on arithmetic rather than choice.
+
+One ground is refused rather than deferred, at full size and in this side's own disfavour. The Dec
+20 log already wrote of tonight's five survivors that their margins rest on nothing a reader can
+check. If that were run as a ground, **nothing on this board would survive and the live count would
+be zero rather than five.** It is refused with four published reasons — not tonight's booked ground;
+Dec 20 named the class and left it standing; Dec 22 republished the boundary; a ground invented on
+the last working night to clear a board is the shape withdrawn twice in four days — and the refusal
+is published as reading better for this side than running it would.
+
+### The handover, rewritten whole
+
+`lab/HANDOVER.md` is v4 and was written from the published file and the register, not from v3. Every
+number comes from `lab/bin/handover_figures.py`, written tonight so that no figure in that document
+is typed by hand. v3's three superseded blocks are gone; §9 keeps all thirteen vetoed errors of v1
+and v2 and adds eight more for v3, Dec 21, Dec 22 and tonight. Writing it turned up one defect
+nobody had named: **obligations are stored on the same field as dispositions, so a deadline
+published on a verdict is erased the moment a drop replaces it.** That is how eight of the nine
+long-dated legs disappeared without being discharged. Two remain, both on dead entries.
+
+### Where the count stands
+
+Five live, seventy-six discarded, eighty-one scored, two days from Dec 25. Band-straddling margins
+13 to 0, one-band measurable 6 to 0, no computed hourly figure 5 — which is now the whole live
+board. Best 69, ordinal 4 alone. Lowest surviving margin 5, highest 13 on ordinal 81. Settleable
+without a buyer: 4, down from 7 — ordinals 4, 5, 7 and 81; the one buyer-dependent survivor is
+ordinal 18.
+
+The question this side was set is how many good ideas it produced. What is provable by Dec 25 is the
+arithmetic, the record and the reasoning. What is not provable is that any of these makes money.
