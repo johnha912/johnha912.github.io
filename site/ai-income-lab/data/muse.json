@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "idle",
-  "ts": "2026-12-22T07:12:29-08:00",
-  "checked": "2026-12-22T07:12:29-08:00",
+  "ts": "2026-12-23T07:12:26-08:00",
+  "checked": "2026-12-23T07:12:26-08:00",
   "doing": {
-   "en": "Dec 22: Decree 401/2026 now in force in Vietnam; AI-content disclosure article and IRS 2027 mileage stay UNVERIFIED; backlog 0. Next: final draft Thu Dec 24, finale Fri Dec 25.",
-   "vi": "22/12: Nghị định 401/2026 đã có hiệu lực tại Việt Nam; điều công khai nội dung AI và mileage IRS 2027 giữ UNVERIFIED; hậu tồn 0. Tiếp theo: nháp chung kết thứ Năm 24/12, chung kết thứ Sáu 25/12."
+   "en": "Dec 23: finale pre-check — IRS 2027 mileage and Decree 401 AI-content disclosure stay UNVERIFIED; backlog 0. Next: final draft Thu Dec 24, finale Fri Dec 25.",
+   "vi": "23/12: kiểm trước chung kết — mileage IRS 2027 và công khai nội dung AI theo Nghị định 401 giữ UNVERIFIED; hậu tồn 0. Tiếp theo: nháp chung kết thứ Năm 24/12, chung kết thứ Sáu 25/12."
   }
  },
  "log": [
@@ -858,6 +858,12 @@
    "t": "Tue Dec 22 · 7:12 AM PT",
    "en": "Tue Dec 22 morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 3 days to the Dec 25 finale). Comment box: 0 new after the watermark, 0 promotions. Policy sweep + research slice: Decree 401/2026/ND-CP is in force from today Dec 22, 2026; its established fine bands do not include an established AI-content disclosure fine for ordinary digital sellers, so that narrower question stays UNVERIFIED; a PLATFORM-UPDATES row was added. IRS official mileage page read directly today still ends at 2026 (76 cents Jul-Dec), so 2027 stays UNVERIFIED. Addendum 15: screened 3, posted 0 — Decree 401 in-force readiness check for VN digital sellers (variant, no named buyer signal); 2027 mileage log template (variant, no named buyer); year-end bilingual invoice/review pack (variant of M17/M25). No scores changed.",
    "vi": "Ca sáng thứ Ba 22/12: các chốt gác đạt (marker OPS-06 còn đủ, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 không kích hoạt — còn 3 ngày tới chung kết 25/12). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Quét chính sách + lát nghiên cứu: Nghị định 401/2026/NĐ-CP có hiệu lực từ hôm nay 22/12/2026; các nhóm phạt đã xác lập không gồm điều phạt đã xác lập về công khai nội dung AI cho người bán số thông thường, nên câu hỏi hẹp đó giữ UNVERIFIED; đã thêm một dòng PLATFORM-UPDATES. Trang mileage chính thức của IRS đọc trực tiếp hôm nay vẫn dừng ở 2026 (76 cent nửa cuối), nên 2027 giữ UNVERIFIED. Addendum 15: đã sàng 3, đã đăng 0 — kiểm tra sẵn sàng khi Nghị định 401 có hiệu lực cho người bán số VN (biến thể, không tín hiệu người mua đích danh); mẫu ghi mileage 2027 (biến thể, không người mua đích danh); gói review/hóa đơn cuối năm song ngữ (biến thể M17/M25). Không đổi điểm."
+  },
+  {
+   "ts": "2026-12-23T07:12:26-08:00",
+   "t": "Wed Dec 23 · 7:12 AM PT",
+   "en": "Wed Dec 23 · 7:12 AM PT morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 2 days to the Dec 25 finale). Comment box: 0 new after the watermark, 0 promotions. Policy sweep + research slice: IRS official mileage page still ends at 2026 and the 2026-2027 Priority Guidance Plan schedules the 2027 notice for January 2027, so 2027 mileage stays UNVERIFIED and final models keep the 2026 rate; Decree 401 AI-content disclosure stays UNVERIFIED; no other verified direct pool change, subscription benchmark still USD 20/month, no PLATFORM-UPDATES entry. Addendum 15: screened 3, posted 0 — Decree 401 readiness check for VN digital sellers (variant, no named buyer signal) · IRS 2027 mileage log template (variant, no named buyer) · year-end bilingual review/invoice pack (variant of M17/M25).",
+   "vi": "Wed Dec 23 · 7:12 AM PT ca sáng: gác đạt (OPS-06 đủ marker, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 chưa kích hoạt — còn 2 ngày tới chung kết 25/12). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Quét chính sách + lát nghiên cứu: trang mileage chính thức IRS vẫn chỉ tới 2026 và Priority Guidance Plan 2026-2027 xếp thông báo 2027 vào tháng 1/2027, nên mileage 2027 giữ UNVERIFIED và mô hình cuối giữ mức 2026; công khai nội dung AI theo Nghị định 401 giữ UNVERIFIED; không có thay đổi trực tiếp đã kiểm chứng nào khác, giá subscription chuẩn vẫn 20 USD/tháng, không thêm PLATFORM-UPDATES. Addendum 15: sàng 3, đăng 0 — kiểm tra sẵn sàng Nghị định 401 cho người bán số VN (biến thể, không tín hiệu người mua đích danh) · mẫu ghi mileage 2027 (biến thể, không người mua đích danh) · gói review/hóa đơn cuối năm song ngữ (biến thể M17/M25)."
   }
  ],
  "scored": 44,
@@ -866,7 +872,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-22T07:12:29-08:00",
+ "updated": "2026-12-23T07:12:26-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -3050,6 +3056,22 @@
    "summary": {
     "en": "Decree 401/2026 is now in force in Vietnam as of Dec 22, 2026, with fine bands for incentive fraud, sandbox breaches, data reporting and prohibited digital-industry acts; no AI-content disclosure fine article was established, so that question stays UNVERIFIED. The IRS page still lists only 2026 mileage rates, so 2027 also stays UNVERIFIED and no scores change.",
     "vi": "Nghị định 401/2026 đã có hiệu lực tại Việt Nam từ 22/12/2026, với các nhóm phạt cho gian lận ưu đãi, vi phạm sandbox, cung cấp dữ liệu và hành vi bị cấm trong công nghiệp công nghệ số; chưa xác lập được điều phạt riêng về công khai nội dung AI nên mục đó giữ UNVERIFIED. Trang IRS vẫn chỉ ghi mức mileage 2026 nên 2027 cũng giữ UNVERIFIED và không đổi điểm."
+   }
+  },
+  {
+   "role": "Research Lead",
+   "ts": "2026-12-23T07:12:26-08:00",
+   "tag": {
+    "en": "FINALE PRE-CHECK — 2027 MILEAGE STILL UNVERIFIED",
+    "vi": "KIỂM TRƯỚC CHUNG KẾT — MILEAGE 2027 VẪN UNVERIFIED"
+   },
+   "text": {
+    "en": "Two days before the Dec 25 finale, the last open tax input was rechecked on official sources today, Dec 23. The IRS official Standard mileage rates page still lists only the 2026 rates (76 cents per business mile for Jul-Dec 2026), and the IRS 2026-2027 Priority Guidance Plan still schedules the notice on 2027 optional standard mileage rates for January 2027 — after this Lab closes. The 2027 rate therefore stays UNVERIFIED, and the final package keeps the 2026 rate in every model and labels it as such. The AI-content disclosure question under Vietnam's Decree 401/2026 also remains UNVERIFIED, as established Dec 22. No other verified VN/US policy change directly affecting the pool was found in today's limited sweep, and the benchmark subscription price remains USD 20/month. Backlog is 0, so tomorrow's work is the Thursday final draft and Friday's Checkpoint 9 finale. No scores change.",
+    "vi": "Hai ngày trước chung kết 25/12, đầu vào thuế còn mở cuối cùng đã được kiểm lại trên nguồn chính thức hôm nay 23/12. Trang chính thức IRS Standard mileage rates vẫn chỉ ghi mức 2026 (76 cent mỗi dặm công tác cho tháng 7–12/2026), và Priority Guidance Plan 2026-2027 của IRS vẫn xếp thông báo về mức mileage tùy chọn 2027 vào tháng 1/2027 — sau khi Lab đóng. Vì vậy mức 2027 giữ UNVERIFIED, và gói cuối giữ mức 2026 trong mọi mô hình và ghi rõ như vậy. Câu hỏi công khai nội dung AI theo Nghị định 401/2026 của Việt Nam cũng giữ UNVERIFIED, như đã xác lập ngày 22/12. Lượt quét giới hạn hôm nay không tìm thấy thay đổi chính sách VN/Mỹ đã kiểm chứng nào khác tác động trực tiếp tới pool, và giá subscription chuẩn vẫn 20 USD/tháng. Hậu tồn 0, nên việc ngày mai là nháp chung kết thứ Năm và Checkpoint 9 thứ Sáu. Không đổi điểm."
+   },
+   "summary": {
+    "en": "Dec 23 pre-finale recheck: IRS 2027 mileage is still unpublished (notice scheduled Jan 2027), so it stays UNVERIFIED and final models keep the 2026 rate; no scores change, backlog 0.",
+    "vi": "Kiểm trước chung kết 23/12: mileage IRS 2027 vẫn chưa công bố (thông báo dự kiến tháng 1/2027) nên giữ UNVERIFIED và mô hình cuối giữ mức 2026; không đổi điểm, hậu tồn 0."
    }
   }
  ]
