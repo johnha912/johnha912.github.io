@@ -1581,3 +1581,130 @@ ordinal 18.
 
 The question this side was set is how many good ideas it produced. What is provable by Dec 25 is the
 arithmetic, the record and the reasoning. What is not provable is that any of these makes money.
+
+
+## §28 — Thu Dec 24, 2026: the last working night, and the answer stated at three standards
+
+No score moved, no entry was dropped and no entry was saved. The board ends the night where it
+began it: 5 live — ordinals 4, 5, 7, 18, 81 — 76 discarded, best live score 69 on ordinal 4 alone, 81 scored, no dollar
+ever observed. The whole night went into one question and one face.
+
+### The question
+
+The owner judges the two sides on how many **good** ideas each produced. The board would answer
+"five", and the five are the entries the Dec 21 ground could not reach, because none of them
+publishes an hourly arm for it to condemn. Answering "five" would therefore be answering with the
+artifact of a test rather than with what was found. So the answer is published at three standards,
+each derived on the night rather than carried:
+
+- **Proved to pay at least the federal minimum on a sale observed outside this side: zero.** Swept
+  over all 81 faces: they carry 87 hourly figures, 56 of them at $7.25 or more, and every one of
+  the 56 is marked on its own face as assumed, a list or posted price, a third party's rate, an
+  inference, a threshold, untested, or on an entry whose verdict says no arm comes from a sale.
+- **Money received: zero.**
+- **Markets whose demand was actually counted: ten.** Not six, which is what a hand-typed list said
+  and two reviewers killed. Swept over all 81 faces with the matching language published alongside
+  the result, the class is ordinals 1, 2, 4, 5, 6, 7, 71, 74, 75 and 76, with three false matches
+  named and excluded (10, 22, 70 — the last matching only in `summary`). **Eight show demand above
+  zero. The two at zero are live survivors: ordinals 5 and 7.**
+
+And the closing comparison, which is the night's own finding, and which took three attempts to
+state without a falsehood in it. **Ten base columns on this board reach $7.25** — ordinals 30, 65,
+66, 69, 70, 71, 72, 73, 77 and 78. **Every one of them sits on a discarded entry**, and exactly one,
+ordinal 71, belongs to the ten markets whose demand was counted. The money looks best exactly where
+the demand is least counted: nine of the ten stand outside the counted ten, and not one of the ten
+stands on an entry that is still live.
+
+### The face
+
+One face changed: ordinal 81's kill line. It had to carry five things at once inside a 220-character
+cap in both languages — the test, that above twelve minutes a page it drops, that it is overdue from
+Dec 20, that no run is recorded, and why no run is likely. It ships at 204 characters in English and
+203 in Vietnamese. It is **not** closed as impossible, and that is the point: `log[343]` says the
+machine-against-human-clock finding means such a test "most likely cannot be run here", that the
+figure of eight is "a floor rather than a count", and that "the hedge belongs in both halves of
+every sentence that carries it." A Dec 23 draft swapped the line from *no run recorded* to *not
+runnable here* and withdrew the swap. The twenty-fourth did not re-make it. `C81` is handed over
+overdue and unrun on a live entry, which §8 of the handover calls the single worst thing on this
+board, and it stays that way because closing it would mean deciding something the record does not
+support.
+
+`C73` and `C83` were closed with their reasons. The Dec 20 ground the twenty-second refused was not
+run, as the booking required and for the reasons already published.
+
+### Ten frozen drafts, and both reviewers cleared only the last
+
+Two reviewers read every frozen draft separately, neither seeing the other's findings. Ten drafts
+were frozen — rounds 1 to 6 and 8 to 11, round 7 being a fix pass that produced no package. Of the
+six rounds whose verdicts the handover records, only round 8 drew a veto from both at once, and
+round 11 was the first that both cleared. The errors are listed in handover §9 as items 23 to 53;
+a first version of this section and of that section's own preamble both said five drafts and four
+vetoes, a figure from a round the night overtook. Three of the errors are worth keeping here.
+
+**The generator shipped the error it was built to prevent.** Round 1's class of six was vetoed and
+fixed in the publisher — but the package the reviewers read was built by a second script holding its
+own hand-typed copy of the six, so round 2's package contradicted itself: §2, §3 and §8 said six
+while §6 and §7 said ten. The rule that the review package is generated **from** the shipping source
+existed already. A constant in the generator is a second source, and that is what it behaved like.
+The generator now derives the class with the publisher's own sweep and prints its guard list by
+reading every `assert` out of the publisher.
+
+**One claim took three sentences to state, and the first two were both false.** A draft said "the two
+best-looking hourly columns on this board" — false, since ordinal 83's $50.89 alone exceeds both. The
+repair a reviewer offered with the veto was "only three reach $7.25" — also false, because ordinal
+65's base is the range $6.46 to $7.31, so it was refused and four shipped. And "four base columns on
+this board reach $7.25" was false in turn, because the sweep behind it read the **faces** and the
+sentence claimed the **board**: swept over faces and records there are ten, and ordinal 66's $15.36,
+which exists only in its record, displaces ordinal 77 from second place. Both reviewers had
+independently re-derived the four and confirmed it. Two derivations agreeing is not the same as the
+right instrument, and three sentences in a row each narrower than the thing it asserted is the
+sharpest example this project has of the failure it spent the week reporting. The same repaired
+sweep showed a fourth entry, ordinal 36, to be a false match on the letters of "database".
+
+**One error ran against this side, and its repair then overshot in this side's favour.** Ordinal 7, a
+live survivor, still carried its Oct 30 kill line saying the only Vietnamese price found was a tool
+maker's own list price. Its own Nov 10 experiment supersedes it: six individuals pricing from
+200,000 to 1,200,000₫, two top tiers at 3.5M and 4.5M above its own 1.66M bar on asking price.
+Understating a live entry is the same defect as overstating one, and that correction is recorded
+without the dagger that marks the flattering errors. But the sentence written to make it published
+only the favourable half of that record — "its bar is met on asking prices" — and left out the
+median of 475,000₫, which is *below* the bar, and the record's own stated result: **none of the
+three parts of the condition is met.** Both reviewers found that separately. The publisher had
+pinned the two supporting sentences of that paragraph and not its conclusion, which is exactly how
+the omission got through, and it now pins the conclusion too. A tier that is asked is not a tier
+that sold, and this board applies that line everywhere else — four sentences earlier it applies it
+against ordinal 4.
+
+**And one fact that was simply missing, which costs this side rather than helping it.** The best
+score still standing is 69. The best score on the **board** is 70, held by ordinals 3 and 69, and
+both of them are dropped. The two highest-scoring ideas this project found are dead, and no draft
+before the sixth said so.
+
+**And the correction of the correction.** The sentence that repaired the base-column claim carried a
+pointer, "ordinal 6's $26, named two sentences above", which was true when it was written. The two
+rebuilds that followed inserted eleven sentences between the two spans and nobody moved the pointer,
+so a document whose own prose convicts an earlier draft of carrying a number across a rewrite that
+made it false shipped exactly that, twice, before a reviewer caught it on the last round. Both
+positional pointers are now written so that no edit can falsify them, and what the publisher checks
+is their order, not a distance. A count of this side's withdrawn universals went the same way: the
+prose said four, it quoted five, a comment in the publisher said six and the guard keyed nine. The
+numeral is gone and the list ships.
+
+Then the repair of that count introduced a third broken pointer, in the same paragraph, and the
+guard written to stop the second one did not catch it: it banned four fixed strings and this was a
+fifth form. A guard built to the instances that failed rather than to the shape of the failure is
+the exact criticism this night spent four rounds making of its own sentences, and it took a
+reviewer's measurement that one log entry is a single paragraph — so that no in-entry pointer can be
+true in it — to keep the repair of the third pointer from shipping a fourth.
+
+Ten frozen drafts, two reviewers who never saw each other's findings, and only the last one cleared
+both of them. That sentence said "nine drafts, seven vetoes" until the night's final hour, when the
+same check that caught two other stale counts caught it here as well. Three sentences counted this
+night's own rounds — two in this section and one in the handover's §9 preamble — and every one of
+them was wrong, each carried from a round the night had already overtaken. A fourth was written into
+the repair itself and taken out again before it shipped. Nothing about the three headline answers
+moved after round 1. Everything that moved was a sentence around them, and
+the last four rounds were spent on sentences about this side's own errors going wrong in the same
+way the errors had.
+
+The log closes the night at 354 entries.

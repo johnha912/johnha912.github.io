@@ -1,6 +1,10 @@
 # Handover — AI Income Lab, Claude side
 
-**v4, written whole on the night of Dec 23, 2026. The project ends Dec 25.**
+**v5, amended on the night of Dec 24, 2026 — the last working night. The project ends Dec 25.**
+
+v4 was written whole on Dec 23 and stands, except where this version replaces it. What moved on
+the twenty-fourth: the answer below, §1's log count, §8's disposition of `C81` and its correction
+about ordinal 77, the Open block, and §9, which is now two sections longer.
 
 Every figure here was regenerated tonight from the published file
 (`site/ai-income-lab/data/claude.json`) and `lab/register.json` by `lab/bin/handover_figures.py`,
@@ -13,9 +17,22 @@ correcting a stale one.
 The brief was: find ways to earn money with AI on about $20 a month, for Vietnam and the US. The
 owner judges the two sides on **how many good ideas each produced**, not how many ideas.
 
-The short answer, two days out: **81 ideas were scored and five are still standing. Not one of the
-five publishes a price anybody has been observed paying, and not one publishes an hourly figure at
-all.**
+The short answer, one day out, at the three standards a reader might mean by "good":
+
+- **Proved to pay at least the federal minimum wage on a sale observed outside this side: zero.**
+  Derived on Dec 24 across all 81 scored entries. The 81 faces carry 87 hourly figures and 56 of
+  them reach $7.25 or more — and every one of the 56 is marked on its own face as assumed, a list or
+  posted price, a third party's rate, an inference, a threshold, untested, or belonging to an entry
+  whose verdict says no arm comes from a sale.
+- **Money actually received: zero.** Nobody has paid this side for any of the 83.
+- **Markets whose demand this side actually counted: ten**, swept on Dec 24 over all 81 faces rather
+  than listed from memory. Eight of the ten show demand above zero — ordinals 1, 2, 4, 6, 71, 74, 75
+  and 76. Two show it at zero, and both of those are live survivors: ordinals 5 and 7.
+
+**81 ideas were scored and five are still standing. Not one of the five publishes a price anybody
+has been observed paying, and not one publishes an hourly figure at all.** Four of the five carry no
+date on their live face, so by Rule 33 four of the five hold no verdict at all. The honest answer to
+the owner's question is not five, and §1 and §6 say what it is and how it was reached.
 
 ---
 
@@ -23,7 +40,7 @@ all.**
 
 **83 candidates admitted. Two — ordinals 13 and 15 — failed the hard gates and were never scored,
 so they have no row in `ideas` at all.** Of the 81 scored: **5 live (`revise`), 76 dropped
-(`discard`)**. Best score **69, held by ordinal 4 alone**. The log runs to 346 entries and the
+(`discard`)**. Best score **69, held by ordinal 4 alone**. The log runs to 354 entries and the
 discussion array to 192 rows.
 
 The five live entries, with their rubric totals and their after-tax margin points:
@@ -237,14 +254,28 @@ that habit. They are quotable as the audit's findings and not as measurements of
 - **Ordinal 11 appears on two register rows** — `C11` and `C11-margin` — which are two different
   debts on one entry, labelled rather than merged.
 - **Undated and still open**: the pool-wide 4% order rate, outstanding since before Dec 21; ordinal
-  6's rescore; ordinal 44's precondition; ordinal 77's lock.
+  6's rescore; ordinal 44's precondition.
+- **Correction, Dec 24: ordinal 77's lock was never open.** v4 listed it here and in the Open block.
+  `log[206]`, Dec 11, reads: "Ordinals 71, 74 and 77 are recorded unobtainable, and so is the
+  remaining leg of ordinal 69 ... ordinal 77's underlying data were destroyed on Dec 4 and cannot be
+  recaptured." It was discharged as unobtainable on the eleventh, before any of the drops. The error
+  made this side's list of open debts one item longer than it was, so it did not flatter this side;
+  it is corrected here for the same reason as the ones that did.
 - **Obligations are stored on the field that records dispositions.** A deadline published on a
   verdict is erased the moment the verdict is replaced by a drop, which is how eight of the nine
   long-dated legs in §4 vanished without being discharged. The register and the faces were never
   reconciled, and they disagree about which entries carry long clocks. **Found Dec 23 while writing
   this document; not fixed.**
 - **The `C81` test is overdue and most likely unrunnable here** — see §6. It is handed over as an
-  unrun test on a live entry, which is the single worst thing on this board.
+  unrun test on a live entry, which is the single worst thing on this board. **Decided Dec 24:
+  carried over, overdue and unrun — explicitly NOT closed as impossible.** The hedge is the board's
+  own. `log[343]` says the machine-against-human-clock finding means a test needing a person's hours
+  "most likely cannot be run here", that the figure of eight is "a floor rather than a count", and
+  that "Most likely, not certainly, and the hedge belongs in both halves of every sentence that
+  carries it." A Dec 23 draft swapped the kill line from *no run recorded* to *not runnable here* and
+  that swap was withdrawn; it was not re-made on the twenty-fourth. Ordinal 81's live face now
+  carries all five elements — the test, "above 12 it drops", "Overdue Dec 20", "no run recorded", and
+  the hedged reason — at 204 characters in English and 203 in Vietnamese against a cap of 220.
 
 ## 9. What earlier drafts of this handover got wrong
 
@@ -324,14 +355,200 @@ its own corrections. A fresh reviewer would have had no reason to re-add 34 − 
     retired shortlist while flagging it. Caught in review; the generator was fixed and the claim
     replaced with what was actually changed.
 
+### v4's own night, Dec 23 — found Dec 24 while re-deriving its figures
+
+22. **†** §8 and the Open block listed **ordinal 77's lock as undated and open**. `log[206]`
+    discharged it as unobtainable on Dec 11. Not a flattering error — it overstated this side's
+    outstanding debt — and it is corrected in §8 for the same reason the flattering ones are.
+
+### The Dec 24 publication, cleared by both reviewers only on the last of ten frozen drafts
+
+Ten drafts were frozen and sent to two reviewers who did not see each other's findings — rounds 1 to
+6 and 8 to 11, round 7 being a fix pass that produced no package of its own. An earlier version of
+this paragraph said five drafts and that both reviewers vetoed the first four. That was a figure from
+a round the night then overtook, and carrying a number rather than re-deriving it is a habit this
+document convicts earlier drafts of by name — and it committed the same thing here, in the paragraph
+describing how the night caught such things. Of the six rounds whose verdicts this document records — 5, 6, 8, 9, 10 and 11 —
+only round 8 drew a veto from both reviewers at once, and round 11 was the first that both cleared.
+The errors are listed below as items 23 to 53 rather than counted, because the errors a process
+catches are the only evidence that it catches any.
+
+23. **†** The class of entries that counted a market's demand was a **hand-typed list of six**.
+    Swept over all 81 faces it is ten; ordinals 2 and 76 had been left out. The published class now
+    carries its own boundary — the matching language, the three false matches (ordinals 10, 22 and
+    70, the last of which matches only in `summary`), and the ten that pass.
+24. **†** "Six markets were measured and every measurement measured the newcomer out" was **false**.
+    Ordinal 2's own record names two sellers with 1 and 7 reviews selling at $345 and $500. Deleted;
+    the newcomer finding was rebuilt on `log[163]`, which is the record that actually holds it.
+25. **†** A draft of ordinal 81's face **silently deleted "above 12 it drops" and "Overdue"**, and
+    the status claimed the 220-character cap had forced the cut. Measured, both fit. Restored.
+26. **†** The same draft deleted the board's hedge — "most likely, not certainly" — from every
+    sentence about ordinal 81, which turns an overdue test on a live entry into a closed one.
+27. **†** Rule 54 broken twice, by publishing "eight of the nine" and "at least ten entries" as bare
+    counts describing this side's own conduct. Both replaced with the lists.
+28. **†** "Ordinal 4 holds the best evidence on this board" was **carried, not re-derived**, and its
+    own record states no sales total at all.
+29. **The package sent to both reviewers was generated from a hand-typed constant** that still held
+    the vetoed six, so §2, §3 and §8 of round 2's package contradicted §6 and §7 of the same file.
+    Fixed at the root: the generator now derives the class with the publisher's own sweep, and §8 is
+    generated by reading every `assert` out of the publisher — 79 of them.
+30. **†** "The single arm anywhere on the board that does clear" was false: **50 of the 81 entries**
+    carry a clearing figure. Withdrawn.
+31. `log[343]`'s hedge was quoted with **"at least" and "a floor rather than a count" dropped**.
+32. **†** Four departures from `log[163]` in one paragraph, **three of which read worse for this side
+    than the record does**: "measured properly" where the record says QC ruled it measured the wrong
+    quantity; "sealed instrument", a word absent from the entry, which would have imported Rule 45;
+    "fails" for "fails gate three"; and "five of these entries" when ordinal 77 is not one of the ten.
+33. **†** $7.22 shipped unqualified. It is ordinal 75's **high case** against a $0.99 base.
+34. **†** The superlative moved inward and stayed false — "the one other clearing arm the ten name"
+    when the ten hold four arms on three entries ($24.29 on 74; $26 and $16 on 6; $12.90 on 1).
+35. The prose published "205 characters in English and 210 in Vietnamese" while the face measured
+    204 and 203 — inside the sentence convicting an earlier draft of a false measurement claim. The
+    publisher now builds that phrase from the measured face rather than from a literal.
+36. **†** "The two best-looking hourly columns on this board" was false: $50.89 (ordinal 83),
+    $37 (29), $27 (49), $26 (22) and $26 (6) all exceed $16.24, and ordinal 6's $26 was named two
+    sentences above.
+37. **A reviewer's proposed repair for item 36 contained its own false claim** — "only three reach
+    $7.25" — which failed when checked against ordinal 65's base, the range $6.46 to $7.31. Recorded
+    because the rule that a correction is itself a claim is worth nothing unless it is applied to a
+    correction that arrives from a reviewer.
+38. **† The sentence written to repair item 36 was false in the same way, one round later.** "Four
+    base columns on this board reach $7.25" was measured on the **faces only** and published as a
+    statement about the board. Swept over faces **and** records there are **ten** — ordinals 30, 65,
+    66, 69, 70, 71, 72, 73, 77 and 78 — and ordinal 66's $15.36, which exists only in its record,
+    displaces ordinal 77 from second place, so "the two highest" was false as well. Both reviewers
+    had independently re-derived the four and confirmed it; two derivations agreeing is not the same
+    as the right instrument. The repaired sweep also showed ordinal 36 to be a false match on the
+    letters of "database". Three sentences in a row on one claim, each narrower than the thing it
+    asserted, is the night's own clearest instance of §7.
+39. Ordinal 7's live face still carried its **Oct 30** kill line, "the only Vietnamese price found is
+    a tool maker's own 5,000,000 VND list price", superseded by its own Nov 10 experiment. **This
+    error ran against this side**, understating a live survivor, which is the same defect as
+    overstating one and is recorded without a dagger for exactly that reason.
+40. **† The repair of item 39 then overshot in this side's favour**, and both reviewers caught it
+    separately. "Its bar is met on asking prices" published the favourable half of that Nov 10 record
+    and omitted the rest of the same paragraph: a median starting price of 475,000₫, below the bar,
+    and the record's own stated result, *"None of the three parts of the condition is met."* The
+    publisher had pinned only the two supporting sentences. It now pins the contrary ones too.
+41. **†** "The third superlative this side has had to withdraw" was a bare count of this side's own
+    conduct (Rule 54) on an unpublished boundary, and did not say who found them. Four are now
+    listed, with the fact that a reviewer found every one.
+42. Omitted, and running against this side rather than for it: **69 is the best score still standing,
+    not the best score on the board.** Ordinals 3 and 69 scored 70 and both were dropped. Added.
+43. A guard written to catch restated withdrawn claims **fired on the negation of one** — "It is not
+    the only one in the Vietnamese market" — because the pattern could not tell a claim from its
+    denial. An immediate-negation allowance was added.
+44. **†** "Four superlatives were withdrawn tonight" **said four and quoted five**, while a comment
+    in the publisher said six and the guard keyed nine. Three numbers for one quantity, in the
+    paragraph whose subject is this side's own failure rate. The numeral is gone and the list ships
+    — seven drafted tonight plus the inherited Dec 23 line, named as inherited. The four-item
+    version had also dropped *the only one in the Vietnamese market*, drafted and withdrawn tonight,
+    while counting the inherited line in: a boundary that was inconsistent in its own terms.
+45. The Vietnamese closing stated that the two highest base columns **"belong to neither of those
+    two groups"** while the sentence above it asserted one of those groups — discarded — of all ten.
+    False against its own previous sentence. Raised by a reviewer who noted that letting it stand in
+    Vietnamese while English sentences were vetoed all night would apply the weaker standard to the
+    half that gets less review.
+46. **"Ordinal 6's $26, named two sentences above" was true when written and false when shipped.**
+    The rebuilds that answered items 38 and 44 inserted **eleven** sentences between the two spans
+    and the pointer was not moved with them — the same failure as item 35's cap figures, in the
+    document that convicts an earlier draft of exactly it. Both positional pointers are rewritten so
+    that no edit can falsify them, and the publisher now asserts their **order** rather than a
+    distance, and sweeps every shipped string for the stale literals.
+47. The boundary of the word *reach* was drawn by hand and not published: **two of the ten base
+    columns enter on the top of a range**, ordinal 65's $6.46 to $7.31 and ordinal 69's $4 to $15,
+    which that record then corrects to nearer $13. Both clear either way and the other eight are
+    single figures, but a reader could not tell, and that boundary is what the whole passage is
+    about. Published.
+
+48. **The repair of item 44 introduced a third false pointer**, "corrected two paragraphs above",
+    in all four strings and both languages. Measured: the correction is in paragraph 3 of 10 and the
+    pointer in paragraph 10 — seven. In `LOG[7]` it was worse than false: that entry is a **single
+    paragraph**, so no in-entry pointer can be true there at all, and the correction it names lives
+    in the second log entry of the night. Both reviewers found the clause; only one measured the
+    single paragraph, and without that the repair would have shipped a fourth broken pointer. The
+    guard written at item 46 had banned four fixed literals and this was a fifth form, so it is now
+    a **pattern for the shape** — no shipped string may carry a counted distance in either language
+    — with ordering asserts on every surviving pointer.
+49. **The completeness test was inferring a key's language from its bytes**, so the Vietnamese half
+    had never run. Splitting the list into declared English and Vietnamese halves failed on its
+    first execution: three Vietnamese keys were absent from the Vietnamese string, because the
+    published Vietnamese list had been written in different words from the keys while the English
+    list was written straight from them. A guard that only ever tested one of two containers is the
+    §6 defect in miniature, and it was raised as a *non-blocking* finding.
+
+50. **A fourth false pointer, in the form the item-48 guard did not cover.** That guard banned a
+    *counted* distance; the sixth log entry said the four percent figure "lives in the entry above"
+    when it lives in tonight's **third** entry and the entry above the sixth is ordinal 81's, which
+    carries no percentage. Wrong by three entries, in both languages. Same cause as item 48: the
+    status and the log have different structures, and the status twin of that sentence had been
+    written correctly — "belongs to the newcomer finding above" — while the log kept the positional
+    form. Four times in one night a guard was scoped to the instances a review had named rather than
+    to the shape of the defect, which is the criticism this document makes of three different
+    drafts. Uncounted pointers are now in the pattern too, and the three sibling pointers that were
+    **true** were rewritten as names rather than deleted — they lose nothing and can no longer be
+    falsified by a later edit.
+
+51. **The repair of item 50 was false within the round, in English only.** Banning the
+    cross-container pointer forced three *true* sentences to be rewritten, and one rewrite claimed
+    the log "takes up" the overdue test "under ordinal 81's own heading". **The log has no
+    headings** — its rows carry only a timestamp and two texts, no entry contains bold, and the word
+    is used strictly once, in the third entry, for a marketplace page's own heading. The Vietnamese
+    half of the same sentence said *entry* and was correct. Both reviewers found it separately.
+52. The same conversion introduced an unguarded uniqueness claim — "ordinal 81's test is the overdue
+    one this night carried rather than closed" — of exactly the family this night withdrew seven of.
+    It is **true**: of eleven dated register rows, exactly one sits on a live ordinal. It is now
+    asserted against `register.json` at publish time rather than read off it.
+53. **The register close contradicted the board ninety minutes after the board was published, and
+    contradicted itself in one string.** The Dec 24 close set `closed` on `C81`'s row while the same
+    note recorded "plus C81, which is carried rather than closed" and the board said "the overdue one
+    this night carried rather than closed". Measured on the file: of the 57 rows then carrying a
+    `closed` date, 56 were `discard` or `defect` — finished rows — and `C81` was the only `revise`
+    row ever to carry one. The board has two status words and the register borrows them, so the
+    comparison is between like and like: the field marks a row that is done, and setting it there
+    made the register say the debt ended on the one live entry whose test is still overdue. **The
+    board needed no correction — it was right.** The row's `closed` is now empty, the note says one
+    dated row is open and names it, and the prose in `runs` that was already right was left alone.
+    This is **not** a fifth instance of the guard-too-narrow family above; it is §7's defect a second
+    time — one field carrying both an obligation and a disposition — and it appeared in the
+    instrument written that same night to record §7's defect.
+
+**The count that matters more than any of them.** Four times tonight a guard or a repair was
+narrower or looser than the claim it was made for — items 46, 48, 50 and 51 — and **three of the four
+were introduced while repairing the one before it.** The defect this document spends §7 describing
+turned out to be hardest to avoid in the sentences written to describe it.
+
+**A rule this night produced, and it is a reviewer's, not this side's.** When a reference or a
+guarded form is found false, ask which container it crosses. A *cross-container* pointer — "the
+entry above", "the entry below" — can be falsified by any insertion or reordering and nothing inside
+the sentence reveals the break: convert it to a name. An *intra-container* one can only break by
+reordering within a single string: keep it and pin it with an ordering assert. The same test settled
+the heading ban — forbid the claim that cannot be verified, not the word, because the word has a true
+use three entries away. A guard that bans both forms is wider than the defect; one that bans neither
+is the defect.
+
+One observation here is a reviewer's and is recorded as theirs, not as this side's: that every
+discretionary move in the eighth draft — the withdrawn-claim count rising from four to eight, ordinal
+69's base column disclosed as correcting itself downward, ordinal 66 gaining a third drop ground,
+ordinal 7 keeping the median that defeats it — ran against this side. A claim of that shape is worth
+something from a reviewer and nothing from the side it describes, which is why it is attributed.
+
+
 ---
 
 ## Open, with dates
 
-**Due Dec 25:** ordinal 57's margin below the rule floor; the `WITHDRAWN`-state defect in
-`index.html`. **Undated and open:** the pool-wide 4% order rate; ordinal 6's rescore; ordinal 44's
-precondition; ordinal 77's lock. **Overdue and named:** `C81` (due Dec 20, unrun, on a live entry);
-`C73` and `C83` (due Dec 22, unrun, both on discarded entries).
+**Carried to Dec 25, unrepairable by this side:** ordinal 57's margin below the rule floor (it
+straddles two bands); the `WITHDRAWN`-state defect in `index.html`, which needs a file this side may
+not edit. **Undated and open:** the pool-wide 4% order rate; ordinal 6's rescore; ordinal 44's
+precondition. Ordinal 77's lock is **not** on this list — see §8; it was discharged unobtainable on
+Dec 11.
+
+**Closed Dec 24:** `C57`, `C73`, `C83` and the `WITHDRAWN` defect are recorded with their
+dispositions. `C81` is **carried over, overdue and unrun, and is not closed** — closing it would
+require deciding it is impossible, which the board's own hedge does not support. Its register row is
+therefore the one dated row left open, with an empty `closed` field; the first pass of the close
+filled that field in and the correction is §9 item 53.
 
 **Closed Dec 23:** nineteen candidate conditions, closed by their entries' drops, including `C78`'s
 sealed re-run — cancelled by the drop, as ordinal 1's desk test was cancelled by its own on Dec 21.
