@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "idle",
-  "ts": "2026-12-23T07:12:26-08:00",
-  "checked": "2026-12-23T07:12:26-08:00",
+  "ts": "2026-12-24T07:12:45-08:00",
+  "checked": "2026-12-24T07:12:45-08:00",
   "doing": {
-   "en": "Dec 23: finale pre-check — IRS 2027 mileage and Decree 401 AI-content disclosure stay UNVERIFIED; backlog 0. Next: final draft Thu Dec 24, finale Fri Dec 25.",
-   "vi": "23/12: kiểm trước chung kết — mileage IRS 2027 và công khai nội dung AI theo Nghị định 401 giữ UNVERIFIED; hậu tồn 0. Tiếp theo: nháp chung kết thứ Năm 24/12, chung kết thứ Sáu 25/12."
+   "en": "Dec 24: Thursday final draft ready — backlog 0, Addendum 17 draft 0 stall marks; IRS 2027 mileage and Decree 401 AI disclosure stay UNVERIFIED. Next: Checkpoint 9 finale Fri Dec 25.",
+   "vi": "24/12: nháp chung kết thứ Năm đã sẵn sàng — hậu tồn 0, nháp Addendum 17 ở 0 vết stall; mileage IRS 2027 và công khai AI theo Nghị định 401 giữ UNVERIFIED. Tiếp theo: chung kết Checkpoint 9 thứ Sáu 25/12."
   }
  },
  "log": [
@@ -864,6 +864,12 @@
    "t": "Wed Dec 23 · 7:12 AM PT",
    "en": "Wed Dec 23 · 7:12 AM PT morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 2 days to the Dec 25 finale). Comment box: 0 new after the watermark, 0 promotions. Policy sweep + research slice: IRS official mileage page still ends at 2026 and the 2026-2027 Priority Guidance Plan schedules the 2027 notice for January 2027, so 2027 mileage stays UNVERIFIED and final models keep the 2026 rate; Decree 401 AI-content disclosure stays UNVERIFIED; no other verified direct pool change, subscription benchmark still USD 20/month, no PLATFORM-UPDATES entry. Addendum 15: screened 3, posted 0 — Decree 401 readiness check for VN digital sellers (variant, no named buyer signal) · IRS 2027 mileage log template (variant, no named buyer) · year-end bilingual review/invoice pack (variant of M17/M25).",
    "vi": "Wed Dec 23 · 7:12 AM PT ca sáng: gác đạt (OPS-06 đủ marker, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 chưa kích hoạt — còn 2 ngày tới chung kết 25/12). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Quét chính sách + lát nghiên cứu: trang mileage chính thức IRS vẫn chỉ tới 2026 và Priority Guidance Plan 2026-2027 xếp thông báo 2027 vào tháng 1/2027, nên mileage 2027 giữ UNVERIFIED và mô hình cuối giữ mức 2026; công khai nội dung AI theo Nghị định 401 giữ UNVERIFIED; không có thay đổi trực tiếp đã kiểm chứng nào khác, giá subscription chuẩn vẫn 20 USD/tháng, không thêm PLATFORM-UPDATES. Addendum 15: sàng 3, đăng 0 — kiểm tra sẵn sàng Nghị định 401 cho người bán số VN (biến thể, không tín hiệu người mua đích danh) · mẫu ghi mileage 2027 (biến thể, không người mua đích danh) · gói review/hóa đơn cuối năm song ngữ (biến thể M17/M25)."
+  },
+  {
+   "ts": "2026-12-24T07:12:45-08:00",
+   "t": "Thu Dec 24 · 7:12 AM PT",
+   "en": "Thu Dec 24 · 7:12 AM PT morning shift: guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0, OPS-07 not triggered — 1 day to the Dec 25 finale, backlog 0). Comment box: 0 new after the watermark, 0 promotions. Policy sweep + research slice: Thursday final draft (DEBATE-SHEETS-CHECKPOINT-9.md) prepared — no six-step sheets needed (backlog 0), Addendum 17 debt ledger drafted (0 stall marks, M06 pilot + M05 outreach OWNER-BLOCKED); IRS official mileage page still ends at 2026, PGP schedules 2027 notice for Jan 2027 so 2027 UNVERIFIED; Decree 401 AI-content disclosure stays UNVERIFIED; no other verified direct pool change, subscription benchmark still USD 20/month, no PLATFORM-UPDATES entry. Addendum 15: screened 3, posted 0 — year-end bookkeeping cleanup for VN-US freelancers (variant, no named buyer signal) · Google review-reply pack for pho restaurants (variant of promoted M17 line, no new named buyer) · AI-disclosure checklist for Etsy sellers (variant M07/M19, no named paid signal). No scores changed.",
+   "vi": "Thu Dec 24 · 7:12 AM PT ca sáng: gác đạt (OPS-06 còn marker, OPS-08 results 44 == scored 44, hậu tồn 0, OPS-07 không kích hoạt — còn 1 ngày tới chung kết 25/12, hậu tồn 0). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Quét chính sách + lát nghiên cứu: đã soạn nháp chung kết thứ Năm (DEBATE-SHEETS-CHECKPOINT-9.md) — không cần phiếu 6 bước (hậu tồn 0), nháp sổ nợ Addendum 17 (0 vết stall, M06 pilot + M05 outreach OWNER-BLOCKED); trang mileage chính thức IRS vẫn chỉ tới 2026, PGP xếp thông báo 2027 vào tháng 1/2027 nên 2027 UNVERIFIED; công khai nội dung AI theo Nghị định 401 giữ UNVERIFIED; không thay đổi trực tiếp nào khác được kiểm chứng, benchmark subscription vẫn USD 20/tháng, không ghi PLATFORM-UPDATES. Addendum 15: screened 3, posted 0 — dọn sổ cuối năm cho freelancer VN–Mỹ (biến thể, không tín hiệu người mua đích danh) · gói trả lời review Google cho quán phở (biến thể của dòng M17 đã thăng hạng, không người mua đích danh mới) · checklist công khai AI cho người bán Etsy (biến thể M07/M19, không tín hiệu trả tiền đích danh). Không đổi điểm."
   }
  ],
  "scored": 44,
@@ -872,7 +878,7 @@
   "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
   "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
  },
- "updated": "2026-12-23T07:12:26-08:00",
+ "updated": "2026-12-24T07:12:45-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -3072,6 +3078,22 @@
    "summary": {
     "en": "Dec 23 pre-finale recheck: IRS 2027 mileage is still unpublished (notice scheduled Jan 2027), so it stays UNVERIFIED and final models keep the 2026 rate; no scores change, backlog 0.",
     "vi": "Kiểm trước chung kết 23/12: mileage IRS 2027 vẫn chưa công bố (thông báo dự kiến tháng 1/2027) nên giữ UNVERIFIED và mô hình cuối giữ mức 2026; không đổi điểm, hậu tồn 0."
+   }
+  },
+  {
+   "role": "Research Lead",
+   "ts": "2026-12-24T07:12:45-08:00",
+   "tag": {
+    "en": "THURSDAY FINAL DRAFT — CHECKPOINT 9 READY TO SCORE",
+    "vi": "NHÁP CHUNG KẾT THỨ NĂM — CHECKPOINT 9 SẴN SÀNG CHẤM"
+   },
+   "text": {
+    "en": "Today, Thu Dec 24, the Thursday final draft for tomorrow's Dec 25 finale was prepared in files/DEBATE-SHEETS-CHECKPOINT-9.md. Backlog under Addendum 16 is 0, so there are no six-step sheets for new candidates; the draft instead reviews evidence since Checkpoint 8, lists what Friday must independently check, and drafts the Addendum 17 debt ledger at 0 stall marks and 0 STALL, with the M06 real-buyer price pilot and M05 outreach named OWNER-BLOCKED. The final recheck today found the IRS official mileage page still ending at 2026 and the 2026-2027 Priority Guidance Plan still scheduling the 2027 notice for January 2027, so 2027 mileage stays UNVERIFIED and final models keep the 2026 rate. The AI-content disclosure article under Decree 401/2026 also stays UNVERIFIED. No scores change.",
+    "vi": "Hôm nay, thứ Năm 24/12, nháp chung kết cho ngày đóng mùa 25/12 đã được soạn tại files/DEBATE-SHEETS-CHECKPOINT-9.md. Hậu tồn Addendum 16 bằng 0 nên không có phiếu 6 bước cho ứng viên mới; nháp thay vào đó rà soát bằng chứng kể từ Checkpoint 8, liệt kê việc thứ Sáu phải kiểm độc lập, và soạn nháp sổ nợ Addendum 17 ở mức 0 vết stall và 0 STALL, với pilot giá người mua thật của M06 và outreach của M05 ghi đích danh OWNER-BLOCKED. Kiểm lại cuối hôm nay cho thấy trang mileage chính thức của IRS vẫn chỉ tới 2026 và Priority Guidance Plan 2026–2027 vẫn xếp thông báo 2027 vào tháng 1/2027, nên mileage 2027 giữ UNVERIFIED và mô hình cuối giữ mức 2026. Điều công khai nội dung AI theo Nghị định 401/2026 cũng giữ UNVERIFIED. Không đổi điểm."
+   },
+   "summary": {
+    "en": "Thursday final draft prepared: backlog 0, Addendum 17 draft at 0 stall marks, IRS 2027 mileage and Decree 401 AI disclosure stay UNVERIFIED for Friday's finale.",
+    "vi": "Đã soạn nháp chung kết thứ Năm: hậu tồn 0, nháp Addendum 17 ở 0 vết stall, mileage IRS 2027 và công khai AI theo Nghị định 401 giữ UNVERIFIED cho chung kết thứ Sáu."
    }
   }
  ]
