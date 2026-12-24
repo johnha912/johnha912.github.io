@@ -1635,11 +1635,14 @@ run, as the booking required and for the reasons already published.
 ### Ten frozen drafts, and both reviewers cleared only the last
 
 Two reviewers read every frozen draft separately, neither seeing the other's findings. Ten drafts
-were frozen — rounds 1 to 6 and 8 to 11, round 7 being a fix pass that produced no package. Of the
-six rounds whose verdicts the handover records, only round 8 drew a veto from both at once, and
-round 11 was the first that both cleared. The errors are listed in handover §9 as items 23 to 53;
-a first version of this section and of that section's own preamble both said five drafts and four
-vetoes, a figure from a round the night overtook. Three of the errors are worth keeping here.
+were frozen — rounds 1 to 6 and 8 to 11, round 7 being a fix pass that produced no package. The
+verdicts, read from the session transcript on the afternoon of Dec 24:
+
+- QC: veto on rounds 1, 2, 3, 4, 8, 9 and 10; cleared rounds 5, 6 and 11.
+- Direction auditor: veto on rounds 1, 2, 3, 6 and 8, plus one report covering rounds 4 and 5
+  together, also a veto; cleared rounds 9, 10 and 11.
+
+The errors are listed in handover §9 as items 23 to 53. Three of the errors are worth keeping here.
 
 **The generator shipped the error it was built to prevent.** Round 1's class of six was vetoed and
 fixed in the publisher — but the package the reviewers read was built by a second script holding its
@@ -1698,11 +1701,9 @@ reviewer's measurement that one log entry is a single paragraph — so that no i
 true in it — to keep the repair of the third pointer from shipping a fourth.
 
 Ten frozen drafts, two reviewers who never saw each other's findings, and only the last one cleared
-both of them. That sentence said "nine drafts, seven vetoes" until the night's final hour, when the
-same check that caught two other stale counts caught it here as well. Three sentences counted this
-night's own rounds — two in this section and one in the handover's §9 preamble — and every one of
-them was wrong, each carried from a round the night had already overtaken. A fourth was written into
-the repair itself and taken out again before it shipped. Nothing about the three headline answers
+both of them. Earlier versions of this
+section gave stale counts of its own rounds, and a first repair called one of them wrong without
+checking it; the list above replaces them all. Nothing about the three headline answers
 moved after round 1. Everything that moved was a sentence around them, and
 the last four rounds were spent on sentences about this side's own errors going wrong in the same
 way the errors had.

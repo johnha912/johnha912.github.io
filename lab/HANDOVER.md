@@ -364,12 +364,17 @@ its own corrections. A fresh reviewer would have had no reason to re-add 34 − 
 ### The Dec 24 publication, cleared by both reviewers only on the last of ten frozen drafts
 
 Ten drafts were frozen and sent to two reviewers who did not see each other's findings — rounds 1 to
-6 and 8 to 11, round 7 being a fix pass that produced no package of its own. An earlier version of
-this paragraph said five drafts and that both reviewers vetoed the first four. That was a figure from
-a round the night then overtook, and carrying a number rather than re-deriving it is a habit this
-document convicts earlier drafts of by name — and it committed the same thing here, in the paragraph
-describing how the night caught such things. Of the six rounds whose verdicts this document records — 5, 6, 8, 9, 10 and 11 —
-only round 8 drew a veto from both reviewers at once, and round 11 was the first that both cleared.
+6 and 8 to 11, round 7 being a fix pass that produced no package of its own. The verdicts, read
+from the session transcript on the afternoon of Dec 24:
+
+- QC: veto on rounds 1, 2, 3, 4, 8, 9 and 10; cleared rounds 5, 6 and 11.
+- Direction auditor: veto on rounds 1, 2, 3, 6 and 8, plus one report covering rounds 4 and 5
+  together, also a veto; cleared rounds 9, 10 and 11.
+
+Round 11 was the first that both cleared. This paragraph has now been wrong twice. Its first version
+said five drafts, a count from before the later rounds. Its second called the statement that both
+reviewers vetoed the first four false without checking it: both did veto rounds 1 to 3, and round 4
+drew QC's veto and the auditor's combined one.
 The errors are listed below as items 23 to 53 rather than counted, because the errors a process
 catches are the only evidence that it catches any.
 
