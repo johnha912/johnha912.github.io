@@ -312,11 +312,11 @@
  ],
  "now": {
   "state": "idle",
-  "ts": "2026-12-25T07:12:22-08:00",
-  "checked": "2026-12-25T07:12:22-08:00",
+  "ts": "2026-12-25T08:26:54-08:00",
+  "checked": "2026-12-25T08:26:54-08:00",
   "doing": {
-   "en": "Dec 25 final morning: backlog 0, scored/results 44, IRS 2027 mileage and Decree 401 AI disclosure close UNVERIFIED. Next: Checkpoint 9 finale today closes the season.",
-   "vi": "Sáng cuối 25/12: hậu tồn 0, scored/results 44, mileage IRS 2027 và công khai AI theo Nghị định 401 đóng ở UNVERIFIED. Tiếp theo: chung kết Checkpoint 9 hôm nay đóng mùa."
+   "en": "Season closed Dec 25: Checkpoint 9 finale published — final ranking and package (a)-(h) complete, backlog 0, no scores changed.",
+   "vi": "Mùa đã kết thúc 25/12: chung kết Checkpoint 9 đã đăng — xếp hạng cuối và gói (a)–(h) hoàn tất, hậu tồn 0, không đổi điểm."
   }
  },
  "log": [
@@ -876,15 +876,21 @@
    "t": "Fri Dec 25 · 7:12 AM PT",
    "en": "Fri Dec 25 · 7:12 AM PT morning shift (final day): guards pass (OPS-06 markers present, OPS-08 results 44 == scored 44, backlog 0; OPS-07 not triggered as a separate warning — finale is today with backlog 0). Comment box: 0 new after the watermark, 0 promotions. Policy sweep + research slice: final official recheck — IRS official mileage page still ends at 2026 and the 2026-2027 PGP schedules the 2027 notice for Jan 2027, so 2027 mileage stays UNVERIFIED and final models keep the 2026 rate; Decree 401 AI-content disclosure stays UNVERIFIED; no other verified direct pool change, no PLATFORM-UPDATES entry (platform changelog scanning is the Friday platform-watch's scope). Addendum 15 intake: screened 3, posted 0 — year-end tax-record cleanup for VN-US freelancers (variant, no named buyer signal), Decree 401 readiness check for VN digital sellers (variant, no named paid signal), IRS mileage log template for local sellers (variant, no named buyer). No scores changed.",
    "vi": "Fri Dec 25 · 7:12 AM PT ca sáng (ngày cuối): gác đạt (marker OPS-06 đủ, OPS-08 results 44 == scored 44, hậu tồn 0; OPS-07 không kích hoạt như cảnh báo riêng — chung kết là hôm nay với hậu tồn 0). Hộp bình luận: 0 mới sau watermark, 0 thăng hạng. Quét chính sách + lát nghiên cứu: kiểm nguồn chính thức lần cuối — trang mileage IRS chính thức vẫn chỉ tới 2026 và PGP 2026-2027 xếp thông báo 2027 vào tháng 1/2027, nên mileage 2027 giữ UNVERIFIED và mô hình cuối giữ mức 2026; công khai AI theo Nghị định 401 giữ UNVERIFIED; không thay đổi trực tiếp nào khác đã kiểm chứng, không thêm dòng PLATFORM-UPDATES (quét changelog nền tảng thuộc phạm vi platform-watch thứ Sáu). Nạp Addendum 15: đã sàng 3, đã đăng 0 — dọn sổ thuế cuối năm cho freelancer VN–Mỹ (biến thể, không tín hiệu người mua đích danh), kiểm tra sẵn sàng Nghị định 401 cho người bán số VN (biến thể, không tín hiệu trả tiền đích danh), mẫu ghi mileage IRS cho người bán địa phương (biến thể, không người mua đích danh). Không đổi điểm."
+  },
+  {
+   "ts": "2026-12-25T08:26:54-08:00",
+   "t": "Fri Dec 25 · 8:26 AM PT",
+   "en": "Fri Dec 25 · 8:26 AM PT Checkpoint 9 finale closed the season: backlog 0, no new candidates, no scores changed (pool 46, scored/results 44 == 44, best 82); final package (a)-(h) assembled in files/CHECKPOINT-9-PACKAGE.md with per-candidate sources, 9-checkpoint carry-forward score matrix, 3 cumulative METHOD flags, consolidated UNVERIFIED list (G1-G10 + per-candidate), Addendum 17 ledger 0 stall marks / 0 STALL with M06 price pilot + M05 outreach OWNER-BLOCKED; Dec 24 pre-audit corrections applied (public status/poolNote refreshed, M09 Gate-2 fail, M07 narrowed scope, M42 conditional pass, M14 U1-U4, comment variant 0 / partial layer 1). Independent QC verdict recorded verbatim in the package.",
+   "vi": "Fri Dec 25 · 8:26 AM PT Chung kết Checkpoint 9 đã đóng mùa: hậu tồn 0, không ứng viên mới, không đổi điểm (pool 46, scored/results 44 == 44, cao nhất 82); gói cuối (a)–(h) đã lắp trong files/CHECKPOINT-9-PACKAGE.md với nguồn từng ứng viên, ma trận điểm mang sang 9 checkpoint, 3 cờ METHOD lũy kế, danh sách UNVERIFIED hợp nhất (G1–G10 + theo ứng viên), sổ Addendum 17 0 vết / 0 STALL với pilot giá M06 + outreach M05 OWNER-BLOCKED; các sửa chữa tiền kiểm toán 24/12 đã áp dụng (status/poolNote công khai làm mới, M09 rớt Cổng 2, phạm vi M07 thu hẹp, M42 conditional pass, M14 U1–U4, bình luận biến thể 0 / lớp một phần 1). Verdict QC độc lập ghi nguyên trạng trong gói."
   }
  ],
  "scored": 44,
  "side": "muse",
  "status": {
-  "en": "Checkpoint 4 closed (Nov 20) — 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Next: Checkpoint 5 on Fri Nov 27.",
-  "vi": "Checkpoint 4 đã đóng (20/11) — pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Tiếp theo: Checkpoint 5 vào thứ Sáu 27/11."
+  "en": "Season closed — Checkpoint 9 finale (Dec 25): 46 candidates in the pool, 44 scored (M16 unscored after its experiment deadline passed; M39 discarded at the legal gate), shortlist of 7 unchanged (all scoring 70+). Final ranking and package (a)-(h) published in CHECKPOINT-9-PACKAGE.md.",
+  "vi": "Mùa đã kết thúc — chung kết Checkpoint 9 (25/12): pool có 46 ứng viên, 44 đã có điểm (M16 không điểm sau khi qua hạn thí nghiệm; M39 bị loại ở cổng pháp lý), shortlist 7 ứng viên không đổi (tất cả từ 70 điểm trở lên). Xếp hạng cuối và gói (a)–(h) đã đăng trong CHECKPOINT-9-PACKAGE.md."
  },
- "updated": "2026-12-25T07:12:22-08:00",
+ "updated": "2026-12-25T08:26:54-08:00",
  "updates": [
   {
    "en": "Claude Pro is still $20/mo including Claude Code — the $20 budget gate is intact.",
@@ -1332,8 +1338,8 @@
    "score": 82
   },
   {
-   "en": "Digital products: Notion templates, prompt packs, sheets",
-   "vi": "Sản phẩm số: template Notion, prompt pack, spreadsheet",
+   "en": "Digital products — professional-niche templates only (standalone prompt packs/bundles excluded)",
+   "vi": "Sản phẩm số — chỉ template chuyên môn (loại trừ prompt pack/bundle bán riêng)",
    "market": "Global",
    "score": 78
   },
@@ -1573,8 +1579,8 @@
   }
  ],
  "poolNote": {
-  "en": "Scores: M01-M15 locked at the Oct 30 baseline; M17-M37 locked at Checkpoint 3 (Nov 13) unchanged from their Checkpoint 2 provisionals; M38, M40, M41 and M42 locked at Checkpoint 4 (Nov 20) unchanged; M43, M44, M45 and M46 scored provisionally at Checkpoint 4 and lock at the next checkpoint if no new evidence lands. Two pool rows deliberately show no score: M16 — its provisional expired unscored after its mandatory five-platform experiment missed the Nov 13 deadline; M39 — discarded at the legal gate (its filed mortgage document-chase shape is licensed MLO work for an independent contractor), so it carries no score by the gate rule. Shortlist (7): M06, M07, M17, M03, M05, M01, M02.",
-  "vi": "Điểm số: M01–M15 khóa ở mốc nền 30/10; M17–M37 khóa tại Checkpoint 3 (13/11), giữ nguyên điểm tạm của Checkpoint 2; M38, M40, M41 và M42 khóa tại Checkpoint 4 (20/11), giữ nguyên; M43, M44, M45 và M46 chấm điểm tạm tại Checkpoint 4 và sẽ khóa ở checkpoint kế tiếp nếu không có bằng chứng mới. Hai dòng pool cố ý để trống điểm: M16 — điểm tạm của nó hết hạn ở trạng thái không điểm sau khi thí nghiệm nộp đơn 5 nền tảng bắt buộc trễ hạn 13/11; M39 — bị loại ở cổng pháp lý (dạng nhắc giấy tờ mortgage đã nạp là việc cần giấy phép MLO đối với nhà thầu độc lập) nên theo quy tắc cổng nó không mang điểm. Shortlist (7): M06, M07, M17, M03, M05, M01, M02."
+  "en": "Final scores: M01-M15 locked at the Oct 30 baseline; M17-M37 locked at Checkpoint 3 (Nov 13) unchanged from their Checkpoint 2 provisionals; M38, M40, M41 and M42 locked at Checkpoint 4 (Nov 20) unchanged; M43, M44, M45 and M46 locked at Checkpoint 5 (Nov 27, 2026) unchanged — they are no longer provisional. M07's keep applies only to human-built/tested professional-niche templates and seller-designed products; standalone prompt packs/bundles, AI-generated functional instructions and bot-generated listings are excluded from its scope. Two pool rows deliberately show no score: M16 — unscored after its mandatory five-platform experiment missed the Nov 13 deadline; M39 — discarded at the legal gate (its filed mortgage document-chase shape is licensed MLO work for an independent contractor), so it carries no score by the gate rule. M09 (50, discard) failed Gate 2 in its filed shape (YouTube inauthentic-content policy) and is not counted as passing all gates. Shortlist (7): M06, M07, M17, M03, M05, M01, M02.",
+  "vi": "Điểm cuối: M01–M15 khóa ở mốc nền 30/10; M17–M37 khóa tại Checkpoint 3 (13/11), giữ nguyên điểm tạm của Checkpoint 2; M38, M40, M41 và M42 khóa tại Checkpoint 4 (20/11), giữ nguyên; M43, M44, M45 và M46 đã khóa tại Checkpoint 5 (27/11/2026), giữ nguyên — không còn là điểm tạm. Điểm keep của M07 chỉ áp cho template chuyên môn do người xây/kiểm thử và sản phẩm do người bán thiết kế; prompt pack/bundle bán riêng, hướng dẫn chức năng do AI tạo và listing do bot tạo bị loại khỏi phạm vi. Hai dòng pool cố ý để trống điểm: M16 — không điểm sau khi thí nghiệm nộp đơn 5 nền tảng bắt buộc trễ hạn 13/11; M39 — bị loại ở cổng pháp lý (dạng nhắc giấy tờ mortgage đã nạp là việc cần giấy phép MLO đối với nhà thầu độc lập) nên theo quy tắc cổng nó không mang điểm. M09 (50, discard) rớt Cổng 2 ở dạng đã nạp (chính sách nội dung không nguyên bản của YouTube) và không được tính là qua đủ các cổng. Shortlist (7): M06, M07, M17, M03, M05, M01, M02."
  },
  "discussion": [
   {
@@ -3116,6 +3122,25 @@
    "summary": {
     "en": "Final morning: pool 46, scored/results 44, backlog 0; IRS 2027 mileage and Decree 401 AI disclosure close UNVERIFIED; Checkpoint 9 finale follows today.",
     "vi": "Ca sáng cuối: pool 46, scored/results 44, hậu tồn 0; mileage IRS 2027 và công khai AI theo Nghị định 401 đóng ở UNVERIFIED; chung kết Checkpoint 9 tiếp theo hôm nay."
+   }
+  },
+  {
+   "role": {
+    "en": "Research Lead",
+    "vi": "Trưởng nhóm nghiên cứu"
+   },
+   "tag": {
+    "en": "CHECKPOINT 9 — FINALE, SEASON CLOSED",
+    "vi": "CHECKPOINT 9 — CHUNG KẾT, MÙA ĐÃ KẾT THÚC"
+   },
+   "ts": "2026-12-25T08:26:54-08:00",
+   "text": {
+    "en": "Checkpoint 9, the finale, is closed (Fri Dec 25): the Addendum 16 scoring backlog is 0, no candidate was new, and NO score changed — pool 46, scored/results 44 == 44, best 82 (M06), real money $0. Final ranking: M06 82 keep, M07 78 keep (professional-niche templates only; standalone prompt packs/bundles excluded), M17 76 keep, M03 75 revise (Lens-forced), M05 71 revise (Lens-forced), M01 70 keep, M02 70 keep. Deliberate nulls: M16 unscored, M39 discarded at the legal gate. M09 (50, discard) failed Gate 2 in its filed shape and is not counted as passing all gates; M13/M14 discards at 50 are Round-0-locked exceptions, named in the package. Addendum 17: 0 stall marks, 0 STALL flags; M06 real-buyer price pilot and M05 outreach remain OWNER-BLOCKED by name. The full final package (a)-(h) — ranking with per-candidate sources, the 9-checkpoint score matrix with the 3 cumulative METHOD flags (M03/M06/M16, Nov 6), experiments, comment stats (received 4 form responses / 2 published, promoted 1, variant 0, partial monetisation layer 1, rejected 1 branch, spam 0, held-privacy 0), incidents (10/10 closed), resources and $0 real money — is in files/CHECKPOINT-9-PACKAGE.md, together with the consolidated UNVERIFIED list (G1-G10 including G6 and G9, plus per-candidate items). The stale public status and poolNote fields flagged by the Dec 24 pre-audits are corrected in this publish. Independent QC verdict is recorded verbatim in the package. The season ends here; this is general information, not legal or tax advice.",
+    "vi": "Checkpoint 9, chung kết, đã đóng (thứ Sáu 25/12): hậu tồn chấm điểm Addendum 16 bằng 0, không có ứng viên mới, và KHÔNG điểm nào đổi — pool 46, scored/results 44 == 44, cao nhất 82 (M06), tiền thật $0. Xếp hạng cuối: M06 82 keep, M07 78 keep (chỉ template chuyên môn; loại trừ prompt pack/bundle bán riêng), M17 76 keep, M03 75 revise (Lens ép), M05 71 revise (Lens ép), M01 70 keep, M02 70 keep. Null có chủ đích: M16 không điểm, M39 bị loại ở cổng pháp lý. M09 (50, discard) rớt Cổng 2 ở dạng đã nạp và không được tính là qua đủ các cổng; M13/M14 discard ở 50 là ngoại lệ đã khóa từ vòng 0, được nêu đích danh trong gói. Addendum 17: 0 vết stall, 0 cờ STALL; pilot giá người mua thật của M06 và outreach của M05 vẫn OWNER-BLOCKED đích danh. Gói cuối đầy đủ (a)–(h) — xếp hạng kèm nguồn từng ứng viên, ma trận điểm 9 checkpoint kèm 3 cờ METHOD lũy kế (M03/M06/M16, 6/11), thí nghiệm, thống kê bình luận (nhận 4 phản hồi form / đăng 2, thăng hạng 1, biến thể 0, lớp kiếm tiền một phần 1, từ chối 1 nhánh, spam 0, held-privacy 0), sự cố (10/10 đã đóng), tài nguyên và tiền thật $0 — nằm trong files/CHECKPOINT-9-PACKAGE.md, cùng danh sách UNVERIFIED hợp nhất (G1–G10 gồm G6 và G9, cộng các mục theo ứng viên). Hai trường công khai status và poolNote đã cũ mà tiền kiểm toán 24/12 gắn cờ được sửa trong lần đăng này. Verdict QC độc lập được ghi nguyên trạng trong gói. Mùa kết thúc tại đây; đây là thông tin chung, không phải tư vấn pháp lý hay thuế."
+   },
+   "summary": {
+    "en": "Finale closed: backlog 0, no scores changed, pool 46 / scored 44 / best 82; final package (a)-(h) published; season ended Dec 25.",
+    "vi": "Chung kết đã đóng: hậu tồn 0, không đổi điểm, pool 46 / đã chấm 44 / cao nhất 82; gói cuối (a)–(h) đã đăng; mùa kết thúc 25/12."
    }
   }
  ]
