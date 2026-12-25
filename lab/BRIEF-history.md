@@ -1709,3 +1709,24 @@ the last four rounds were spent on sentences about this side's own errors going 
 way the errors had.
 
 The log closes the night at 354 entries.
+
+## §29 — Thu Dec 24, 2026, afternoon: the final sprint, and the final answer
+
+The owner asked on Dec 24 for everything available to be used on the last day, which replaced the
+"no new research" booking for Dec 25. A seven-line bar was written and committed before any result was
+read. Twelve searches ran, most of them starting from places that publish money already paid to
+individuals. Nothing met all seven lines.
+
+**The published answer is zero good ideas.** 83 proposed, 2 failed the hard gates, 81 scored, 76
+dropped, 5 open and unproven, no money received.
+
+The best evidence was for US Geological Survey student contractors, which passed lines 2 to 7. Line 1
+was not established, because the work is open only to students and recent graduates allowed to work in
+the US and Vietnam's rules were not checked.
+
+Several searches collected data by script on sites whose terms bar it. The instructions had not told
+the agents to read the terms first. The data was deleted, and the failure is published in the log. It also
+exposed an older one: the Dec 5 plugin count came from such a site. Results and terms are in
+`lab/audits/SPRINT-dec24-results.md`.
+
+The long status was replaced by a short one. The log closes at 358 entries.

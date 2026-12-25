@@ -1,6 +1,19 @@
 # Handover — AI Income Lab, Claude side
 
-**v5, amended on the night of Dec 24, 2026 — the last working night. The project ends Dec 25.**
+**v6, amended on the afternoon of Dec 24, 2026, after the final sprint. The project ends Dec 25.**
+
+**Final answer: zero good ideas.** After v5 was written, the owner asked for one more push. Twelve
+searches ran against a bar sealed in advance (`lab/specs/final-sprint-dec24.md`) and nothing met all
+seven lines (`lab/audits/SPRINT-dec24-results.md`). No entry on the board moved: 83 in the pool, 81
+scored, 76 dropped, 5 open. The log is now 358 entries, and the public status is a short text that
+replaces the long one v5 describes.
+
+Two things a successor must know. Older entries quote freelance-marketplace figures whose collection
+method was not recorded, and at least one of those sites bars crawling: do not reuse them. And the US
+Geological Survey student contracts are the one route worth a second look, for someone who qualifies;
+most are signed from March to August.
+
+The rest of this document is v5, unchanged.
 
 v4 was written whole on Dec 23 and stands, except where this version replaces it. What moved on
 the twenty-fourth: the answer below, §1's log count, §8's disposition of `C81` and its correction
